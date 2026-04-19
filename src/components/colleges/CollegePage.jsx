@@ -1,0 +1,460 @@
+import React, { useState } from 'react'
+import { useParams, Link, useNavigate } from 'react-router-dom'
+import {
+  ArrowLeft, ExternalLink, Pencil, Trash2,
+  Calendar, DollarSign, Globe, MapPin,
+  FileText, BookOpen, Award, Plane, Tag, Trophy, Linkedin, Users,
+} from 'lucide-react'
+import { useStore } from '../../store/StoreContext.jsx'
+import StatusBadge from './StatusBadge.jsx'
+import CollegeForm from './CollegeForm.jsx'
+import ConfirmDialog from '../shared/ConfirmDialog.jsx'
+import RichEditor from '../shared/RichEditor.jsx'
+import { formatDate } from '../../utils/dates.js'
+
+const SOP_LABELS = {
+  'not-started': 'Not Started',
+  drafting:      'Drafting',
+  final:         'Final Draft',
+  submitted:     'Submitted',
+}
+
+const TRANSCRIPT_LABELS = {
+  'not-requested': 'Not Requested',
+  requested:       'Requested',
+  sent:            'Sent',
+  verified:        'Verified / Received',
+}
+
+const LOR_LABELS = {
+  'not-asked':  'Not Asked',
+  asked:        'Asked',
+  submitted:    'Submitted',
+}
+
+const REQ_LABELS = {
+  'required':     'Required',
+  'optional':     'Optional',
+  'not-required': 'Not Required',
+}
+
+const REQ_COLORS = {
+  'required':     'var(--text-primary)',
+  'optional':     'var(--warning)',
+  'not-required': 'var(--text-muted)',
+}
+
+const CATEGORY_META = {
+  ambitious: { label: 'Ambitious', color: '#f472b6' },
+  target:    { label: 'Target',    color: '#60a5fa' },
+  safe:      { label: 'Safe',      color: '#34d399' },
+}
+
+function Val({ children, empty = '—' }) {
+  if (!children && children !== 0)
+    return <span className="cds-field__val empty">{empty}</span>
+  return <span className="cds-field__val">{children}</span>
+}
+
+function SectionTitle({ icon: Icon, label }) {
+  return (
+    <div className="cds-section-title flex items-center gap-2">
+      {Icon && <Icon size={11} />}
+      {label}
+    </div>
+  )
+}
+
+function lorColor(status) {
+  if (status === 'submitted') return 'var(--accent)'
+  if (status === 'asked') return 'var(--warning)'
+  return 'var(--text-muted)'
+}
+
+export default function CollegePage() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const { colleges, updateCollege, deleteCollege } = useStore()
+
+  const college = colleges.find((c) => c.id === id)
+
+  const [formOpen, setFormOpen]       = useState(false)
+  const [deleteOpen, setDeleteOpen]   = useState(false)
+
+  if (!college) {
+    return (
+      <div style={{ padding: 40, color: 'var(--text-muted)' }}>
+        College not found.{' '}
+        <Link to="/colleges" style={{ color: 'var(--accent)' }}>
+          Go back
+        </Link>
+      </div>
+    )
+  }
+
+  const handleUpdate = (data) => {
+    updateCollege(id, data)
+  }
+
+  const handleDelete = () => {
+    deleteCollege(id)
+    navigate('/colleges')
+  }
+
+  const handleNotesChange = (json) => {
+    updateCollege(id, { notes: json })
+  }
+
+  const {
+    name, program, city, state_, country, department, website, status, category, ranking,
+    applicationDeadline, documentDeadline, interviewDate, decisionDate,
+    tuitionUSD, appFee, scholarshipAvailable,
+    greRequired, greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA, greWaiverAvailable,
+    testType, testRequired, testCutoffScore,
+    sopStatus, lorCount, lorStatuses, transcriptStatus,
+    visaNotes, notes, contacts,
+  } = college
+
+  const lorSts = lorStatuses ?? Array(lorCount ?? 2).fill('not-asked')
+
+  return (
+    <div>
+      {/* Breadcrumb */}
+      <div className="breadcrumb">
+        <Link to="/colleges">Colleges</Link>
+        <span className="breadcrumb-sep">/</span>
+        <span style={{ color: 'var(--text-primary)' }}>{name}</span>
+      </div>
+
+      {/* Page header */}
+      <div className="page-header" style={{ marginBottom: 24 }}>
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <h1 className="page-title" style={{ fontSize: 26 }}>{name}</h1>
+            {ranking && (
+              <span
+                title="University ranking"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: 5,
+                  fontSize: 12,
+                  fontWeight: 700,
+                  color: 'var(--accent)',
+                  background: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+                  border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
+                  borderRadius: 6,
+                  padding: '3px 9px',
+                  flexShrink: 0,
+                }}
+              >
+                <Trophy size={11} />
+                Rank #{ranking}
+              </span>
+            )}
+            <StatusBadge status={status} />
+            {category && CATEGORY_META[category] && (
+              <span
+                className="badge"
+                style={{
+                  background: CATEGORY_META[category].color + '20',
+                  color: CATEGORY_META[category].color,
+                }}
+              >
+                {CATEGORY_META[category].label}
+              </span>
+            )}
+          </div>
+          <div className="page-subtitle">
+            {[program, department].filter(Boolean).join(' · ')}
+          </div>
+        </div>
+        <div className="page-actions">
+          {website && (
+            <a
+              href={website.startsWith('http') ? website : `https://${website}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm"
+              id="college-website-link"
+            >
+              <ExternalLink size={13} /> Website
+            </a>
+          )}
+          <button
+            className="btn btn-ghost btn-sm"
+            id="edit-college-page-btn"
+            onClick={() => setFormOpen(true)}
+          >
+            <Pencil size={13} /> Edit
+          </button>
+          <button
+            className="btn btn-danger btn-sm"
+            id="delete-college-page-btn"
+            onClick={() => setDeleteOpen(true)}
+          >
+            <Trash2 size={13} /> Delete
+          </button>
+        </div>
+      </div>
+
+      {/* Two-column layout */}
+      <div className="college-page">
+        {/* ── Left sidebar: metadata */}
+        <div className="college-detail-sidebar">
+
+          {/* Location & Dates */}
+          <div className="cds-section">
+            <SectionTitle icon={MapPin} label="Location" />
+            <div className="cds-field">
+              <div className="cds-field__key">City / State</div>
+              <Val>{[city, state_].filter(Boolean).join(', ')}</Val>
+            </div>
+            {ranking && (
+              <div className="cds-field">
+                <div className="cds-field__key">University Ranking</div>
+                <span
+                  className="cds-field__val"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 4,
+                    color: 'var(--accent)',
+                    fontWeight: 700,
+                  }}
+                >
+                  <Trophy size={11} />
+                  #{ranking}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="cds-section">
+            <SectionTitle icon={Calendar} label="Important Dates" />
+            <div className="cds-field">
+              <div className="cds-field__key">Application Deadline</div>
+              <Val>{formatDate(applicationDeadline)}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Document Deadline</div>
+              <Val>{formatDate(documentDeadline)}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Interview Date</div>
+              <Val>{formatDate(interviewDate)}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Decision Date</div>
+              <Val>{formatDate(decisionDate)}</Val>
+            </div>
+          </div>
+
+          {/* Financials */}
+          <div className="cds-section">
+            <SectionTitle icon={DollarSign} label="Financials" />
+            <div className="cds-field">
+              <div className="cds-field__key">Annual Tuition</div>
+              <Val>{tuitionUSD ? `$${Number(tuitionUSD).toLocaleString()}` : null}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Application Fee</div>
+              <Val>{appFee ? `$${Number(appFee)}` : null}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Scholarship</div>
+              <Val>{scholarshipAvailable ? '✓ Available' : 'Not available'}</Val>
+            </div>
+          </div>
+
+          {/* GRE */}
+          <div className="cds-section">
+            <SectionTitle icon={BookOpen} label="GRE" />
+            <div className="cds-field">
+              <div className="cds-field__key">Required</div>
+              <span
+                className="cds-field__val"
+                style={{ color: REQ_COLORS[greRequired ?? 'required'], fontWeight: 600 }}
+              >
+                {REQ_LABELS[greRequired ?? 'required']}
+              </span>
+            </div>
+            {(greRequired ?? 'required') !== 'not-required' && (
+              <div className="cds-field">
+                <div className="cds-field__key">Cutoff · Total / V / Q / AWA</div>
+                <span className="cds-field__val" style={{ fontFamily: 'monospace', fontSize: 13 }}>
+                  {[greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA].some(Boolean)
+                    ? `${greCutoffTotal || '?'} · ${greCutoffVerbal || '?'} · ${greCutoffQuant || '?'} · ${greCutoffAWA || '?'}`
+                    : <span className="empty" style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: 12 }}>No cutoff set</span>}
+                </span>
+              </div>
+            )}
+            {greWaiverAvailable && (
+              <div style={{ fontSize: 11, color: 'var(--accent)', marginTop: 4 }}>✓ Waiver available</div>
+            )}
+          </div>
+
+          {/* English test */}
+          <div className="cds-section">
+            <SectionTitle icon={Globe} label="English Test" />
+            <div className="cds-field">
+              <div className="cds-field__key">{testType ?? 'TOEFL'} Required</div>
+              <span
+                className="cds-field__val"
+                style={{ color: REQ_COLORS[testRequired ?? 'required'], fontWeight: 600 }}
+              >
+                {REQ_LABELS[testRequired ?? 'required']}
+              </span>
+            </div>
+            {(testRequired ?? 'required') !== 'not-required' && testCutoffScore && (
+              <div className="cds-field">
+                <div className="cds-field__key">Min. Score</div>
+                <Val>{testCutoffScore}</Val>
+              </div>
+            )}
+          </div>
+
+          {/* SOP / LOR / Transcript */}
+          <div className="cds-section">
+            <SectionTitle icon={FileText} label="SOP / LOR / Transcript" />
+            <div className="cds-field">
+              <div className="cds-field__key">SOP Status</div>
+              <Val>{SOP_LABELS[sopStatus] ?? sopStatus}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Transcript</div>
+              <Val>{TRANSCRIPT_LABELS[transcriptStatus] ?? transcriptStatus}</Val>
+            </div>
+            <div className="cds-field">
+              <div className="cds-field__key">Letters of Recommendation</div>
+              <div className="lor-list mt-1">
+                {lorSts.slice(0, lorCount ?? 2).map((s, i) => (
+                  <div key={i} className="lor-item">
+                    <span className="lor-label">LOR {i + 1}</span>
+                    <span
+                      className="lor-status"
+                      style={{ color: lorColor(s) }}
+                    >
+                      {LOR_LABELS[s] ?? s}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Visa */}
+          {visaNotes && (
+            <div className="cds-section">
+              <SectionTitle icon={Plane} label="Visa Notes" />
+              <div className="cds-field__val" style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--text-secondary)', whiteSpace: 'pre-wrap' }}>
+                {visaNotes}
+              </div>
+            </div>
+          )}
+
+          {/* People to Contact */}
+          {contacts && contacts.length > 0 && (
+            <div className="cds-section">
+              <SectionTitle icon={Users} label="People to Contact" />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
+                {contacts.map((c, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      background: 'color-mix(in srgb, var(--surface-2) 60%, transparent)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 8,
+                      padding: '8px 10px',
+                      gap: 8,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: 13,
+                        fontWeight: 500,
+                        color: 'var(--text-primary)',
+                        flex: 1,
+                        minWidth: 0,
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {c.name || 'Unnamed'}
+                    </span>
+                    {c.linkedin && (
+                      <a
+                        href={c.linkedin.startsWith('http') ? c.linkedin : `https://${c.linkedin}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id={`contact-linkedin-${i}`}
+                        title={`Message ${c.name || 'contact'} on LinkedIn`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 5,
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: '#0a66c2',
+                          background: 'rgba(10,102,194,0.1)',
+                          border: '1px solid rgba(10,102,194,0.25)',
+                          borderRadius: 6,
+                          padding: '3px 8px',
+                          textDecoration: 'none',
+                          flexShrink: 0,
+                          transition: 'background 0.15s',
+                        }}
+                        onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(10,102,194,0.18)'}
+                        onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(10,102,194,0.1)'}
+                      >
+                        <Linkedin size={12} />
+                        Message
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* ── Right: rich text notes */}
+        <div>
+          <div
+            className="flex items-center justify-between"
+            style={{ marginBottom: 14 }}
+          >
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-secondary)' }}>
+              Notes & Research
+            </div>
+          </div>
+          <RichEditor
+            content={notes}
+            onChange={handleNotesChange}
+            placeholder="Write your research notes, requirements checklist, essay ideas, professor contacts, alumni feedback…"
+          />
+        </div>
+      </div>
+
+      {/* Dialogs */}
+      <CollegeForm
+        open={formOpen}
+        onOpenChange={setFormOpen}
+        initial={college}
+        onSubmit={handleUpdate}
+      />
+      <ConfirmDialog
+        open={deleteOpen}
+        onOpenChange={setDeleteOpen}
+        title="Delete College"
+        description={`Remove "${name}" and all its notes permanently?`}
+        confirmLabel="Delete"
+        onConfirm={handleDelete}
+      />
+    </div>
+  )
+}

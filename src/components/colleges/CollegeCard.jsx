@@ -1,0 +1,132 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { Calendar, MapPin, DollarSign, Pencil, Trash2, Trophy } from 'lucide-react'
+import StatusBadge from './StatusBadge.jsx'
+import { formatDate, daysUntil } from '../../utils/dates.js'
+
+const CATEGORY_META = {
+  ambitious: { label: 'Ambitious', color: '#f472b6' },
+  target:    { label: 'Target',    color: '#60a5fa' },
+  safe:      { label: 'Safe',      color: '#34d399' },
+}
+
+function DeadlineChip({ date }) {
+  if (!date) return null
+  const days = daysUntil(date)
+  let cls = 'chip'
+  let label = formatDate(date)
+  if (days < 0) {
+    cls += ' chip-ok'
+    label = 'Passed'
+  } else if (days === 0) {
+    cls += ' chip-urgent'
+    label = 'Today!'
+  } else if (days <= 7) {
+    cls += ' chip-urgent'
+    label = `${days}d left`
+  } else if (days <= 30) {
+    cls += ' chip-soon'
+    label = `${days}d left`
+  }
+  return <span className={cls}><Calendar size={10} />{label}</span>
+}
+
+export default function CollegeCard({ college, onEdit, onDelete }) {
+  const { id, name, city, state_, program, status, category, ranking, applicationDeadline, tuitionUSD, appFee } = college
+
+  const stopProp = (fn) => (e) => {
+    e.preventDefault()
+    e.stopPropagation()
+    fn()
+  }
+
+  return (
+    <Link to={`/colleges/${id}`} className="college-card" id={`college-card-${id}`}>
+      <div className="college-card__header">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 7, flex: 1, minWidth: 0 }}>
+          {ranking && (
+            <span
+              title="University ranking"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 3,
+                fontSize: 10,
+                fontWeight: 700,
+                letterSpacing: '0.02em',
+                color: 'var(--accent)',
+                background: 'color-mix(in srgb, var(--accent) 12%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
+                borderRadius: 5,
+                padding: '2px 6px',
+                flexShrink: 0,
+              }}
+            >
+              <Trophy size={9} />
+              #{ranking}
+            </span>
+          )}
+          <div className="college-card__name">{name}</div>
+        </div>
+        <div className="college-card__actions">
+          <button
+            className="btn-icon btn-icon-ghost"
+            title="Edit"
+            id={`edit-college-${id}`}
+            onClick={stopProp(onEdit)}
+          >
+            <Pencil size={13} />
+          </button>
+          <button
+            className="btn-icon btn-icon-ghost"
+            title="Delete"
+            id={`delete-college-${id}`}
+            onClick={stopProp(onDelete)}
+            style={{ color: 'var(--danger)' }}
+          >
+            <Trash2 size={13} />
+          </button>
+        </div>
+      </div>
+
+      <div className="college-card__program">{program || 'No program set'}</div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14, flexWrap: 'wrap' }}>
+        <StatusBadge status={status} />
+        {category && CATEGORY_META[category] && (
+          <span
+            className="badge"
+            style={{
+              background: CATEGORY_META[category].color + '20',
+              color: CATEGORY_META[category].color,
+            }}
+          >
+            {CATEGORY_META[category].label}
+          </span>
+        )}
+      </div>
+
+      <div className="college-card__meta">
+        {(city || state_) && (
+          <div className="college-card__row">
+            <MapPin size={11} />
+            <span>{[city, state_].filter(Boolean).join(', ')}</span>
+          </div>
+        )}
+        {applicationDeadline && (
+          <div className="college-card__row">
+            <Calendar size={11} />
+            <span>Application: </span>
+            <DeadlineChip date={applicationDeadline} />
+          </div>
+        )}
+        {tuitionUSD && (
+          <div className="college-card__row">
+            <DollarSign size={11} />
+            <span>${Number(tuitionUSD).toLocaleString()} / year</span>
+          </div>
+        )}
+      </div>
+    </Link>
+  )
+}

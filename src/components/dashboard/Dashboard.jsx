@@ -1,0 +1,283 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import {
+  GraduationCap, Calendar, Award, TrendingUp,
+  AlertCircle, CheckCircle2, Clock,
+} from 'lucide-react'
+import { useStore } from '../../store/StoreContext.jsx'
+import { formatDate, daysUntil } from '../../utils/dates.js'
+import StatusBadge from '../colleges/StatusBadge.jsx'
+
+const STATUS_COLORS = {
+  wishlist:    '#818cf8',
+  considering: '#fbbf24',
+  applying:    '#60a5fa',
+  applied:     '#a78bfa',
+  admitted:    '#34d399',
+  rejected:    '#f87171',
+  waitlisted:  '#fb923c',
+}
+
+function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
+  return (
+    <div className="stat-card">
+      <div className="stat-card__icon" style={{ background: iconBg }}>
+        <Icon size={18} color={iconColor} />
+      </div>
+      <div className="stat-card__value">{value}</div>
+      <div className="stat-card__label">{label}</div>
+      {sub && <div className="stat-card__sub">{sub}</div>}
+    </div>
+  )
+}
+
+export default function Dashboard() {
+  const { colleges, scholarships } = useStore()
+
+  // ── Stats ──────────────────────────────────────────────────────
+  const totalColleges = colleges.length
+  const admitted      = colleges.filter((c) => c.status === 'admitted').length
+  const applied       = colleges.filter((c) => c.status === 'applied').length
+  const considering   = colleges.filter((c) => c.status === 'considering').length
+
+  // Upcoming deadlines — next 45 days across colleges + scholarships
+  const now = new Date()
+  const upcoming = []
+
+  colleges.forEach((c) => {
+    const dateFields = [
+      { date: c.applicationDeadline, type: 'Application Deadline' },
+      { date: c.documentDeadline,    type: 'Document Deadline' },
+      { date: c.interviewDate,       type: 'Interview' },
+      { date: c.decisionDate,        type: 'Decision Date' },
+    ]
+    dateFields.forEach(({ date, type }) => {
+      if (!date) return
+      const days = daysUntil(date)
+      if (days !== null && days >= 0 && days <= 60) {
+        upcoming.push({
+          id: c.id,
+          name: c.name,
+          type,
+          date,
+          days,
+          href: `/colleges/${c.id}`,
+        })
+      }
+    })
+  })
+
+  scholarships.forEach((s) => {
+    if (!s.deadline) return
+    const days = daysUntil(s.deadline)
+    if (days !== null && days >= 0 && days <= 60) {
+      upcoming.push({
+        id: s.id,
+        name: s.name,
+        type: 'Scholarship Deadline',
+        date: s.deadline,
+        days,
+        href: `/scholarships/${s.id}`,
+      })
+    }
+  })
+
+  upcoming.sort((a, b) => a.date.localeCompare(b.date))
+
+  // ── Status distribution ────────────────────────────────────────
+  const statusCounts = {}
+  colleges.forEach((c) => {
+    statusCounts[c.status] = (statusCounts[c.status] ?? 0) + 1
+  })
+
+  // Total scholarship potential
+  const totalScholarship = scholarships.reduce((sum, s) => {
+    const amt = parseFloat(s.amount ?? 0)
+    return sum + (isNaN(amt) ? 0 : amt)
+  }, 0)
+
+  return (
+    <div>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Dashboard</h1>
+          <div className="page-subtitle">
+            Good luck with your MS applications! 🎓
+          </div>
+        </div>
+      </div>
+
+      {/* ── Stat cards ─────────────────────────────────────────── */}
+      <div className="dashboard-grid">
+        <StatCard
+          icon={GraduationCap}
+          iconBg="var(--accent-subtle)"
+          iconColor="var(--accent)"
+          value={totalColleges}
+          label="Colleges Tracked"
+          sub={`${considering} under consideration`}
+        />
+        <StatCard
+          icon={TrendingUp}
+          iconBg="rgba(139,92,246,0.12)"
+          iconColor="#a78bfa"
+          value={applied}
+          label="Applied"
+          sub={`${admitted} admitted so far`}
+        />
+        <StatCard
+          icon={Award}
+          iconBg="rgba(245,158,11,0.12)"
+          iconColor="var(--warning)"
+          value={scholarships.length}
+          label="Scholarships Tracked"
+          sub={totalScholarship > 0 ? `$${totalScholarship.toLocaleString()} potential` : 'None tracked yet'}
+        />
+        <StatCard
+          icon={Calendar}
+          iconBg="rgba(59,130,246,0.12)"
+          iconColor="var(--info)"
+          value={upcoming.length}
+          label="Upcoming Deadlines"
+          sub="Next 60 days"
+        />
+      </div>
+
+      {/* ── Status distribution + upcoming ─────────────────────── */}
+      <div className="dashboard-two-col">
+
+        {/* Status breakdown */}
+        <div>
+          <div className="section-title">Application Status Breakdown</div>
+          {colleges.length === 0 ? (
+            <div className="card" style={{ textAlign: 'center', padding: '32px 20px', color: 'var(--text-muted)' }}>
+              No colleges added yet.{' '}
+              <Link to="/colleges" style={{ color: 'var(--accent)' }}>
+                Add your first →
+              </Link>
+            </div>
+          ) : (
+            <div className="status-bar-wrap">
+              {/* Bar */}
+              <div className="status-bar">
+                {Object.entries(statusCounts).map(([s, count]) => (
+                  <div
+                    key={s}
+                    className="status-bar-seg"
+                    style={{
+                      flex: count,
+                      background: STATUS_COLORS[s] ?? 'var(--border)',
+                    }}
+                    title={`${s}: ${count}`}
+                  />
+                ))}
+              </div>
+              {/* Legend */}
+              <div className="status-bar-legend">
+                {Object.entries(statusCounts).map(([s, count]) => (
+                  <div key={s} className="legend-item">
+                    <div
+                      className="legend-dot"
+                      style={{ background: STATUS_COLORS[s] ?? 'var(--border)' }}
+                    />
+                    <span style={{ textTransform: 'capitalize' }}>{s}</span>
+                    <span style={{ color: 'var(--text-muted)', marginLeft: 2 }}>
+                      ({count})
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Per-college list */}
+              <div style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 5 }}>
+                {colleges.slice(0, 6).map((c) => (
+                  <Link
+                    key={c.id}
+                    to={`/colleges/${c.id}`}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <div className="upcoming-item">
+                      <div>
+                        <div className="upcoming-item__name">{c.name}</div>
+                        <div className="upcoming-item__sub">{c.program || 'No program'}</div>
+                      </div>
+                      <StatusBadge status={c.status} />
+                    </div>
+                  </Link>
+                ))}
+                {colleges.length > 6 && (
+                  <Link
+                    to="/colleges"
+                    style={{ fontSize: 12, color: 'var(--accent)', textDecoration: 'none', padding: '6px 2px' }}
+                  >
+                    View all {colleges.length} colleges →
+                  </Link>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Upcoming events */}
+        <div>
+          <div className="section-title">Upcoming Deadlines</div>
+          {upcoming.length === 0 ? (
+            <div className="card" style={{ textAlign: 'center', padding: '32px 20px', color: 'var(--text-muted)' }}>
+              No upcoming deadlines in the next 60 days.
+            </div>
+          ) : (
+            <div className="upcoming-list">
+              {upcoming.slice(0, 8).map((ev, i) => {
+                const isUrgent = ev.days <= 7
+                const isSoon   = ev.days <= 30 && !isUrgent
+                return (
+                  <Link key={`${ev.id}-${ev.type}`} to={ev.href} style={{ textDecoration: 'none' }}>
+                    <div className="upcoming-item">
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        {isUrgent ? (
+                          <AlertCircle size={14} color="var(--danger)" />
+                        ) : isSoon ? (
+                          <Clock size={14} color="var(--warning)" />
+                        ) : (
+                          <CheckCircle2 size={14} color="var(--text-muted)" />
+                        )}
+                        <div>
+                          <div className="upcoming-item__name">{ev.name}</div>
+                          <div className="upcoming-item__sub">{ev.type}</div>
+                        </div>
+                      </div>
+                      <div
+                        className="upcoming-item__date"
+                        style={{
+                          color: isUrgent
+                            ? 'var(--danger)'
+                            : isSoon
+                            ? 'var(--warning)'
+                            : 'var(--text-muted)',
+                        }}
+                      >
+                        {ev.days === 0
+                          ? 'Today'
+                          : ev.days === 1
+                          ? 'Tomorrow'
+                          : `${ev.days}d`}
+                      </div>
+                    </div>
+                  </Link>
+                )
+              })}
+              {upcoming.length > 8 && (
+                <Link
+                  to="/timeline"
+                  style={{ fontSize: 12, color: 'var(--accent)', textDecoration: 'none', padding: '6px 2px' }}
+                >
+                  View full timeline →
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
