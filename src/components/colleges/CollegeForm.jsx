@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { X, Plus, Linkedin, Trash2 } from 'lucide-react'
+import { X, Plus, Trash2, Link as LinkIcon } from 'lucide-react'
 
 const STATUS_OPTIONS = [
   { value: 'wishlist',     label: 'Wishlist' },
@@ -54,6 +54,7 @@ const EMPTY_FORM = {
   program: '',
   department: '',
   website: '',
+  detailsLink: '',
   status: 'wishlist',
   category: '',
   applicationDeadline: '',
@@ -75,12 +76,13 @@ const EMPTY_FORM = {
   testCutoffScore: '',
   // SOP / LOR / Transcript
   sopStatus: 'not-started',
-  lorCount: 2,
-  lorStatuses: ['not-asked', 'not-asked'],
+  lors: [{ name: '', status: 'not-asked' }, { name: '', status: 'not-asked' }],
   transcriptStatus: 'not-requested',
   // Visa / notes
   visaNotes: '',
   scholarshipAvailable: false,
+  // Specializations being considered
+  specializations: [],
   // People to contact
   contacts: [],
 }
@@ -107,20 +109,41 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }))
 
-  // Sync LOR statuses array when lorCount changes
-  const setLorCount = (n) => {
-    const count = Math.max(1, Math.min(10, Number(n)))
-    const prev = form.lorStatuses ?? []
-    const next = Array.from({ length: count }, (_, i) => prev[i] ?? 'not-asked')
-    setForm((f) => ({ ...f, lorCount: count, lorStatuses: next }))
+  // ── LOR helpers ───────────────────────────────────────────────────────────
+  const addLor = () => {
+    set('lors', [...(form.lors ?? []), { name: '', status: 'not-asked' }])
   }
 
-  const setLorStatus = (i, val) => {
-    const next = [...(form.lorStatuses ?? [])]
-    next[i] = val
-    set('lorStatuses', next)
+  const setLor = (i, field, val) => {
+    const next = [...(form.lors ?? [])]
+    next[i] = { ...next[i], [field]: val }
+    set('lors', next)
   }
 
+  const removeLor = (i) => {
+    const next = [...(form.lors ?? [])]
+    next.splice(i, 1)
+    set('lors', next)
+  }
+
+  // ── Specialization helpers ────────────────────────────────────────────────
+  const addSpec = () => {
+    set('specializations', [...(form.specializations ?? []), { name: '', link: '' }])
+  }
+
+  const setSpec = (i, field, val) => {
+    const next = [...(form.specializations ?? [])]
+    next[i] = { ...next[i], [field]: val }
+    set('specializations', next)
+  }
+
+  const removeSpec = (i) => {
+    const next = [...(form.specializations ?? [])]
+    next.splice(i, 1)
+    set('specializations', next)
+  }
+
+  // ── Contact helpers ───────────────────────────────────────────────────────
   const addContact = () => {
     set('contacts', [...(form.contacts ?? []), { name: '', linkedin: '' }])
   }
@@ -253,7 +276,7 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   ))}
                 </select>
               </Field>
-              <Field label="Website">
+              <Field label="University Website">
                 <input
                   id="college-website"
                   className="input"
@@ -261,6 +284,19 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   value={form.website}
                   onChange={(e) => set('website', e.target.value)}
                 />
+              </Field>
+              <Field label="Application Details Page" colSpan={2}>
+                <div style={{ position: 'relative' }}>
+                  <LinkIcon size={13} style={{ position: 'absolute', left: 10, top: '50%', transform: 'translateY(-50%)', color: 'var(--text-muted)', pointerEvents: 'none' }} />
+                  <input
+                    id="college-details-link"
+                    className="input"
+                    placeholder="Link to the program's application / details page"
+                    value={form.detailsLink}
+                    onChange={(e) => set('detailsLink', e.target.value)}
+                    style={{ paddingLeft: 30 }}
+                  />
+                </div>
               </Field>
             </div>
 
@@ -466,35 +502,114 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   ))}
                 </select>
               </Field>
-              <Field label="Number of LORs Required">
-                <input
-                  id="lor-count"
-                  type="number"
-                  className="input"
-                  min={1}
-                  max={10}
-                  value={form.lorCount}
-                  onChange={(e) => setLorCount(e.target.value)}
-                />
-              </Field>
             </div>
 
-            {/* LOR status rows */}
-            {(form.lorStatuses ?? []).slice(0, form.lorCount).map((status, i) => (
-              <div key={i} className="field" style={{ marginBottom: 8 }}>
-                <label className="label">LOR {i + 1} Status</label>
-                <select
-                  id={`lor-status-${i}`}
-                  className="input select-native"
-                  value={status}
-                  onChange={(e) => setLorStatus(i, e.target.value)}
+            {/* LOR dynamic rows */}
+            <div style={{ marginBottom: 12 }}>
+              <div className="label" style={{ marginBottom: 6 }}>Letters of Recommendation</div>
+              {(form.lors ?? []).map((lor, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr auto',
+                    gap: 8,
+                    alignItems: 'center',
+                    marginBottom: 8,
+                  }}
                 >
-                  {LOR_STATUS_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
-              </div>
-            ))}
+                  <input
+                    id={`lor-name-${i}`}
+                    className="input"
+                    placeholder={`Recommender ${i + 1} name`}
+                    value={lor.name}
+                    onChange={(e) => setLor(i, 'name', e.target.value)}
+                  />
+                  <select
+                    id={`lor-status-${i}`}
+                    className="input select-native"
+                    value={lor.status}
+                    onChange={(e) => setLor(i, 'status', e.target.value)}
+                  >
+                    {LOR_STATUS_OPTIONS.map((o) => (
+                      <option key={o.value} value={o.value}>{o.label}</option>
+                    ))}
+                  </select>
+                  <button
+                    type="button"
+                    id={`remove-lor-${i}`}
+                    className="btn-icon btn-icon-ghost"
+                    title="Remove LOR"
+                    onClick={() => removeLor(i)}
+                    style={{ color: 'var(--danger)', flexShrink: 0 }}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                id="add-lor-btn"
+                className="btn btn-ghost btn-sm"
+                onClick={addLor}
+                style={{ marginTop: 4 }}
+              >
+                <Plus size={13} />
+                Add LOR
+              </button>
+            </div>
+
+            {/* ── Specializations ───────────────────────────── */}
+            <div className="form-section-title">Specializations Being Considered</div>
+            <div style={{ marginBottom: 12 }}>
+              {(form.specializations ?? []).map((spec, i) => (
+                <div
+                  key={i}
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: '1fr 1fr auto',
+                    gap: 8,
+                    alignItems: 'center',
+                    marginBottom: 8,
+                  }}
+                >
+                  <input
+                    id={`spec-name-${i}`}
+                    className="input"
+                    placeholder="e.g. MS SE in Embedded Systems"
+                    value={spec.name}
+                    onChange={(e) => setSpec(i, 'name', e.target.value)}
+                  />
+                  <input
+                    id={`spec-link-${i}`}
+                    className="input"
+                    placeholder="Program page URL (optional)"
+                    value={spec.link}
+                    onChange={(e) => setSpec(i, 'link', e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    id={`remove-spec-${i}`}
+                    className="btn-icon btn-icon-ghost"
+                    title="Remove specialization"
+                    onClick={() => removeSpec(i)}
+                    style={{ color: 'var(--danger)', flexShrink: 0 }}
+                  >
+                    <Trash2 size={14} />
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                id="add-spec-btn"
+                className="btn btn-ghost btn-sm"
+                onClick={addSpec}
+                style={{ marginTop: 4 }}
+              >
+                <Plus size={13} />
+                Add Specialization
+              </button>
+            </div>
 
             {/* ── Visa Notes ────────────────────────────────── */}
             <div className="form-section-title">Visa / Additional Notes</div>

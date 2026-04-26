@@ -692,6 +692,8 @@ body {
   align-items: flex-start;
   gap: 8px;
   margin-bottom: 4px;
+  /* reserve space for the two absolute icon buttons (2 × 28px + gap + padding) */
+  padding-right: 64px;
 }
 
 .college-card__name {
@@ -699,6 +701,9 @@ body {
   font-weight: 600;
   color: var(--text-primary);
   line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .college-card__program {

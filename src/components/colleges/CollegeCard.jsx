@@ -32,7 +32,7 @@ function DeadlineChip({ date }) {
 }
 
 export default function CollegeCard({ college, onEdit, onDelete }) {
-  const { id, name, city, state_, program, status, category, ranking, applicationDeadline, tuitionUSD, appFee } = college
+  const { id, name, city, state_, program, status, category, ranking, applicationDeadline, tuitionUSD, appFee, specializations } = college
 
   const stopProp = (fn) => (e) => {
     e.preventDefault()
@@ -91,6 +91,33 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
 
       <div className="college-card__program">{program || 'No program set'}</div>
 
+      {specializations && specializations.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 10, marginTop: -4 }}>
+          {specializations.map((spec, i) => (
+            <span
+              key={i}
+              title={spec.name}
+              style={{
+                fontSize: 10,
+                fontWeight: 600,
+                color: 'var(--accent)',
+                background: 'color-mix(in srgb, var(--accent) 11%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--accent) 25%, transparent)',
+                borderRadius: 5,
+                padding: '2px 7px',
+                maxWidth: 160,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+                letterSpacing: '0.01em',
+              }}
+            >
+              {spec.name}
+            </span>
+          ))}
+        </div>
+      )}
+
       <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 14, flexWrap: 'wrap' }}>
         <StatusBadge status={status} />
         {category && CATEGORY_META[category] && (
@@ -123,7 +150,13 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
         {tuitionUSD && (
           <div className="college-card__row">
             <DollarSign size={11} />
-            <span>${Number(tuitionUSD).toLocaleString()} / year</span>
+            <span>Tuition: ${Number(tuitionUSD).toLocaleString()} / yr</span>
+          </div>
+        )}
+        {appFee && (
+          <div className="college-card__row">
+            <DollarSign size={11} />
+            <span>App Fee: ${Number(appFee)}</span>
           </div>
         )}
       </div>

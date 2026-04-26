@@ -3,7 +3,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
   ArrowLeft, ExternalLink, Pencil, Trash2,
   Calendar, DollarSign, Globe, MapPin,
-  FileText, BookOpen, Award, Plane, Tag, Trophy, Linkedin, Users,
+  FileText, BookOpen, Award, Plane, Tag, Trophy, Linkedin, Users, Link2, Layers,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import StatusBadge from './StatusBadge.jsx'
@@ -106,16 +106,17 @@ export default function CollegePage() {
   }
 
   const {
-    name, program, city, state_, country, department, website, status, category, ranking,
+    name, program, city, state_, country, department, website, detailsLink, status, category, ranking,
     applicationDeadline, documentDeadline, interviewDate, decisionDate,
     tuitionUSD, appFee, scholarshipAvailable,
     greRequired, greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA, greWaiverAvailable,
     testType, testRequired, testCutoffScore,
-    sopStatus, lorCount, lorStatuses, transcriptStatus,
-    visaNotes, notes, contacts,
+    sopStatus, lors, lorCount, lorStatuses, transcriptStatus,
+    visaNotes, notes, contacts, specializations,
   } = college
 
-  const lorSts = lorStatuses ?? Array(lorCount ?? 2).fill('not-asked')
+  // Support both new (lors array) and legacy (lorCount + lorStatuses) data
+  const lorList = lors ?? (lorStatuses ?? Array(lorCount ?? 2).fill('not-asked')).map((s) => ({ name: '', status: s }))
 
   return (
     <div>
@@ -170,6 +171,17 @@ export default function CollegePage() {
           </div>
         </div>
         <div className="page-actions">
+          {detailsLink && (
+            <a
+              href={detailsLink.startsWith('http') ? detailsLink : `https://${detailsLink}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm"
+              id="college-details-link"
+            >
+              <Link2 size={13} /> Details
+            </a>
+          )}
           {website && (
             <a
               href={website.startsWith('http') ? website : `https://${website}`}
@@ -328,17 +340,22 @@ export default function CollegePage() {
             <div className="cds-field">
               <div className="cds-field__key">Letters of Recommendation</div>
               <div className="lor-list mt-1">
-                {lorSts.slice(0, lorCount ?? 2).map((s, i) => (
+                {lorList.map((lor, i) => (
                   <div key={i} className="lor-item">
-                    <span className="lor-label">LOR {i + 1}</span>
+                    <span className="lor-label">
+                      {lor.name ? lor.name : `LOR ${i + 1}`}
+                    </span>
                     <span
                       className="lor-status"
-                      style={{ color: lorColor(s) }}
+                      style={{ color: lorColor(lor.status) }}
                     >
-                      {LOR_LABELS[s] ?? s}
+                      {LOR_LABELS[lor.status] ?? lor.status}
                     </span>
                   </div>
                 ))}
+                {lorList.length === 0 && (
+                  <span style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic' }}>No LORs added</span>
+                )}
               </div>
             </div>
           </div>
@@ -349,6 +366,74 @@ export default function CollegePage() {
               <SectionTitle icon={Plane} label="Visa Notes" />
               <div className="cds-field__val" style={{ fontSize: 12, lineHeight: 1.6, color: 'var(--text-secondary)', whiteSpace: 'pre-wrap' }}>
                 {visaNotes}
+              </div>
+            </div>
+          )}
+
+          {/* Specializations */}
+          {specializations && specializations.length > 0 && (
+            <div className="cds-section">
+              <SectionTitle icon={Layers} label="Specializations Considered" />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4 }}>
+                {specializations.map((spec, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      background: 'color-mix(in srgb, var(--accent) 8%, transparent)',
+                      border: '1px solid color-mix(in srgb, var(--accent) 22%, transparent)',
+                      borderRadius: 8,
+                      padding: '8px 10px',
+                      gap: 8,
+                    }}
+                  >
+                    <span
+                      style={{
+                        fontSize: 12,
+                        fontWeight: 500,
+                        color: 'var(--text-primary)',
+                        flex: 1,
+                        minWidth: 0,
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {spec.name || 'Unnamed'}
+                    </span>
+                    {spec.link && (
+                      <a
+                        href={spec.link.startsWith('http') ? spec.link : `https://${spec.link}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id={`spec-link-${i}`}
+                        title={`Open program page for ${spec.name || 'specialization'}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 4,
+                          fontSize: 11,
+                          fontWeight: 600,
+                          color: 'var(--accent)',
+                          background: 'color-mix(in srgb, var(--accent) 14%, transparent)',
+                          border: '1px solid color-mix(in srgb, var(--accent) 30%, transparent)',
+                          borderRadius: 6,
+                          padding: '3px 7px',
+                          textDecoration: 'none',
+                          flexShrink: 0,
+                          transition: 'background 0.15s',
+                        }}
+                        onMouseEnter={(e) => e.currentTarget.style.background = 'color-mix(in srgb, var(--accent) 24%, transparent)'}
+                        onMouseLeave={(e) => e.currentTarget.style.background = 'color-mix(in srgb, var(--accent) 14%, transparent)'}
+                      >
+                        <ExternalLink size={10} />
+                        View
+                      </a>
+                    )}
+                  </div>
+                ))}
               </div>
             </div>
           )}
