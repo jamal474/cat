@@ -773,9 +773,13 @@ body {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  overflow: hidden;
+  /* overflow:hidden breaks sticky — use border-radius on children instead */
   position: sticky;
-  top: 0;
+  top: 24px;
+  align-self: start;
+  /* max-height so very long sidebars still scroll within themselves */
+  max-height: calc(100vh - 48px);
+  overflow-y: auto;
 }
 
 .cds-section {
@@ -783,8 +787,13 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+.cds-section:first-child {
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+
 .cds-section:last-child {
   border-bottom: none;
+  border-radius: 0 0 var(--r-md) var(--r-md);
 }
 
 .cds-section-title {
@@ -829,6 +838,11 @@ body {
 @keyframes toc-slide-in {
   from { opacity: 0; transform: translateY(-6px) scale(0.97); }
   to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
+@keyframes dialog-pop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
 }
 
 /* ── Rich editor ─────────────────────────────────────────────────── */

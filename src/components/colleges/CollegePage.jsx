@@ -10,6 +10,7 @@ import StatusBadge from './StatusBadge.jsx'
 import CollegeForm from './CollegeForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import RichEditor from '../shared/RichEditor.jsx'
+import CollegeTimeline from './CollegeTimeline.jsx'
 import { formatDate } from '../../utils/dates.js'
 
 const SOP_LABELS = {
@@ -559,7 +560,7 @@ export default function CollegePage() {
           )}
         </div>
 
-        {/* ── Right: rich text notes */}
+        {/* ── Right col: Notes + Timeline ──────────────────────── */}
         <div>
           <div
             className="flex items-center justify-between"
@@ -573,6 +574,12 @@ export default function CollegePage() {
             content={notes}
             onChange={handleNotesChange}
             placeholder="Write your research notes, requirements checklist, essay ideas, professor contacts, alumni feedback…"
+          />
+
+          {/* Timeline below notes, same right column */}
+          <CollegeTimeline
+            college={college}
+            onUpdate={(updates) => handleUpdate(updates)}
           />
         </div>
       </div>

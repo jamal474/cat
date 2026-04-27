@@ -20,6 +20,7 @@ const EVENT_TYPES = [
   { value: 'Interview',     label: 'Interview' },
   { value: 'Decision',      label: 'Decision' },
   { value: 'Scholarship',   label: 'Scholarship' },
+  { value: 'Custom',        label: 'Custom' },
 ]
 
 const EVENT_COLORS = {
@@ -28,6 +29,7 @@ const EVENT_COLORS = {
   Interview:   '#a78bfa',
   Decision:    '#34d399',
   Scholarship: '#fb923c',
+  Custom:      '#f472b6',
 }
 
 export default function Timeline() {
@@ -57,6 +59,22 @@ export default function Timeline() {
         status:  c.status,
         href:    `/colleges/${c.id}`,
         isPast:  daysUntil(date) < 0,
+      })
+    })
+
+    // Custom milestones added from the college page
+    ;(c.customEvents ?? []).forEach((ev) => {
+      if (!ev.date) return
+      events.push({
+        id:      `${c.id}-custom-${ev.id}`,
+        date:    ev.date,
+        type:    'Custom',
+        label:   ev.label,
+        entity:  c.name,
+        program: c.program,
+        status:  c.status,
+        href:    `/colleges/${c.id}`,
+        isPast:  daysUntil(ev.date) < 0,
       })
     })
   })
