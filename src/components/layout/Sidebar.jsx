@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import {
   LayoutDashboard,
   GraduationCap,
   Calendar,
   Award,
+  PanelLeftClose,
+  PanelLeftOpen,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 
@@ -15,8 +17,32 @@ const navItems = [
   { to: '/scholarships', label: 'Scholarships', icon: Award },
 ]
 
+const COLLAPSED_KEY = 'sidebar-collapsed'
+
 export default function Sidebar() {
   const { colleges, scholarships } = useStore()
+  const [collapsed, setCollapsed] = useState(
+    () => localStorage.getItem(COLLAPSED_KEY) === 'true'
+  )
+
+  // Persist preference
+  useEffect(() => {
+    localStorage.setItem(COLLAPSED_KEY, String(collapsed))
+    // Drive the CSS variable used by main-content
+    document.documentElement.style.setProperty(
+      '--sidebar-width-current',
+      collapsed ? 'var(--sidebar-width-collapsed)' : 'var(--sidebar-width)'
+    )
+  }, [collapsed])
+
+  // Set initial CSS var on mount
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      '--sidebar-width-current',
+      collapsed ? 'var(--sidebar-width-collapsed)' : 'var(--sidebar-width)'
+    )
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   const counts = {
     '/colleges': colleges.length,
@@ -24,49 +50,94 @@ export default function Sidebar() {
   }
 
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${collapsed ? ' sidebar--collapsed' : ''}`}>
       <div className="sidebar-inner">
-        <div className="sidebar-logo">
-          <div className="sidebar-logo-icon">
-            <GraduationCap size={16} />
+
+        {/* Logo row */}
+        {collapsed ? (
+          /* Collapsed: just the icon, centred */
+          <div className="sidebar-logo sidebar-logo--collapsed">
+            <div className="sidebar-logo-icon">
+              <GraduationCap size={16} />
+            </div>
           </div>
-          <span>MS Tracker</span>
-        </div>
+        ) : (
+          /* Expanded: icon + text + toggle button */
+          <div className="sidebar-logo">
+            <div className="sidebar-logo-icon">
+              <GraduationCap size={16} />
+            </div>
+            <span>MS Tracker</span>
+            <button
+              type="button"
+              className="sidebar-toggle-btn"
+              title="Collapse sidebar"
+              onClick={() => setCollapsed(true)}
+            >
+              <PanelLeftClose size={14} />
+            </button>
+          </div>
+        )}
 
-        <span className="sidebar-section-label">Navigation</span>
+        {/* Section label — hidden when collapsed */}
+        {!collapsed && (
+          <span className="sidebar-section-label">Navigation</span>
+        )}
 
+        {/* Nav links */}
         {navItems.map(({ to, label, icon: Icon, end }) => (
           <NavLink
             key={to}
             to={to}
             end={end}
+            title={collapsed ? label : undefined}
             className={({ isActive }) =>
-              `sidebar-link${isActive ? ' active' : ''}`
+              `sidebar-link${isActive ? ' active' : ''}${collapsed ? ' collapsed' : ''}`
             }
           >
             <Icon size={15} />
-            <span>{label}</span>
+            {!collapsed && <span>{label}</span>}
             {counts[to] > 0 && (
-              <span className="sidebar-badge">{counts[to]}</span>
+              collapsed
+                ? <span className="sidebar-badge sidebar-badge--dot" />
+                : <span className="sidebar-badge">{counts[to]}</span>
             )}
           </NavLink>
         ))}
 
-        <div className="sidebar-footer">
-          <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-            All data saved locally
+        {/* Footer — hidden when collapsed */}
+        {!collapsed && (
+          <div className="sidebar-footer">
+            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
+              All data saved locally
+            </div>
+            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2, opacity: 0.6 }}>
+              v1.0 · MS Tracker
+            </div>
           </div>
-          <div
-            style={{
-              fontSize: 10,
-              color: 'var(--text-muted)',
-              marginTop: 2,
-              opacity: 0.6,
-            }}
-          >
-            v1.0 · MS Tracker
+        )}
+
+        {/* Collapsed footer: centred expand button */}
+        {collapsed && (
+          <div style={{
+            marginTop: 'auto',
+            paddingTop: 16,
+            borderTop: '1px solid var(--border)',
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            width: '100%',
+          }}>
+            <button
+              type="button"
+              className="sidebar-toggle-btn"
+              title="Expand sidebar"
+              onClick={() => setCollapsed(false)}
+            >
+              <PanelLeftOpen size={14} />
+            </button>
           </div>
-        </div>
+        )}
       </div>
     </aside>
   )

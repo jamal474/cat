@@ -50,6 +50,8 @@
 
   /* Layout */
   --sidebar-width: 220px;
+  --sidebar-width-collapsed: 56px;
+  --sidebar-width-current: var(--sidebar-width);
 
   /* Radii */
   --r-xs:  4px;
@@ -98,13 +100,18 @@ body {
 
 /* ── Sidebar ────────────────────────────────────────────────────── */
 .sidebar {
-  width: var(--sidebar-width);
+  width: var(--sidebar-width-current, var(--sidebar-width));
   background: var(--bg-surface);
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
   overflow: hidden;
+  transition: width 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar--collapsed {
+  width: var(--sidebar-width-collapsed);
 }
 
 .sidebar-inner {
@@ -126,6 +133,35 @@ body {
   border-bottom: 1px solid var(--border);
   margin-bottom: 10px;
   letter-spacing: -0.2px;
+  position: relative;
+}
+
+/* Collapsed variant: center the icon horizontally */
+.sidebar-logo--collapsed {
+  justify-content: center;
+  padding: 10px 0 18px;
+  gap: 0;
+}
+
+/* Toggle button inside logo row */
+.sidebar-toggle-btn {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 4px;
+  border-radius: var(--r-xs);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.12s, background 0.12s;
+  flex-shrink: 0;
+  line-height: 1;
+}
+.sidebar-toggle-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-elevated);
 }
 
 .sidebar-logo-icon {
@@ -162,6 +198,15 @@ body {
   font-weight: 450;
   transition: all 0.12s ease;
   position: relative;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* Collapsed: centre the icon */
+.sidebar-link.collapsed {
+  justify-content: center;
+  padding: 8px 0;
+  gap: 0;
 }
 
 .sidebar-link:hover {
@@ -186,6 +231,20 @@ body {
   font-weight: 600;
   padding: 1px 6px;
   border-radius: var(--r-full);
+  flex-shrink: 0;
+}
+
+/* Dot badge shown in collapsed mode */
+.sidebar-badge--dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  padding: 0;
+  margin: 0;
 }
 
 .sidebar-link.active .sidebar-badge {
