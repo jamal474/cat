@@ -825,12 +825,18 @@ body {
   font-size: 12px;
 }
 
+/* ── TOC overlay animation ────────────────────────────────────────── */
+@keyframes toc-slide-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0)   scale(1); }
+}
+
 /* ── Rich editor ─────────────────────────────────────────────────── */
 .rich-editor-wrap {
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--r-md);
-  overflow: hidden;
+  overflow: visible; /* allow TOC overlay to extend beyond bounds */
 }
 
 .rich-toolbar {

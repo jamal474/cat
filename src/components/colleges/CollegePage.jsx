@@ -573,7 +573,6 @@ export default function CollegePage() {
             content={notes}
             onChange={handleNotesChange}
             placeholder="Write your research notes, requirements checklist, essay ideas, professor contacts, alumni feedback…"
-            showToc={true}
           />
         </div>
       </div>

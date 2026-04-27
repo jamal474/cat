@@ -231,7 +231,6 @@ export default function ScholarshipPage() {
             content={notes}
             onChange={(json) => updateScholarship(id, { notes: json })}
             placeholder="Research notes, eligibility criteria, essay requirements, contact info, application checklist…"
-            showToc={true}
           />
         </div>
       </div>

@@ -619,27 +619,23 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   ))}
                 </select>
               </Field>
+              <Field label="LORs Required by College">
+                <input
+                  id="lor-required-count"
+                  type="number"
+                  min={1}
+                  max={20}
+                  className="input"
+                  placeholder="e.g. 3"
+                  value={form.lorRequired}
+                  onChange={(e) => setLorRequired(e.target.value)}
+                />
+              </Field>
             </div>
 
             {/* LOR dynamic rows */}
             <div style={{ marginBottom: 12 }}>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-                <div className="label">Letters of Recommendation</div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <label style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 500 }}>Required by college:</label>
-                  <input
-                    id="lor-required-count"
-                    type="number"
-                    min={1}
-                    max={20}
-                    className="input"
-                    placeholder="—"
-                    value={form.lorRequired}
-                    onChange={(e) => setLorRequired(e.target.value)}
-                    style={{ width: 64, textAlign: 'center' }}
-                  />
-                </div>
-              </div>
+              <div className="label" style={{ marginBottom: 8 }}>Letters of Recommendation</div>
               {(form.lors ?? []).map((lor, i) => (
                 <div
                   key={i}

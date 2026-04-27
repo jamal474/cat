@@ -12,6 +12,7 @@ import {
   List, ListOrdered, CheckSquare,
   Quote, Code, Minus, Undo, Redo,
   Link as LinkIcon, Link2Off, ExternalLink,
+  LayoutList,
 } from 'lucide-react'
 import TableOfContents from './TableOfContents.jsx'
 
@@ -117,18 +118,17 @@ function LinkPopover({ mode, onConfirm, onClose }) {
  *  onChange   — called with TipTap JSON after debounced changes
  *  placeholder — placeholder text string
  *  debounce   — ms to debounce onChange (default 600)
- *  showToc    — if true, displays the TableOfContents panel inside the editor
  */
 export default function RichEditor({
   content,
   onChange,
   placeholder = 'Start writing notes, requirements, or tasks…',
   debounce = 600,
-  showToc = false,
 }) {
   const debounceRef = useRef(null)
-  const [saveState, setSaveState] = useState('idle') // idle | saving | saved
-  const [headings, setHeadings] = useState([])
+  const [saveState, setSaveState]   = useState('idle') // idle | saving | saved
+  const [headings,  setHeadings]    = useState([])
+  const [tocOpen,   setTocOpen]     = useState(false)
 
   // link popover state: null | 'text' | 'standalone'
   const [linkPopover, setLinkPopover] = useState(null)
@@ -167,16 +167,15 @@ export default function RichEditor({
     },
   })
 
-  // Parse headings for the TOC
+  // Parse headings for the TOC (always, so panel has data when opened)
   const extractHeadings = (editorInstance) => {
-    if (!showToc) return
     const newHeadings = []
     editorInstance.state.doc.descendants((node, pos) => {
       if (node.type.name === 'heading') {
         newHeadings.push({
           level: node.attrs.level,
-          text: node.textContent,
-          pos: pos
+          text:  node.textContent,
+          pos,
         })
       }
     })
@@ -386,6 +385,16 @@ export default function RichEditor({
           )}
         </div>
 
+        {/* ── TOC toggle + Save indicator ──────────────────── */}
+        <div className="rich-toolbar-sep" />
+        <ToolbarButton
+          title={tocOpen ? 'Hide contents' : 'Show contents index'}
+          active={tocOpen}
+          onClick={(e) => { e.preventDefault(); setTocOpen((v) => !v) }}
+        >
+          <LayoutList size={13} />
+        </ToolbarButton>
+
         {/* Save indicator */}
         <div className="ml-auto">
           <span className={`save-indicator${saveState === 'saved' ? ' saved' : ''}`}>
@@ -395,13 +404,14 @@ export default function RichEditor({
         </div>
       </div>
 
-      {/* Editor body with optional TOC */}
-      <div style={{ display: 'flex', gap: 16 }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <EditorContent editor={editor} />
-        </div>
-        {showToc && (
-          <TableOfContents headings={headings} onItemClick={handleHeadingClick} />
+      {/* Editor body — position:relative so TOC can overlay */}
+      <div style={{ position: 'relative' }}>
+        <EditorContent editor={editor} />
+        {tocOpen && (
+          <TableOfContents
+            headings={headings}
+            onItemClick={handleHeadingClick}
+          />
         )}
       </div>
     </div>
