@@ -110,10 +110,15 @@ export default function CollegePage() {
     applicationDeadline, documentDeadline, interviewDate, decisionDate,
     tuitionUSD, appFee, scholarshipAvailable,
     greRequired, greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA, greWaiverAvailable,
-    testType, testRequired, testCutoffScore,
-    sopStatus, lors, lorCount, lorStatuses, transcriptStatus,
+    testType, testRequired, testCutoffScore, englishTests,
+    sopStatus, lors, lorCount, lorStatuses, lorRequired, transcriptStatus,
     visaNotes, notes, contacts, specializations,
   } = college
+
+  // Support both new (englishTests array) and legacy single-test data
+  const engTestList = (englishTests && englishTests.length > 0)
+    ? englishTests
+    : (testType ? [{ type: testType, required: testRequired ?? 'required', cutoffScore: testCutoffScore ?? '' }] : [])
 
   // Support both new (lors array) and legacy (lorCount + lorStatuses) data
   const lorList = lors ?? (lorStatuses ?? Array(lorCount ?? 2).fill('not-asked')).map((s) => ({ name: '', status: s }))
@@ -306,22 +311,53 @@ export default function CollegePage() {
             )}
           </div>
 
-          {/* English test */}
+          {/* English tests */}
           <div className="cds-section">
-            <SectionTitle icon={Globe} label="English Test" />
-            <div className="cds-field">
-              <div className="cds-field__key">{testType ?? 'TOEFL'} Required</div>
-              <span
-                className="cds-field__val"
-                style={{ color: REQ_COLORS[testRequired ?? 'required'], fontWeight: 600 }}
-              >
-                {REQ_LABELS[testRequired ?? 'required']}
-              </span>
-            </div>
-            {(testRequired ?? 'required') !== 'not-required' && testCutoffScore && (
-              <div className="cds-field">
-                <div className="cds-field__key">Min. Score</div>
-                <Val>{testCutoffScore}</Val>
+            <SectionTitle icon={Globe} label="English Proficiency Tests" />
+            {engTestList.length === 0 ? (
+              <span style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic' }}>None added</span>
+            ) : (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                {engTestList.map((t, i) => {
+                  const sc = t.sectionCutoffs ?? {}
+                  const hasSections = t.type !== 'Duolingo'
+                  const sectionKeys = ['reading', 'listening', 'writing', 'speaking']
+                  const anySections = hasSections && sectionKeys.some((k) => sc[k])
+                  return (
+                    <div
+                      key={i}
+                      style={{
+                        background: 'color-mix(in srgb, var(--bg-elevated) 50%, transparent)',
+                        border: '1px solid var(--border)',
+                        borderRadius: 7,
+                        padding: '8px 10px',
+                      }}
+                    >
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: (t.cutoffScore || anySections) ? 6 : 0 }}>
+                        <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-primary)' }}>{t.type}</span>
+                        <span style={{ fontSize: 11, fontWeight: 600, color: REQ_COLORS[t.required ?? 'required'] }}>
+                          {REQ_LABELS[t.required ?? 'required']}
+                        </span>
+                      </div>
+                      {(t.required ?? 'required') !== 'not-required' && t.cutoffScore && (
+                        <div style={{ fontSize: 12, color: 'var(--text-secondary)', marginBottom: anySections ? 6 : 0 }}>
+                          Total min:&nbsp;
+                          <span style={{ fontWeight: 700, color: 'var(--text-primary)' }}>{t.cutoffScore}</span>
+                        </div>
+                      )}
+                      {anySections && (
+                        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '3px 8px' }}>
+                          {sectionKeys.map((k) => sc[k] ? (
+                            <div key={k} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+                              <span style={{ fontSize: 10, fontWeight: 600, textTransform: 'capitalize', color: 'var(--text-muted)', minWidth: 56 }}>{k}</span>
+                              <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--accent)' }}>{sc[k]}</span>
+                            </div>
+                          ) : null)}
+                        </div>
+                      )}
+                    </div>
+                  )
+                })}
               </div>
             )}
           </div>
@@ -338,7 +374,23 @@ export default function CollegePage() {
               <Val>{TRANSCRIPT_LABELS[transcriptStatus] ?? transcriptStatus}</Val>
             </div>
             <div className="cds-field">
-              <div className="cds-field__key">Letters of Recommendation</div>
+              <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: 4 }}>
+                <div className="cds-field__key">Letters of Recommendation</div>
+                {lorRequired && (
+                  <span style={{
+                    fontSize: 10,
+                    fontWeight: 700,
+                    color: 'var(--text-muted)',
+                    background: 'var(--bg-elevated)',
+                    border: '1px solid var(--border)',
+                    borderRadius: 5,
+                    padding: '1px 7px',
+                    letterSpacing: '0.02em',
+                  }}>
+                    {lorList.filter(l => l.status === 'submitted').length} / {lorRequired} submitted
+                  </span>
+                )}
+              </div>
               <div className="lor-list mt-1">
                 {lorList.map((lor, i) => (
                   <div key={i} className="lor-item">
@@ -521,6 +573,7 @@ export default function CollegePage() {
             content={notes}
             onChange={handleNotesChange}
             placeholder="Write your research notes, requirements checklist, essay ideas, professor contacts, alumni feedback…"
+            showToc={true}
           />
         </div>
       </div>

@@ -70,12 +70,11 @@ const EMPTY_FORM = {
   greCutoffQuant: '',
   greCutoffAWA: '',
   greWaiverAvailable: false,
-  // English test – requirement for this college
-  testType: 'TOEFL',
-  testRequired: 'required',
-  testCutoffScore: '',
+  // English tests – multiple allowed (TOEFL, IELTS, Duolingo…)
+  englishTests: [],
   // SOP / LOR / Transcript
   sopStatus: 'not-started',
+  lorRequired: '',
   lors: [{ name: '', status: 'not-asked' }, { name: '', status: 'not-asked' }],
   transcriptStatus: 'not-requested',
   // Visa / notes
@@ -109,7 +108,43 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }))
 
+  // ── English test helpers ──────────────────────────────────────────────────
+  const addEnglishTest = () => {
+    set('englishTests', [...(form.englishTests ?? []), { type: 'TOEFL', required: 'required', cutoffScore: '', sectionCutoffs: {} }])
+  }
+
+  const setEnglishTest = (i, field, val) => {
+    const next = [...(form.englishTests ?? [])]
+    next[i] = { ...next[i], [field]: val }
+    set('englishTests', next)
+  }
+
+  const setSectionCutoff = (i, section, val) => {
+    const next = [...(form.englishTests ?? [])]
+    next[i] = { ...next[i], sectionCutoffs: { ...(next[i].sectionCutoffs ?? {}), [section]: val } }
+    set('englishTests', next)
+  }
+
+  const removeEnglishTest = (i) => {
+    const next = [...(form.englishTests ?? [])]
+    next.splice(i, 1)
+    set('englishTests', next)
+  }
+
   // ── LOR helpers ───────────────────────────────────────────────────────────
+  const setLorRequired = (val) => {
+    const n = val === '' ? '' : Math.max(1, Math.min(20, Number(val)))
+    setForm((f) => {
+      const existing = f.lors ?? []
+      // Pad up to n slots with blanks; never remove existing entries
+      const next = n === '' ? existing : [
+        ...existing,
+        ...Array.from({ length: Math.max(0, n - existing.length) }, () => ({ name: '', status: 'not-asked' }))
+      ]
+      return { ...f, lorRequired: n, lors: next }
+    })
+  }
+
   const addLor = () => {
     set('lors', [...(form.lors ?? []), { name: '', status: 'not-asked' }])
   }
@@ -427,52 +462,134 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
               </Field>
             </div>
 
-            {/* ── English Proficiency ───────────────────────── */}
-            <div className="form-section-title">English Proficiency Test</div>
-            <div className="form-grid" style={{ marginBottom: 4 }}>
-              <Field label="Test Type">
-                <select
-                  id="test-type"
-                  className="input select-native"
-                  value={form.testType}
-                  onChange={(e) => set('testType', e.target.value)}
-                >
-                  <option value="TOEFL">TOEFL</option>
-                  <option value="IELTS">IELTS</option>
-                  <option value="Duolingo">Duolingo English Test</option>
-                </select>
-              </Field>
-              <Field label="Test Required by College">
-                <select
-                  id="test-required"
-                  className="input select-native"
-                  value={form.testRequired}
-                  onChange={(e) => set('testRequired', e.target.value)}
-                >
-                  {REQ_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
-              </Field>
-              {form.testRequired !== 'not-required' && (
-                <Field label={
-                  form.testType === 'IELTS'
-                    ? 'Min. IELTS Score (out of 9)'
-                    : form.testType === 'Duolingo'
-                    ? 'Min. Duolingo Score'
-                    : 'Min. TOEFL Score (out of 120)'
-                }>
-                  <input
-                    id="test-cutoff-score"
-                    type="number"
-                    step={form.testType === 'IELTS' ? '0.5' : '1'}
-                    className="input"
-                    placeholder={form.testType === 'IELTS' ? 'e.g. 7.0' : form.testType === 'Duolingo' ? 'e.g. 120' : 'e.g. 100'}
-                    value={form.testCutoffScore}
-                    onChange={(e) => set('testCutoffScore', e.target.value)}
-                  />
-                </Field>
-              )}
+            {/* ── English Proficiency ──────────────────────── */}
+            <div className="form-section-title">English Proficiency Tests</div>
+            <div style={{ marginBottom: 12 }}>
+              {(form.englishTests ?? []).map((test, i) => {
+                const isIELTS    = test.type === 'IELTS'
+                const isDuolingo = test.type === 'Duolingo'
+                const isPTE      = test.type === 'PTE'
+                const scoreLabel =
+                  isIELTS    ? 'Total Min. Score (out of 9)'
+                  : isDuolingo ? 'Min. Duolingo Score'
+                  : isPTE      ? 'Total Min. PTE Score'
+                  : 'Total Min. TOEFL Score (out of 120)'
+                const scorePlaceholder =
+                  isIELTS ? 'e.g. 7.0' : isDuolingo ? 'e.g. 120' : isPTE ? 'e.g. 65' : 'e.g. 100'
+                const scoreStep    = isIELTS ? '0.5' : '1'
+                const hasSections  = !isDuolingo
+                const sectionStep  = isIELTS ? '0.5' : '1'
+                const sections = isPTE
+                  ? [{ key: 'reading', label: 'Reading', ph: 'e.g. 52' }, { key: 'listening', label: 'Listening', ph: 'e.g. 50' }, { key: 'writing', label: 'Writing', ph: 'e.g. 58' }, { key: 'speaking', label: 'Speaking', ph: 'e.g. 59' }]
+                  : isIELTS
+                  ? [{ key: 'reading', label: 'Reading', ph: 'e.g. 6.5' }, { key: 'listening', label: 'Listening', ph: 'e.g. 6.5' }, { key: 'writing', label: 'Writing', ph: 'e.g. 6.5' }, { key: 'speaking', label: 'Speaking', ph: 'e.g. 6.5' }]
+                  : [{ key: 'reading', label: 'Reading', ph: 'e.g. 19' }, { key: 'listening', label: 'Listening', ph: 'e.g. 19' }, { key: 'writing', label: 'Writing', ph: 'e.g. 19' }, { key: 'speaking', label: 'Speaking', ph: 'e.g. 19' }]
+                const sc = test.sectionCutoffs ?? {}
+                const showScores = test.required !== 'not-required'
+                return (
+                  <div
+                    key={i}
+                    style={{
+                      background: 'color-mix(in srgb, var(--bg-elevated) 60%, transparent)',
+                      border: '1px solid var(--border)',
+                      borderRadius: 8,
+                      padding: '12px 12px 10px',
+                      marginBottom: 10,
+                    }}
+                  >
+                    {/* Test type + required + remove */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 8, alignItems: 'end' }}>
+                      <Field label="Test Type">
+                        <select
+                          id={`eng-test-type-${i}`}
+                          className="input select-native"
+                          value={test.type}
+                          onChange={(e) => setEnglishTest(i, 'type', e.target.value)}
+                        >
+                          <option value="TOEFL">TOEFL</option>
+                          <option value="IELTS">IELTS</option>
+                          <option value="Duolingo">Duolingo English Test</option>
+                          <option value="PTE">PTE Academic</option>
+                        </select>
+                      </Field>
+                      <Field label="Required by College">
+                        <select
+                          id={`eng-test-required-${i}`}
+                          className="input select-native"
+                          value={test.required}
+                          onChange={(e) => setEnglishTest(i, 'required', e.target.value)}
+                        >
+                          {REQ_OPTIONS.map((o) => (
+                            <option key={o.value} value={o.value}>{o.label}</option>
+                          ))}
+                        </select>
+                      </Field>
+                      <button
+                        type="button"
+                        id={`remove-eng-test-${i}`}
+                        className="btn-icon btn-icon-ghost"
+                        title="Remove test"
+                        onClick={() => removeEnglishTest(i)}
+                        style={{ color: 'var(--danger)', flexShrink: 0, marginBottom: 1 }}
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
+
+                    {showScores && (
+                      <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 8 }}>
+                        {/* Total score */}
+                        <Field label={scoreLabel}>
+                          <input
+                            id={`eng-test-score-${i}`}
+                            type="number"
+                            step={scoreStep}
+                            className="input"
+                            placeholder={scorePlaceholder}
+                            value={test.cutoffScore}
+                            onChange={(e) => setEnglishTest(i, 'cutoffScore', e.target.value)}
+                          />
+                        </Field>
+
+                        {/* Section cutoffs */}
+                        {hasSections && (
+                          <div>
+                            <div className="label" style={{ marginBottom: 6 }}>
+                              Section Minimums <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0, color: 'var(--text-muted)' }}>(optional)</span>
+                            </div>
+                            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                              {sections.map(({ key, label, ph }) => (
+                                <div key={key}>
+                                  <div style={{ fontSize: 11, color: 'var(--text-muted)', marginBottom: 4 }}>{label}</div>
+                                  <input
+                                    id={`eng-sec-${i}-${key}`}
+                                    type="number"
+                                    step={sectionStep}
+                                    className="input"
+                                    placeholder={ph}
+                                    value={sc[key] ?? ''}
+                                    onChange={(e) => setSectionCutoff(i, key, e.target.value)}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )
+              })}
+              <button
+                type="button"
+                id="add-eng-test-btn"
+                className="btn btn-ghost btn-sm"
+                onClick={addEnglishTest}
+                style={{ marginTop: 4 }}
+              >
+                <Plus size={13} />
+                Add Test
+              </button>
             </div>
 
             {/* ── SOP / LOR / Transcript ────────────────────── */}
@@ -506,7 +623,23 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
 
             {/* LOR dynamic rows */}
             <div style={{ marginBottom: 12 }}>
-              <div className="label" style={{ marginBottom: 6 }}>Letters of Recommendation</div>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
+                <div className="label">Letters of Recommendation</div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <label style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 500 }}>Required by college:</label>
+                  <input
+                    id="lor-required-count"
+                    type="number"
+                    min={1}
+                    max={20}
+                    className="input"
+                    placeholder="—"
+                    value={form.lorRequired}
+                    onChange={(e) => setLorRequired(e.target.value)}
+                    style={{ width: 64, textAlign: 'center' }}
+                  />
+                </div>
+              </div>
               {(form.lors ?? []).map((lor, i) => (
                 <div
                   key={i}
