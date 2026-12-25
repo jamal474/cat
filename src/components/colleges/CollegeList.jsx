@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
-import { Plus, Search, GraduationCap, Trophy, ArrowUpDown } from 'lucide-react'
+import { Columns3, LayoutGrid, Plus, Search, GraduationCap, Trophy, ArrowUpDown } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
+import CollegeBoard from './CollegeBoard.jsx'
 import CollegeCard from './CollegeCard.jsx'
 import CollegeForm from './CollegeForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
@@ -25,9 +26,12 @@ const ALL_CATEGORIES = [
   { value: '',          label: 'Uncategorised' },
 ]
 
+const VIEW_KEY = 'cat-college-view'
+
 export default function CollegeList() {
   const { colleges, addCollege, updateCollege, deleteCollege } = useStore()
 
+  const [view, setView]               = useState(() => (localStorage.getItem(VIEW_KEY) === 'board' ? 'board' : 'cards'))
   const [search, setSearch]           = useState('')
   const [statusFilter, setStatus]     = useState('all')
   const [categoryFilter, setCategory] = useState('all')
@@ -37,7 +41,8 @@ export default function CollegeList() {
   const [deleteTarget, setDeleteTarget] = useState(null)
 
   const filtered = colleges.filter((c) => {
-    const matchStatus   = statusFilter === 'all' || c.status === statusFilter
+    // The board already sorts by status
+    const matchStatus   = view === 'board' || statusFilter === 'all' || c.status === statusFilter
     const matchCategory = categoryFilter === 'all' || c.category === categoryFilter
     const q = search.toLowerCase()
     const matchSearch =
@@ -63,6 +68,11 @@ export default function CollegeList() {
     if (!b.applicationDeadline) return -1
     return a.applicationDeadline.localeCompare(b.applicationDeadline)
   })
+
+  const changeView = (next) => {
+    setView(next)
+    try { localStorage.setItem(VIEW_KEY, next) } catch { /* only a preference */ }
+  }
 
   const handleAdd = () => {
     setEditTarget(null)
@@ -102,6 +112,10 @@ export default function CollegeList() {
           </div>
         </div>
         <div className="page-actions">
+          <div className="segmented" role="group" aria-label="View">
+            <button aria-pressed={view === 'cards'} onClick={() => changeView('cards')}><LayoutGrid size={13} /> Cards</button>
+            <button id="board-view" aria-pressed={view === 'board'} onClick={() => changeView('board')}><Columns3 size={13} /> Board</button>
+          </div>
           <button
             id="add-college-btn"
             className="btn btn-primary"
@@ -124,7 +138,7 @@ export default function CollegeList() {
             onChange={(e) => setSearch(e.target.value)}
           />
         </div>
-        {ALL_STATUSES.map((s) => (
+        {view === 'cards' && ALL_STATUSES.map((s) => (
           <button
             key={s.value}
             id={`filter-${s.value}`}
@@ -203,6 +217,8 @@ export default function CollegeList() {
             ) : null
           }
         />
+      ) : view === 'board' ? (
+        <CollegeBoard colleges={sorted} onMove={(id, status) => updateCollege(id, { status })} />
       ) : (
         <div className="colleges-grid">
           {sorted.map((c, i) => (
