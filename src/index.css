@@ -1636,6 +1636,17 @@ body {
   .college-detail-sidebar { position: static; max-height: none; }
 }
 
+/* ── Scores ───────────────────────────────────────────────────────── */
+.score-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 12px; }
+.score-check { font-size: 12px; }
+.score-check ul { list-style: none; margin: 8px 0; }
+.score-check li { display: flex; align-items: center; gap: 6px; padding: 2px 0; color: var(--text-secondary); }
+.score-check li span { text-transform: none; }
+.score-check li strong { margin-left: auto; color: var(--text-primary); }
+.score-check a { color: var(--accent); }
+
+.sidebar-link.phone-only { display: none; }
+
 /* ── Phones: the sidebar becomes a tab bar at the bottom ──────────── */
 @media (max-width: 720px) {
   .app-layout { flex-direction: column-reverse; }
@@ -1656,7 +1667,9 @@ body {
   .sidebar-section-label,
   .sidebar-footer,
   .sidebar-expand,
-  .sidebar-badge { display: none !important; }
+  .sidebar-badge,
+  .sidebar-link.desktop-only { display: none !important; }
+  .sidebar-link.phone-only { display: flex; }
 
   .sidebar-link,
   .sidebar-link.collapsed {

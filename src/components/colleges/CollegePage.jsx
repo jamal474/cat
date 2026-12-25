@@ -12,9 +12,11 @@ import CollegeForm from './CollegeForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import RichEditor from '../shared/RichEditor.jsx'
 import USFigures from './USFigures.jsx'
+import ScoreCheck from './ScoreCheck.jsx'
 import Checklist from './Checklist.jsx'
 import CollegeTimeline from './CollegeTimeline.jsx'
 import { formatDate } from '../../utils/dates.js'
+import { compareScores } from '../../utils/scores.js'
 
 const SOP_LABELS = {
   'not-started': 'Not Started',
@@ -123,6 +125,8 @@ export default function CollegePage() {
   const engTestList = (englishTests && englishTests.length > 0)
     ? englishTests
     : (testType ? [{ type: testType, required: testRequired ?? 'required', cutoffScore: testCutoffScore ?? '' }] : [])
+
+  const hasMinimums = compareScores(college).status !== null
 
   // Support both new (lors array) and legacy (lorCount + lorStatuses) data
   const lorList = lors ?? (lorStatuses ?? Array(lorCount ?? 2).fill('not-asked')).map((s) => ({ name: '', status: s }))
@@ -365,6 +369,16 @@ export default function CollegePage() {
                   )
                 })}
               </div>
+            )}
+          </div>
+
+          <div className="cds-section">
+            <SectionTitle icon={Trophy} label="Your scores" />
+            <ScoreCheck college={college} />
+            {!hasMinimums && (
+              <span style={{ fontSize: 12, color: 'var(--text-muted)', fontStyle: 'italic' }}>
+                Add this college&apos;s minimum scores to see how yours compare
+              </span>
             )}
           </div>
 

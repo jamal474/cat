@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Calendar, MapPin, DollarSign, Pencil, Trash2, Trophy } from 'lucide-react'
 import CollegeLogo from './CollegeLogo.jsx'
 import { ProgressBar } from './Checklist.jsx'
+import { ScoreBadge } from './ScoreCheck.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import { formatDate, daysUntil } from '../../utils/dates.js'
 import { progress } from '../../utils/checklist.js'
@@ -137,6 +138,7 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
             {CATEGORY_META[category].label}
           </span>
         )}
+        <ScoreBadge college={college} />
       </div>
 
       <div className="college-card__meta">

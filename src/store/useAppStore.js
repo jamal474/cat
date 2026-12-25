@@ -59,6 +59,9 @@ export function useAppStore() {
       updateScholarship: scholarships.update,
       deleteScholarship: scholarships.remove,
 
+      updateProfile: (updates) =>
+        setState((prev) => ({ ...prev, profile: { ...prev.profile, ...updates } })),
+
       /** Swap in a whole new set of data (restoring a backup, or starting over). */
       replaceAll: (next) => setState(normalizeState(next)),
 

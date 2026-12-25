@@ -5,6 +5,8 @@ import Dashboard from './components/dashboard/Dashboard.jsx'
 import CollegeList from './components/colleges/CollegeList.jsx'
 import ComparePage from './components/compare/ComparePage.jsx'
 import Timeline from './components/timeline/Timeline.jsx'
+import MorePage from './components/layout/MorePage.jsx'
+import ProfilePage from './components/profile/ProfilePage.jsx'
 import BackupPage from './components/backup/BackupPage.jsx'
 import ScholarshipList from './components/scholarships/ScholarshipList.jsx'
 import ErrorBoundary from './components/shared/ErrorBoundary.jsx'
@@ -27,6 +29,8 @@ export default function App() {
             <Route path="/timeline" element={<Timeline />} />
             <Route path="/scholarships" element={<ScholarshipList />} />
             <Route path="/scholarships/:id" element={<ScholarshipPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/more" element={<MorePage />} />
             <Route path="/backup" element={<BackupPage />} />
           </Routes>
         </Suspense>

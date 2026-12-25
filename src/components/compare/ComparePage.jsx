@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { Columns3 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
+import { ScoreBadge } from '../colleges/ScoreCheck.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 import { daysUntil, formatDate } from '../../utils/dates.js'
@@ -48,6 +49,7 @@ const ROWS = [
   ['Funding available',    (c) => (c.scholarshipAvailable ? 'Yes' : null)],
   ['GRE',                  gre],
   ['English test minimum', english],
+  ['Your scores',          (c) => <ScoreBadge college={c} showUnknown />],
   ['Recommendations',      letters],
 ]
 

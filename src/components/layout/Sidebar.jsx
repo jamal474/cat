@@ -1,25 +1,8 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
-import {
-  LayoutDashboard,
-  GraduationCap,
-  Calendar,
-  Columns3,
-  Award,
-  Save,
-  PanelLeftClose,
-  PanelLeftOpen,
-} from 'lucide-react'
+import { Ellipsis, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { navItems } from './navItems.js'
 import { useStore } from '../../store/StoreContext.jsx'
-
-const navItems = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/colleges', label: 'Colleges', icon: GraduationCap },
-  { to: '/compare', label: 'Compare', icon: Columns3 },
-  { to: '/timeline', label: 'Timeline', icon: Calendar },
-  { to: '/scholarships', label: 'Scholarships', icon: Award },
-  { to: '/backup', label: 'Backup', icon: Save },
-]
 
 const COLLAPSED_KEY = 'sidebar-collapsed'
 
@@ -85,7 +68,7 @@ export default function Sidebar() {
         )}
 
         {/* Nav links */}
-        {navItems.map(({ to, label, icon: Icon, end }) => (
+        {[...navItems, { to: '/more', label: 'More', icon: Ellipsis, phoneOnly: true }].map(({ to, label, icon: Icon, end, tab, phoneOnly }) => (
           <NavLink
             key={to}
             to={to}
@@ -93,7 +76,7 @@ export default function Sidebar() {
             title={collapsed ? label : undefined}
             aria-label={label}
             className={({ isActive }) =>
-              `sidebar-link${isActive ? ' active' : ''}${collapsed ? ' collapsed' : ''}`
+              `sidebar-link${isActive ? ' active' : ''}${collapsed ? ' collapsed' : ''}${phoneOnly ? ' phone-only' : tab ? '' : ' desktop-only'}`
             }
           >
             <Icon size={15} />
