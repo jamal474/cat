@@ -1,0 +1,37 @@
+# Changelog
+
+What changed in each version of College Application Tracker. Versions follow [Semantic Versioning](https://semver.org) (`major.minor.patch`).
+
+To release: update `version` in `package.json` (then run `npm install`), add a section here, commit, then push a matching tag such as `v1.2.0`. GitHub Actions publishes the release.
+
+## [v1.1.0] - 2026-12-25
+
+First version anyone can use in the browser, at [sabo.sh/cat](https://sabo.sh/cat).
+
+### Added
+- Search for a college in any country and have its city, region, country and website filled in
+- Official cost and size figures for US colleges, from the College Scorecard
+- College logos
+- Compare page: your colleges side by side
+- Backup page: download everything as one file, and restore it on any browser
+- Add your deadlines to Google Calendar, Apple Calendar or Outlook
+- Example data to look around with
+- Phone and tablet layout
+- Country field
+
+### Changed
+- Works for any degree and country, not only a Master's in the US
+- Pages load faster, and grey text is easier to read
+
+### Fixed
+- `npm install` failed on a fresh copy
+- Your own milestones were missing from the dashboard
+- Saved data that couldn't be read was overwritten; a copy is now kept
+- Two open tabs could undo each other's changes
+- No warning was shown when the browser couldn't save
+
+## v1.0.0 - 2026-05-03
+
+First version: colleges, requirements, deadlines, scholarships, notes and a timeline.
+
+[v1.1.0]: https://github.com/jamal474/cat/releases/tag/v1.1.0
