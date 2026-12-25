@@ -1,40 +1,29 @@
 import { useState, useEffect, useCallback } from 'react'
-
-const STORAGE_KEY = 'ms-tracker-v1'
-
-const defaultState = {
-  colleges: [],
-  scholarships: [],
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return defaultState
-    return { ...defaultState, ...JSON.parse(raw) }
-  } catch {
-    return defaultState
-  }
-}
-
-function persistState(state) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
-  } catch (e) {
-    console.error('localStorage write failed:', e)
-  }
-}
+import { STORAGE_KEY, emptyState, loadState, parseState, saveState } from './storage.js'
 
 function genId() {
   return crypto.randomUUID()
 }
 
 export function useAppStore() {
-  const [state, setState] = useState(loadState)
+  const [state, setState] = useState(() => loadState())
+  const [saveFailed, setSaveFailed] = useState(false)
 
   useEffect(() => {
-    persistState(state)
+    setSaveFailed(!saveState(state))
   }, [state])
+
+  // Pick up changes made in another tab, so two open tabs don't undo each other
+  useEffect(() => {
+    const onStorage = (e) => {
+      if (e.key !== STORAGE_KEY) return
+      try {
+        setState(e.newValue ? parseState(e.newValue) : emptyState)
+      } catch { /* ignore a half-written value */ }
+    }
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
 
   // ── Colleges ─────────────────────────────────────────────────────────────
   const addCollege = useCallback((data) => {
@@ -105,6 +94,7 @@ export function useAppStore() {
   return {
     colleges: state.colleges,
     scholarships: state.scholarships,
+    saveFailed,
     addCollege,
     updateCollege,
     deleteCollege,
