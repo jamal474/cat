@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react'
-import { Download, Upload, Trash2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Download, Table, Upload, Trash2 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import { downloadBackup, mergeBackup, readBackup } from '../../utils/backup.js'
@@ -99,6 +100,10 @@ export default function BackupPage() {
           </button>
         )}
         <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={handleFile} />
+      </Section>
+
+      <Section title="Import from a spreadsheet" text="Already tracking colleges in Excel or Google Sheets? Bring them in.">
+        <Link className="btn btn-ghost" to="/import"><Table size={14} /> Import colleges</Link>
       </Section>
 
       <Section title="Delete everything" text="Removes all colleges, scholarships and notes from this browser.">

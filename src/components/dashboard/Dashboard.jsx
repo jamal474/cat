@@ -86,6 +86,7 @@ export default function Dashboard() {
           <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
             <Link to="/colleges" className="btn btn-primary">Add your first college</Link>
             <button className="btn btn-ghost" id="load-sample" onClick={addSampleData}>Look around with example data</button>
+            <Link to="/import" className="btn btn-ghost">Import a spreadsheet</Link>
             <Link to="/backup" className="btn btn-ghost">Restore a backup</Link>
           </div>
         </div>
