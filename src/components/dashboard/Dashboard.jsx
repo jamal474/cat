@@ -82,7 +82,7 @@ export default function Dashboard() {
         <div className="card welcome">
           <h2>Keep every application in one place</h2>
           <p>
-            Search for a college and its details are filled in for you. Then track deadlines,
+            CAT is a free College Application Tracker. Search for a college and its details are filled in for you. Then track deadlines,
             requirements, scholarships and notes. There is no account: what you add stays in this browser.
           </p>
           <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
@@ -91,6 +91,7 @@ export default function Dashboard() {
             <Link to="/import" className="btn btn-ghost">Import a spreadsheet</Link>
             <Link to="/backup" className="btn btn-ghost">Restore a backup</Link>
           </div>
+          <p className="welcome__links"><Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link></p>
         </div>
       )}
 

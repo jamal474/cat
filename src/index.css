@@ -1874,3 +1874,6 @@ body {
 .prose p, .prose li { color: var(--text-secondary); margin-bottom: 8px; }
 .prose ul { padding-left: 20px; }
 .prose a { color: var(--accent); }
+
+.welcome .welcome__links { margin: 14px 0 0; font-size: 12px; }
+.welcome__links a { color: var(--text-secondary); }
