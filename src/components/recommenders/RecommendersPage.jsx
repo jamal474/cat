@@ -8,6 +8,7 @@ import EmptyState from '../shared/EmptyState.jsx'
 import Field from '../shared/Field.jsx'
 import Modal from '../shared/Modal.jsx'
 import Select from '../shared/Select.jsx'
+import { useGlide } from '../shared/motion.js'
 import { formatDate } from '../../utils/dates.js'
 import {
   LETTER_STATUS, assignLetter, listRecommenders, reminderLink, removeLetters, renameLetters, sameName,
@@ -38,6 +39,7 @@ export default function RecommendersPage() {
   const { colleges, recommenders, addRecommender, updateRecommender, deleteRecommender, updateCollege, withUndo } = useStore()
   const [editing, setEditing] = useState(null) // null | {} (new) | a person
   const [removing, setRemoving] = useState(null)
+  const { list } = useGlide()
   const people = listRecommenders(recommenders, colleges)
 
   const save = (data) => {
@@ -78,11 +80,12 @@ export default function RecommendersPage() {
         <EmptyState icon={Users} title="No recommenders yet" description="Add each person once, then choose which colleges they're writing for." />
       )}
 
+      <div className="glide-list" ref={list}>
       {people.map((person) => {
         const others = colleges.filter((c) => !person.letters.some((l) => l.college.id === c.id))
         const sent = person.letters.filter((l) => l.status === 'submitted').length
         return (
-          <section className="card panel" key={person.id ?? person.name}>
+          <section className="card panel" key={person.id ?? person.name} data-glide={person.id ?? person.name}>
             <div className="panel__head">
               <div>
                 <h2>{person.name}</h2>
@@ -124,6 +127,7 @@ export default function RecommendersPage() {
           </section>
         )
       })}
+      </div>
 
       <Modal open={!!editing} onOpenChange={(open) => { if (!open) setEditing(null) }} title={editing?.name ? 'Edit recommender' : 'Add recommender'}>
         {editing && (

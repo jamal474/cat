@@ -4,6 +4,7 @@ import { Copy, FileText, Printer, Share2 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import { Money } from '../colleges/CostPanel.jsx'
+import { Tick } from '../shared/BusyIcon.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 import { useRates } from '../shared/useRates.js'
 import { progress } from '../../utils/checklist.js'
@@ -36,6 +37,7 @@ export default function SummaryPage() {
   const [costs, setCosts] = useState(true)
   const [showRejected, setShowRejected] = useState(false)
   const [message, setMessage] = useState('')
+  const [copied, setCopied] = useState(false)
   usePrintInLight()
 
   const title = name.trim() ? `${name.trim()}'s college applications` : 'College applications'
@@ -47,6 +49,8 @@ export default function SummaryPage() {
       await navigator.clipboard.writeText(text())
       setMessage('')
       showToast({ text: 'Summary copied' })
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch {
       setMessage("Your browser didn't allow copying. Try Print instead.")
     }
@@ -75,7 +79,7 @@ export default function SummaryPage() {
           </div>
           <div className="page-actions">
             <button className="btn btn-primary" id="print-summary" onClick={() => window.print()}><Printer size={14} /> Print or save as PDF</button>
-            <button className="btn btn-ghost" id="copy-summary" onClick={copy}><Copy size={14} /> Copy as text</button>
+            <button className="btn btn-ghost" id="copy-summary" onClick={copy}>{copied ? <Tick /> : <Copy size={14} />} Copy as text</button>
             {navigator.share && <button className="btn btn-ghost" onClick={share}><Share2 size={14} /> Share</button>}
           </div>
         </div>

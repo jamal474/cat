@@ -461,7 +461,7 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
                     type="checkbox"
                     checked={form.scholarshipAvailable}
                     onChange={(e) => set('scholarshipAvailable', e.target.checked)}
-                    style={{ accentColor: 'var(--accent)', width: 14, height: 14 }}
+                    style={{ width: 14, height: 14 }}
                   />
                   <label htmlFor="college-scholarship-available" className="pointer" style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                     Scholarship / funding available for this program
@@ -502,7 +502,7 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
                     type="checkbox"
                     checked={form.greWaiverAvailable}
                     onChange={(e) => set('greWaiverAvailable', e.target.checked)}
-                    style={{ accentColor: 'var(--accent)', width: 14, height: 14 }}
+                    style={{ width: 14, height: 14 }}
                   />
                   <label htmlFor="gre-waiver-available" className="pointer" style={{ fontSize: 13, color: 'var(--text-secondary)' }}>
                     This college offers a GRE waiver

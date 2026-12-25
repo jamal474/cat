@@ -192,7 +192,7 @@ export default function ScholarshipForm({
                     type="checkbox"
                     checked={form[key]}
                     onChange={(e) => set(key, e.target.checked)}
-                    style={{ accentColor: 'var(--accent)' }}
+                   
                   />
                   {lbl}
                 </label>

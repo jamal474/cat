@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Plus, X } from 'lucide-react'
+import RollingNumber from '../shared/RollingNumber.jsx'
 import { getChecklist } from '../../utils/checklist.js'
 
 export function ProgressBar({ done, total }) {
@@ -26,7 +27,7 @@ export default function Checklist({ college, onUpdate }) {
     <section className="card panel" id="checklist">
       <div className="panel__head">
         <h2>To do</h2>
-        <span className="text-muted">{done} of {items.length} done</span>
+        <span className="text-muted"><RollingNumber id={`steps-${college.id}`} value={done} /> of {items.length} done</span>
       </div>
       <ProgressBar done={done} total={items.length} />
       <ul className="checklist">
@@ -39,7 +40,7 @@ export default function Checklist({ college, onUpdate }) {
                 disabled={!item.patch}
                 onChange={(e) => onUpdate(item.patch(e.target.checked))}
               />
-              <span>{item.label}</span>
+              <span className="strike">{item.label}</span>
               {item.detail && <small>{item.detail}</small>}
             </label>
             {item.custom && (

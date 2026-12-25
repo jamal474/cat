@@ -1,5 +1,6 @@
 import React from 'react'
 import * as AlertDialog from '@radix-ui/react-alert-dialog'
+import { useWhileOpen } from './useWhileOpen.js'
 
 /**
  * ConfirmDialog — wraps Radix AlertDialog for destructive confirmation prompts.
@@ -14,11 +15,10 @@ import * as AlertDialog from '@radix-ui/react-alert-dialog'
 export default function ConfirmDialog({
   open,
   onOpenChange,
-  title = 'Are you sure?',
-  description,
-  confirmLabel = 'Confirm',
   onConfirm,
+  ...rest
 }) {
+  const { title = 'Are you sure?', description, confirmLabel = 'Confirm' } = useWhileOpen(open, rest)
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
       <AlertDialog.Portal>

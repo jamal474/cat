@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   GraduationCap, Calendar, Award, TrendingUp,
@@ -12,6 +12,8 @@ import { showToast } from '../../utils/toast.js'
 import { useSync } from '../../sync/SyncContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
+import RollingNumber from '../shared/RollingNumber.jsx'
+import { useGlide } from '../shared/motion.js'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 
 const STATUS_COLORS = {
@@ -30,7 +32,7 @@ function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
       <div className="stat-card__icon" style={{ background: iconBg }}>
         <Icon size={18} color={iconColor} />
       </div>
-      <div className="stat-card__value">{value}</div>
+      <div className="stat-card__value"><RollingNumber id={label} value={value} /></div>
       <div className="stat-card__label">{label}</div>
       {sub && <div className="stat-card__sub">{sub}</div>}
     </div>
@@ -40,7 +42,7 @@ function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
 export default function Dashboard() {
   const store = useStore()
   const { connected } = useSync()
-  const { colleges, scholarships, addSampleData, removeSampleData, withUndo, markBackedUp, snoozeBackup } = store
+  const { colleges, scholarships, updateCollege, addSampleData, removeSampleData, withUndo, markBackedUp, snoozeBackup } = store
   const [confirmOpen, setConfirmOpen] = useState(false)
   const isEmpty = colleges.length + scholarships.length === 0
   const hasSample = [...colleges, ...scholarships].some((item) => item.sample)
@@ -54,7 +56,22 @@ export default function Dashboard() {
   // Next 60 days, including milestones added on a college page
   const upcoming = collectEvents(colleges, scholarships).filter((e) => e.days >= 0 && e.days <= 60)
 
-  const steps = nextSteps(colleges)
+  // A step you tick stays a moment, so you can see it happen
+  const steps = nextSteps(colleges).slice(0, 5)
+  const [ticked, setTicked] = useState(null) // { steps, keys }
+  const shownSteps = ticked?.steps ?? steps
+  const { list } = useGlide()
+  const stepKey = ({ college, item }) => `${college.id}-${item.key}`
+  useEffect(() => {
+    if (!ticked) return
+    const timer = setTimeout(() => setTicked(null), 700)
+    return () => clearTimeout(timer)
+  }, [ticked])
+  const toggleStep = (step, done) => {
+    updateCollege(step.college.id, step.item.patch(done))
+    const keys = (ticked?.keys ?? []).filter((k) => k !== stepKey(step))
+    setTicked({ steps: shownSteps, keys: done ? [...keys, stepKey(step)] : keys })
+  }
 
   // ── Status distribution ────────────────────────────────────────
   const statusCounts = {}
@@ -240,23 +257,28 @@ export default function Dashboard() {
 
         {/* Next steps and upcoming events */}
         <div>
-          {steps.length > 0 && (
+          {shownSteps.length > 0 && (
             <div style={{ marginBottom: 28 }}>
               <div className="section-title">What to do next</div>
-              <div className="upcoming-list">
-                {steps.slice(0, 5).map(({ college, item }) => (
-                  <Link key={`${college.id}-${item.key}`} to={`/colleges/${college.id}`} style={{ textDecoration: 'none' }}>
-                    <div className="upcoming-item">
-                      <div className="flex items-center gap-2">
+              <div className="upcoming-list glide-list" ref={list}>
+                {shownSteps.map((step) => {
+                  const { college, item } = step
+                  const done = !!ticked?.keys.includes(stepKey(step))
+                  return (
+                    <div key={stepKey(step)} data-glide={stepKey(step)} className={`upcoming-item step${done ? ' done' : ''}`}>
+                      {item.patch && (
+                        <input type="checkbox" aria-label={`${item.label}, ${college.name}`} checked={done} onChange={(e) => toggleStep(step, e.target.checked)} />
+                      )}
+                      <Link to={`/colleges/${college.id}`} className="flex items-center gap-2">
                         <CollegeLogo college={college} />
-                        <div>
-                          <div className="upcoming-item__name">{item.label}</div>
-                          <div className="upcoming-item__sub">{college.name}{item.detail && ` · ${item.detail}`}</div>
-                        </div>
-                      </div>
+                        <span>
+                          <span className="upcoming-item__name"><span className="strike">{item.label}</span></span>
+                          <span className="upcoming-item__sub">{college.name}{item.detail && ` · ${item.detail}`}</span>
+                        </span>
+                      </Link>
                     </div>
-                  </Link>
-                ))}
+                  )
+                })}
               </div>
             </div>
           )}

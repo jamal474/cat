@@ -14,7 +14,10 @@ export function applyTheme(theme) {
 }
 
 export function setTheme(theme) {
-  applyTheme(theme)
+  // Fades from one to the other, where the browser can
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (document.startViewTransition && !still) document.startViewTransition(() => applyTheme(theme))
+  else applyTheme(theme)
   try { localStorage.setItem(KEY, theme) } catch { /* only a preference */ }
 }
 

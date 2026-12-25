@@ -19,6 +19,7 @@ import Checklist from './Checklist.jsx'
 import CollegeTimeline from './CollegeTimeline.jsx'
 import { formatDate } from '../../utils/dates.js'
 import { copyCollege } from '../../utils/copyCollege.js'
+import { cheerIfAdmitted } from '../../utils/toast.js'
 import { compareScores } from '../../utils/scores.js'
 
 const SOP_LABELS = {
@@ -108,6 +109,7 @@ export default function CollegePage() {
 
   const handleUpdate = (data) => {
     updateCollege(id, data)
+    cheerIfAdmitted(college, data)
   }
 
   const handleDelete = () => {

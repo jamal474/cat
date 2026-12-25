@@ -77,7 +77,7 @@ export default function Timeline() {
               type="checkbox"
               checked={showPast}
               onChange={(e) => setShowPast(e.target.checked)}
-              style={{ accentColor: 'var(--accent)' }}
+             
             />
             Show past dates
           </label>

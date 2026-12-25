@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Cloud, RefreshCw } from 'lucide-react'
+import BusyIcon from '../shared/BusyIcon.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import SettingRow from './SettingRow.jsx'
 import { loadGoogle } from '../../sync/drive.js'
@@ -39,7 +40,7 @@ export default function SyncRow() {
         ) : status === 'paused' ? (
           <button className="btn btn-primary" id="resume-drive" onClick={connect}><RefreshCw size={14} /> Resume sync</button>
         ) : (
-          <button className="btn btn-ghost" id="sync-now" disabled={status === 'syncing'} onClick={syncNow}><RefreshCw size={14} /> Sync now</button>
+          <button className="btn btn-ghost" id="sync-now" disabled={status === 'syncing'} onClick={syncNow}><BusyIcon icon={RefreshCw} busy={status === 'syncing'} ok={status === 'idle'} /> Sync now</button>
         )}
       </SettingRow>
       {connected && (

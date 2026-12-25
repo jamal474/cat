@@ -248,9 +248,10 @@ body {
 }
 
 .sidebar-link.active {
-  background: var(--accent-subtle);
   color: var(--accent);
 }
+
+.sidebar-link.active:hover { background: none; }
 
 .sidebar-link.active svg {
   color: var(--accent);
@@ -361,6 +362,8 @@ body {
   line-height: 1;
 }
 
+.btn:active:not(:disabled) { transform: scale(0.97); }
+
 .btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;
@@ -459,6 +462,18 @@ body {
   line-height: 1.6;
 }
 
+/* ── Tick boxes ──────────────────────────────────────────────────── */
+input[type='checkbox'] { position: relative; appearance: none; width: 16px; height: 16px; flex-shrink: 0; border: 1.5px solid var(--text-muted); border-radius: 4px; background: none; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
+input[type='checkbox']:checked { background: var(--button); border-color: var(--button); }
+input[type='checkbox']:disabled { opacity: 0.6; cursor: default; }
+input[type='checkbox']:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input[type='checkbox']::after { content: ''; position: absolute; inset: 0; background: #fff; clip-path: inset(0 100% 0 0); transition: clip-path 0.2s ease-out 0.05s; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.5 5 9l4.5-5.500'/%3E%3C/svg%3E") center / 100% no-repeat; }
+input[type='checkbox']:checked::after { clip-path: inset(0); }
+
+/* A line drawn through what's done */
+.strike { background: linear-gradient(currentColor, currentColor) 0 55% / 0 1px no-repeat; transition: background-size 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.25s; }
+.done .strike { background-size: 100% 1px; }
+
 /* ── Dropdowns ───────────────────────────────────────────────────── */
 .select { display: flex; align-items: center; gap: 8px; text-align: left; line-height: 1.4; cursor: pointer; }
 .select:hover { border-color: var(--border-hover); }
@@ -478,6 +493,8 @@ body {
   transform-origin: var(--radix-popover-content-transform-origin); animation: menu-open 0.12s ease-out;
 }
 @keyframes menu-open { from { opacity: 0; transform: scale(0.97); } }
+.menu[data-state='closed'] { animation: menu-close 0.1s ease-in forwards; }
+@keyframes menu-close { to { opacity: 0; transform: scale(0.97); } }
 .menu__list { padding: 4px; overflow-y: auto; outline: none; overscroll-behavior: contain; }
 .menu__item { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--r-sm); font-size: 13px; line-height: 1.4; color: var(--text-secondary); cursor: pointer; }
 .menu__item.active { background: var(--accent-subtle); color: var(--text-primary); }
@@ -661,6 +678,9 @@ body {
   border-top: 1px solid var(--border);
 }
 
+.dialog-overlay[data-state='closed'] { animation: fadeOut 0.14s ease-in forwards; }
+.dialog-content[data-state='closed'] { animation: slideOut 0.14s ease-in forwards; }
+
 /* ── Confirm dialog ──────────────────────────────────────────────── */
 .confirm-content {
   max-width: 440px;
@@ -684,6 +704,9 @@ body {
   from { opacity: 0; transform: translate(-50%, -46%); }
   to   { opacity: 1; transform: translate(-50%, -50%); }
 }
+
+@keyframes slideOut { to { opacity: 0; transform: translate(-50%, -48%); } }
+@keyframes fadeOut { to { opacity: 0; } }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(10px); }
@@ -762,6 +785,7 @@ body {
 
 /* ── College cards grid ──────────────────────────────────────────── */
 .colleges-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 14px;
@@ -1066,7 +1090,6 @@ body {
 }
 .ProseMirror ul[data-type="taskList"] li > label { margin-top: 3px; flex-shrink: 0; }
 .ProseMirror ul[data-type="taskList"] li > div { flex: 1; }
-.ProseMirror ul[data-type="taskList"] input[type="checkbox"] { accent-color: var(--accent); }
 
 /* ── Timeline ───────────────────────────────────────────────────── */
 .timeline-month { margin-bottom: 32px; }
@@ -1313,6 +1336,7 @@ body {
 
 /* ── Scholarship grid ────────────────────────────────────────────── */
 .scholarship-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 14px;
@@ -1742,11 +1766,11 @@ body {
 
 /* ── Two-way switch ───────────────────────────────────────────────── */
 .segmented { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-sm); overflow: hidden; }
-.segmented button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: none; background: none; color: var(--text-secondary); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; }
-.segmented button[aria-pressed='true'] { background: var(--accent-subtle); color: var(--accent); }
+.segmented button { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: none; background: none; color: var(--text-secondary); font: inherit; font-size: 13px; line-height: 1; cursor: pointer; transition: color 0.15s; }
+.segmented button[aria-pressed='true'] { color: var(--accent); }
 
 /* ── Board ────────────────────────────────────────────────────────── */
-.board { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; }
+.board { position: relative; display: flex; gap: 10px; overflow-x: auto; padding-bottom: 12px; align-items: flex-start; }
 .board__column { flex: 1 0 200px; min-height: 180px; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--bg-surface); }
 .board__column.over { border-color: var(--accent); background: var(--accent-subtle); }
 .board__column h2 { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; margin-bottom: 10px; }
@@ -1754,6 +1778,44 @@ body {
 .board__card.dragging { opacity: 0.4; }
 .board__card a { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--text-primary); text-decoration: none; }
 .board__card small { font-size: 11px; color: var(--text-secondary); }
+
+/* ── Movement ─────────────────────────────────────────────────────── */
+/* One highlight that slides to the chosen item (see useSlider) */
+.slider { position: relative; isolation: isolate; }
+.slider::before {
+  content: ''; position: absolute; z-index: -1; left: 0; top: 0;
+  width: var(--slider-w, 0); height: var(--slider-h, 0); border-radius: var(--r-sm); background: var(--accent-subtle);
+  opacity: var(--slider-opacity, 0); transform: translate(var(--slider-x, 0), var(--slider-y, 0));
+  transition: transform var(--slider-time, 0s) cubic-bezier(0.2, 0.8, 0.2, 1), width var(--slider-time, 0s), height var(--slider-time, 0s), opacity 0.15s;
+}
+.segmented.slider::before { border-radius: 0; }
+.glide-list { position: relative; }
+
+.rolling { display: inline-grid; overflow: hidden; vertical-align: bottom; }
+.rolling > span { grid-area: 1 / 1; }
+.rolling__new { animation: roll-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rolling__old { opacity: 0; animation: roll-out 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.rolling[data-way='down'] { --roll: -100%; }
+@keyframes roll-in { from { opacity: 0; transform: translateY(var(--roll, 100%)); } }
+@keyframes roll-out { from { opacity: 1; } to { opacity: 0; transform: translateY(calc(-1 * var(--roll, 100%))); } }
+
+.tick path { stroke-dasharray: 1; animation: draw 0.25s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+/* When a college becomes Admitted */
+.cheer { position: relative; display: block; }
+.cheer__cat { position: relative; display: block; overflow: visible; animation: cheer-hop 0.7s ease-out 0.15s; }
+.cheer__ring { position: absolute; inset: 0; border: 2px solid var(--accent); border-radius: 50%; opacity: 0; animation: cheer-ring 0.8s ease-out 0.15s; }
+.cheer__tassel { transform-origin: 43.5px 16px; animation: cheer-swing 1.2s ease-out 0.15s; }
+@keyframes cheer-hop { 35% { transform: translateY(-7px) rotate(-3deg); } 65% { transform: none; } 80% { transform: translateY(-2px); } }
+@keyframes cheer-swing { 20% { transform: rotate(26deg); } 45% { transform: rotate(-20deg); } 65% { transform: rotate(12deg); } 85% { transform: rotate(-5deg); } }
+@keyframes cheer-ring { from { opacity: 0.55; transform: scale(0.7); } to { opacity: 0; transform: scale(1.4); } }
+
+.step { justify-content: flex-start; gap: 12px; }
+.step a { flex: 1; min-width: 0; color: inherit; text-decoration: none; }
+.step a > span:last-child > span { display: block; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
 
 /* ── Toasts ───────────────────────────────────────────────────────── */
 .toast-area { position: fixed; bottom: 20px; left: 0; right: 0; display: flex; justify-content: center; z-index: 200; pointer-events: none; }
@@ -1857,9 +1919,9 @@ body {
 .checklist { list-style: none; margin: 10px 0 12px; }
 .checklist li { display: flex; align-items: center; min-height: 32px; }
 .checklist label { display: flex; align-items: baseline; gap: 10px; flex: 1; font-size: 13px; cursor: pointer; }
-.checklist input { accent-color: var(--accent); width: 14px; height: 14px; flex-shrink: 0; align-self: center; }
+.checklist input { align-self: center; }
 .checklist small { color: var(--text-muted); font-size: 11px; }
-.checklist label.done > span { color: var(--text-muted); text-decoration: line-through; }
+.checklist label.done > .strike { color: var(--text-muted); }
 .college-card__progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 11px; color: var(--text-muted); }
 .college-card__progress .progress-bar { flex: 1; }
 
@@ -1870,7 +1932,6 @@ body {
 .summary-options { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; font-size: 13px; }
 .summary-options .input { flex: 1 1 200px; width: auto; }
 .summary-options label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
-.summary-options input[type='checkbox'] { accent-color: var(--accent); }
 
 .summary { padding: 28px; }
 .summary h2 { font-size: 20px; }
@@ -1899,3 +1960,8 @@ body {
 
 .welcome .welcome__links { margin: 14px 0 0; font-size: 12px; }
 .welcome__links a { color: var(--text-secondary); }
+
+/* ── For people who asked their device for less movement ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

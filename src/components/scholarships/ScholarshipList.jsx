@@ -6,6 +6,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 import ScholarshipForm from './ScholarshipForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
+import { useGlide } from '../shared/motion.js'
 import { formatDate, daysUntil } from '../../utils/dates.js'
 
 const STATUS_COLORS = {
@@ -43,7 +44,7 @@ function ScholarshipCard({ scholarship, colleges, onEdit, onDelete }) {
   }
 
   return (
-    <Link to={`/scholarships/${id}`} className="scholarship-card" id={`scholarship-card-${id}`}>
+    <Link to={`/scholarships/${id}`} className="scholarship-card" id={`scholarship-card-${id}`} data-glide={scholarship.id}>
       <div className="flex items-center justify-between mb-2">
         <span
           className="badge"
@@ -126,6 +127,8 @@ export default function ScholarshipList() {
   const [formOpen, setFormOpen]     = useState(false)
   const [editTarget, setEditTarget] = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
+
+  const { list } = useGlide()
 
   const filtered = scholarships
     .filter((s) => {
@@ -229,7 +232,7 @@ export default function ScholarshipList() {
           }
         />
       ) : (
-        <div className="scholarship-grid">
+        <div className="scholarship-grid" ref={list}>
           {filtered.map((s) => (
             <ScholarshipCard
               key={s.id}

@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Check, RefreshCw, Trash2, X } from 'lucide-react'
+import CatCheer from '../shared/CatCheer.jsx'
 import { dismissToast, useToast } from '../../utils/toast.js'
 
 const LEAVE = 160 // the same as toast-out in index.css
 const ICONS = {
+  cat: <CatCheer />,
   done: <Check size={16} color="var(--accent)" />,
   delete: <Trash2 size={16} color="var(--text-secondary)" />,
   refresh: <RefreshCw size={16} color="var(--warning)" />,

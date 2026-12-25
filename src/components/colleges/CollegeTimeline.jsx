@@ -197,7 +197,7 @@ export default function CollegeTimeline({ college, onUpdate }) {
               type="checkbox"
               checked={showPast}
               onChange={(e) => setShowPast(e.target.checked)}
-              style={{ accentColor: 'var(--accent)', width: 13, height: 13 }}
+              style={{ width: 13, height: 13 }}
             />
             Show past
           </label>

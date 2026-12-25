@@ -4,6 +4,7 @@ import { Upload } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import { EMPTY_COLLEGE } from '../colleges/emptyCollege.js'
 import Field from '../shared/Field.jsx'
+import Segmented from '../shared/Segmented.jsx'
 import Select from '../shared/Select.jsx'
 import { FIELDS, detectDayFirst, guessColumns, isSame, parseTable, rowsToColleges } from '../../utils/spreadsheet.js'
 import { lookupUniversity, searchUniversities } from '../../utils/universities.js'
@@ -124,10 +125,10 @@ export default function ImportPage() {
       {ambiguous && (
         <div className="notice">
           <span>How should {dateCells.find((c) => /^\d/.test(c))} be read?</span>
-          <span className="segmented">
-            <button id="day-first" aria-pressed={dayFirst === true} onClick={() => setDayFirst(true)}>Day first</button>
-            <button id="month-first" aria-pressed={dayFirst === false} onClick={() => setDayFirst(false)}>Month first</button>
-          </span>
+          <Segmented
+            label="Date order" value={dayFirst} onChange={setDayFirst}
+            options={[{ value: true, label: 'Day first', id: 'day-first' }, { value: false, label: 'Month first', id: 'month-first' }]}
+          />
         </div>
       )}
 

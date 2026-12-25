@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom'
 import { Ellipsis, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import ResumeSync from './ResumeSync.jsx'
 import { navItems } from './navItems.js'
+import { useSlider } from '../shared/motion.js'
 import { useStore } from '../../store/StoreContext.jsx'
 
 const COLLAPSED_KEY = 'sidebar-collapsed'
@@ -31,6 +32,8 @@ export default function Sidebar() {
     )
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  const box = useSlider('.sidebar-link.active')
 
   const counts = {
     '/colleges': colleges.length,
@@ -61,7 +64,7 @@ export default function Sidebar() {
 
   return (
     <aside className={`sidebar${collapsed ? ' sidebar--collapsed' : ''}`}>
-      <div className="sidebar-inner">
+      <div className="sidebar-inner slider" ref={box}>
 
         {/* Logo row */}
         {collapsed ? (

@@ -8,6 +8,11 @@ import { STATUSES } from './statuses.js'
 import QuickAdd from './QuickAdd.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
+import { cheerIfAdmitted } from '../../utils/toast.js'
+import Segmented from '../shared/Segmented.jsx'
+import { useGlide } from '../shared/motion.js'
+
+const VIEW_KEY = 'cat-college-view'
 
 const ALL_STATUSES = [
   { value: 'all',          label: 'All' },
@@ -27,8 +32,6 @@ const ALL_CATEGORIES = [
   { value: 'safe',      label: 'Safe' },
   { value: '',          label: 'Uncategorised' },
 ]
-
-const VIEW_KEY = 'cat-college-view'
 
 export default function CollegeList() {
   const { colleges, addCollege, updateCollege, deleteCollege, withUndo } = useStore()
@@ -73,6 +76,8 @@ export default function CollegeList() {
     return a.applicationDeadline.localeCompare(b.applicationDeadline)
   })
 
+  const { list } = useGlide()
+
   const changeView = (next) => {
     setView(next)
     try { localStorage.setItem(VIEW_KEY, next) } catch { /* only a preference */ }
@@ -92,6 +97,7 @@ export default function CollegeList() {
   const handleSubmit = (data) => {
     if (editTarget) {
       updateCollege(editTarget.id, data)
+      cheerIfAdmitted(editTarget, data)
     } else {
       addCollege(data)
     }
@@ -109,7 +115,12 @@ export default function CollegeList() {
   const move = (id, status) => {
     const college = colleges.find((c) => c.id === id)
     const label = STATUSES.find((s) => s.value === status).label
-    withUndo(`${college.name} moved to ${label}`, () => updateCollege(id, { status }), { icon: 'done' })
+    const admitted = status === 'admitted'
+    withUndo(
+      admitted ? `You got into ${college.name}!` : `${college.name} moved to ${label}`,
+      () => updateCollege(id, { status }),
+      { icon: admitted ? 'cat' : 'done' }
+    )
   }
 
   const confirmDelete = () => {
@@ -128,10 +139,10 @@ export default function CollegeList() {
           </div>
         </div>
         <div className="page-actions">
-          <div className="segmented" role="group" aria-label="View">
-            <button aria-pressed={view === 'cards'} onClick={() => changeView('cards')}><LayoutGrid size={13} /> Cards</button>
-            <button id="board-view" aria-pressed={view === 'board'} onClick={() => changeView('board')}><Columns3 size={13} /> Board</button>
-          </div>
+          <Segmented
+            label="View" value={view} onChange={changeView}
+            options={[{ value: 'cards', label: 'Cards', icon: LayoutGrid }, { value: 'board', label: 'Board', icon: Columns3, id: 'board-view' }]}
+          />
           <button
             id="add-college-btn"
             className="btn btn-primary"
@@ -236,14 +247,13 @@ export default function CollegeList() {
       ) : view === 'board' ? (
         <CollegeBoard colleges={sorted} onMove={move} />
       ) : (
-        <div className="colleges-grid">
-          {sorted.map((c, i) => (
+        <div className="colleges-grid" ref={list}>
+          {sorted.map((c) => (
             <CollegeCard
               key={c.id}
               college={c}
               onEdit={() => handleEdit(c)}
               onDelete={() => handleDelete(c)}
-              style={{ animationDelay: `${i * 30}ms` }}
             />
           ))}
         </div>

@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Download, Moon, Sun, Table, Trash2, Upload } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
+import Segmented from '../shared/Segmented.jsx'
 import SettingRow from './SettingRow.jsx'
 import SyncRow from './SyncRow.jsx'
 import { useSync } from '../../sync/SyncContext.jsx'
@@ -78,10 +79,10 @@ export default function SettingsPage() {
       <section className="settings-card">
         <h2>This app</h2>
         <SettingRow title="Theme">
-          <div className="segmented" role="group" aria-label="Theme">
-            <button id="theme-dark" aria-pressed={theme === 'dark'} onClick={() => setTheme('dark')}><Moon size={13} /> Dark</button>
-            <button id="theme-light" aria-pressed={theme === 'light'} onClick={() => setTheme('light')}><Sun size={13} /> Light</button>
-          </div>
+          <Segmented
+            label="Theme" value={theme} onChange={setTheme}
+            options={[{ value: 'dark', label: 'Dark', icon: Moon, id: 'theme-dark' }, { value: 'light', label: 'Light', icon: Sun, id: 'theme-light' }]}
+          />
         </SettingRow>
         {!isInstalled() && (
           <SettingRow

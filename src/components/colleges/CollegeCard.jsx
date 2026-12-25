@@ -47,7 +47,7 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
   }
 
   return (
-    <Link to={`/colleges/${id}`} className="college-card" id={`college-card-${id}`}>
+    <Link to={`/colleges/${id}`} className="college-card" id={`college-card-${id}`} data-glide={id}>
       <div className="college-card__header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flex: 1, minWidth: 0 }}>
           <CollegeLogo college={college} />
