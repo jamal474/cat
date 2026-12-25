@@ -22,8 +22,8 @@ Keep all your college applications in one place: deadlines, requirements, schola
 - **Take notes.** Every college and scholarship has its own page for notes and to-do lists.
 - **Bring what you already have.** Paste your list from Excel or Google Sheets.
 - **Share a summary** with parents or a counsellor, printed, as a PDF or as text.
-- **Keep your phone and computer in step.** Connect your own Google Drive on the **Backup** page, if you want to, and your colleges show up on every device.
-- **Use it anywhere.** On your phone or computer, in a light or dark theme, and without internet once you've opened it. To put it on your phone's home screen, use **Install app** on the More page, or Share and then Add to Home Screen on an iPhone.
+- **Keep your phone and computer in step.** Connect your own Google Drive in **Settings**, if you want to, and your colleges show up on every device.
+- **Use it anywhere.** On your phone or computer, in a light or dark theme, and without internet once you've opened it. To put it on your phone's home screen, use **Install app** in Settings (under **More**), or Share and then Add to Home Screen on an iPhone.
 
 Not sure where to start? Choose **Look around with example data** on the dashboard.
 
@@ -31,7 +31,7 @@ Not sure where to start? Choose **Look around with example data** on the dashboa
 
 Everything you add is saved in the browser you're using, on that device. If you turn on sync, a copy is also kept in your own Google Drive. We never see either one.
 
-That also means it's up to you to keep it safe. If you clear your browsing data, it's gone. The app reminds you now and then to download a copy from the **Backup** page. You can use the same file to move to another browser or computer.
+That also means it's up to you to keep it safe. If you clear your browsing data, it's gone. The app reminds you now and then to download a copy from **Settings**. You can use the same file to move to another browser or computer.
 
 **About sync:** it's off until you connect it. CAT can only see the one file it keeps in your Drive, never your other files. If two devices change the same college, the later change wins. Google asks you to confirm again about once an hour, with one click on **Resume sync**. Until then, your changes are safe on your device.
 
