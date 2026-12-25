@@ -10,6 +10,7 @@ import RecommendersPage from './components/recommenders/RecommendersPage.jsx'
 import SummaryPage from './components/summary/SummaryPage.jsx'
 import ImportPage from './components/import/ImportPage.jsx'
 import MorePage from './components/layout/MorePage.jsx'
+import PrivacyPage from './components/layout/PrivacyPage.jsx'
 import ProfilePage from './components/profile/ProfilePage.jsx'
 import BackupPage from './components/backup/BackupPage.jsx'
 import ScholarshipList from './components/scholarships/ScholarshipList.jsx'
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/offers" element={<OffersPage />} />
             <Route path="/recommenders" element={<RecommendersPage />} />
             <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/more" element={<MorePage />} />
             <Route path="/summary" element={<SummaryPage />} />
             <Route path="/import" element={<ImportPage />} />
