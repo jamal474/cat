@@ -4,7 +4,7 @@ What changed in each version of College Application Tracker. Versions follow [Se
 
 To release: update `version` in `package.json` (then run `npm install`), add a section here, commit, then push a matching tag such as `v1.2.0`. GitHub Actions publishes the release.
 
-## Unreleased
+## [v1.2.0] - 2026-12-25
 
 ### Added
 - To-do list for every college, with progress on each card and next steps on the dashboard
@@ -59,4 +59,5 @@ First version anyone can use in the browser, at [sabo.sh/cat](https://sabo.sh/ca
 
 First version: colleges, requirements, deadlines, scholarships, notes and a timeline.
 
+[v1.2.0]: https://github.com/jamal474/cat/releases/tag/v1.2.0
 [v1.1.0]: https://github.com/jamal474/cat/releases/tag/v1.1.0
