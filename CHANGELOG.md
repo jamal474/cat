@@ -7,7 +7,23 @@ To release: update `version` in `package.json` (then run `npm install`), add a s
 ## Unreleased
 
 ### Added
+- To-do list for every college, with progress on each card and next steps on the dashboard
+- My profile: enter your test scores once and see which colleges' minimums you meet
+- Recommenders page, with a reminder email for letters that are still open
+- Essays with prompts, word limits, drafts and earlier versions
+- Estimated cost of the whole degree, also in your own currency
+- Offers page to compare the colleges that admitted you
+- Board view: drag colleges from one status to the next
+- Quick way to add a college, and a Copy button for a second program there
+- Import from Excel, Google Sheets or a CSV file
+- Undo after deleting, and a reminder to download a backup
+- Install it as an app, and use it offline
+- Light theme
+- Print or share a summary
 - A logo: a cat in a graduation cap, on the browser tab, in the app and in the README
+
+### Changed
+- On phones, the pages that don't fit in the tab bar are under More
 
 ### Fixed
 - The browser tab showed the icon of another site on the same domain

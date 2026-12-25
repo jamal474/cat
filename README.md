@@ -12,11 +12,17 @@ Keep all your college applications in one place: deadlines, requirements, schola
 
 - **Add a college in seconds.** Start typing its name and pick it from the list. The location, website and logo are filled in for you, for colleges all over the world.
 - **Never miss a deadline.** See what's coming up, and add the dates to Google Calendar, Apple Calendar or Outlook with reminders.
-- **Track what each college needs.** Test scores, essays, transcripts and recommendation letters.
-- **Compare colleges side by side.** Cost, deadlines and requirements in one table.
+- **Know what to do next.** Every college has a to-do list, and the dashboard shows the most urgent steps.
+- **See where you stand.** Enter your GRE and English scores once, and each college shows whether you meet its minimums.
+- **Keep track of recommendation letters.** Who is writing for which college, what is still open, and a ready-made reminder email.
+- **Write your essays.** Prompts, word limits, drafts and earlier versions, all with the college they belong to.
+- **Know the real cost.** Tuition and living costs for the whole degree, minus your scholarships, in US dollars and your own currency.
+- **Compare colleges and offers side by side.** Or drag them across a board from Wishlist to Admitted.
 - **Find funding.** Keep scholarships and their deadlines next to your colleges.
 - **Take notes.** Every college and scholarship has its own page for notes and to-do lists.
-- **Use it on your phone** as well as your computer.
+- **Bring what you already have.** Paste your list from Excel or Google Sheets.
+- **Share a summary** with parents or a counsellor, printed, as a PDF or as text.
+- **Use it anywhere.** On your phone or computer, in a light or dark theme, and without internet once you've opened it. To put it on your phone's home screen, use **Install app** on the More page, or Share and then Add to Home Screen on an iPhone.
 
 Not sure where to start? Choose **Look around with example data** on the dashboard.
 
@@ -24,7 +30,7 @@ Not sure where to start? Choose **Look around with example data** on the dashboa
 
 Everything you add is saved in the browser you're using, on that device. We never see it.
 
-That also means it's up to you to keep it safe. If you clear your browsing data, it's gone. Open the **Backup** page now and then and download a copy. You can use the same file to move to another browser or computer.
+That also means it's up to you to keep it safe. If you clear your browsing data, it's gone. The app reminds you now and then to download a copy from the **Backup** page. You can use the same file to move to another browser or computer.
 
 The app contacts a few other services to look things up:
 
@@ -33,6 +39,9 @@ The app contacts a few other services to look things up:
 | You type a college name | What you typed | [OpenAlex](https://openalex.org) and [ROR](https://ror.org), free lists of the world's universities |
 | You pick a US college | The college's name | [College Scorecard](https://collegescorecard.ed.gov), from the US Department of Education |
 | A logo is shown | The college's web address | Google's website icon service |
+| You set another currency, or have an award in one | Nothing about you, only a request for today's rates | [Frankfurter](https://frankfurter.dev), rates from the European Central Bank |
+
+The copy at sabo.sh also counts visits with Cloudflare Web Analytics. It never sees what you add. A copy you host yourself doesn't have it.
 
 ## Good to know
 
