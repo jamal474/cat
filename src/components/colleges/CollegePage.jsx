@@ -6,6 +6,7 @@ import {
   FileText, BookOpen, Plane, Trophy, Linkedin, Users, Link2, Layers,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
+import CollegeLogo from './CollegeLogo.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import CollegeForm from './CollegeForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
@@ -138,6 +139,7 @@ export default function CollegePage() {
       <div className="page-header" style={{ marginBottom: 24 }}>
         <div>
           <div className="flex items-center gap-3 mb-2">
+            <CollegeLogo college={college} size={40} />
             <h1 className="page-title" style={{ fontSize: 26 }}>{name}</h1>
             {ranking && (
               <span

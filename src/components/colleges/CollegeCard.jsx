@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, MapPin, DollarSign, Pencil, Trash2, Trophy } from 'lucide-react'
+import CollegeLogo from './CollegeLogo.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import { formatDate, daysUntil } from '../../utils/dates.js'
 
@@ -44,6 +45,7 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
     <Link to={`/colleges/${id}`} className="college-card" id={`college-card-${id}`}>
       <div className="college-card__header">
         <div style={{ display: 'flex', alignItems: 'center', gap: 7, flex: 1, minWidth: 0 }}>
+          <CollegeLogo college={college} />
           {ranking && (
             <span
               title="University ranking"

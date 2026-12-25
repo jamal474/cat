@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import { daysUntil } from '../../utils/dates.js'
+import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 
 const STATUS_COLORS = {
@@ -196,9 +197,12 @@ export default function Dashboard() {
                     style={{ textDecoration: 'none' }}
                   >
                     <div className="upcoming-item">
-                      <div>
-                        <div className="upcoming-item__name">{c.name}</div>
-                        <div className="upcoming-item__sub">{c.program || 'No program'}</div>
+                      <div className="flex items-center gap-2">
+                        <CollegeLogo college={c} />
+                        <div>
+                          <div className="upcoming-item__name">{c.name}</div>
+                          <div className="upcoming-item__sub">{c.program || 'No program'}</div>
+                        </div>
                       </div>
                       <StatusBadge status={c.status} />
                     </div>
