@@ -11,6 +11,7 @@ To release: update `version` in `package.json` (then run `npm install`), add a s
 
 ### Fixed
 - The browser tab showed the icon of another site on the same domain
+- Some colleges, such as NYU and the University of Siegen, showed initials although they have an icon
 
 ## [v1.1.0] - 2026-12-25
 

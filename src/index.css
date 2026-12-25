@@ -1528,7 +1528,8 @@ body {
   line-height: 1;
 }
 
-.college-logo img {
+.college-logo object {
+  pointer-events: none; /* so clicks reach the card behind it */
   width: 100%;
   height: 100%;
   padding: 10%;
