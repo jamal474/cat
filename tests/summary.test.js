@@ -14,7 +14,7 @@ describe('summary', () => {
   })
   it('writes plain text, with costs only when wanted', () => {
     const groups = groupForSummary(colleges)
-    expect(summaryText(groups, { title: 'Mine' })).toContain('- A: MS CS; due Jan 5, 2099; about $20,000 in total')
+    expect(summaryText(groups, { title: 'Mine' })).toContain('- A: MS CS; due Jan 5, 2099; about $20,000 in total (tuition only)')
     expect(summaryText(groups, { title: 'Mine', costs: false })).not.toContain('$')
     expect(summaryText(groups, { title: 'Mine' })).toContain('\n- B')
   })

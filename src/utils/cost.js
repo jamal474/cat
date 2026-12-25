@@ -46,6 +46,10 @@ export function estimateCost(college, scholarships = [], rates = {}) {
   }
 }
 
+/** Says what a price leaves out, so half a total isn't mistaken for the whole. */
+export const partial = (cost) =>
+  cost.complete ? '' : cost.tuition ? ' (tuition only)' : ' (living costs only)'
+
 export function formatMoney(amount, currency = 'USD') {
   try {
     return new Intl.NumberFormat(undefined, { style: 'currency', currency, maximumFractionDigits: 0 }).format(amount)

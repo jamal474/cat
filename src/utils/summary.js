@@ -1,6 +1,6 @@
 import { STATUSES } from '../components/colleges/statuses.js'
 import { formatDate } from './dates.js'
-import { estimateCost, formatMoney } from './cost.js'
+import { estimateCost, formatMoney, partial } from './cost.js'
 
 /** Colleges grouped by status, furthest along first, for showing to someone else. */
 const ORDER = ['admitted', 'waitlisted', 'applied', 'applying', 'considering', 'wishlist', 'rejected']
@@ -29,7 +29,7 @@ export function summaryText(groups, { title, costs = true, scholarships = [], ra
         c.program,
         [c.city, c.country].filter(Boolean).join(', '),
         c.applicationDeadline && `due ${formatDate(c.applicationDeadline)}`,
-        cost && `about ${formatMoney(cost.net)} in total`,
+        cost && `about ${formatMoney(cost.net)} in total${partial(cost)}`,
       ].filter(Boolean)
       lines.push(`- ${c.name}${facts.length ? `: ${facts.join('; ')}` : ''}`)
     })

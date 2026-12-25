@@ -7,7 +7,7 @@ import { Money } from '../colleges/CostPanel.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 import { useRates } from '../shared/useRates.js'
 import { progress } from '../../utils/checklist.js'
-import { estimateCost } from '../../utils/cost.js'
+import { estimateCost, partial } from '../../utils/cost.js'
 import { formatDate } from '../../utils/dates.js'
 import { groupForSummary, summaryText } from '../../utils/summary.js'
 import { applyTheme, getTheme } from '../../utils/theme.js'
@@ -16,7 +16,7 @@ import { applyTheme, getTheme } from '../../utils/theme.js'
 function usePrintInLight() {
   useEffect(() => {
     let previous = null
-    const before = () => { previous = getTheme(); applyTheme('light') }
+    const before = () => { previous ??= getTheme(); applyTheme('light') }
     const after = () => { if (previous) applyTheme(previous); previous = null }
     window.addEventListener('beforeprint', before)
     window.addEventListener('afterprint', after)
@@ -104,7 +104,7 @@ export default function SummaryPage() {
                   <div className="summary__facts">
                     {c.applicationDeadline && <span>Due {formatDate(c.applicationDeadline)}</span>}
                     {['considering', 'applying'].includes(group.status) && <span>{done} of {total} steps done</span>}
-                    {cost && <span><Money usd={cost.net} /></span>}
+                    {cost && <span><Money usd={cost.net} />{partial(cost)}</span>}
                   </div>
                 </div>
               )
