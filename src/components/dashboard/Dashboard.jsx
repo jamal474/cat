@@ -83,7 +83,7 @@ export default function Dashboard() {
           <h2>Keep every application in one place</h2>
           <p>
             CAT is a free College Application Tracker. Search for a college and its details are filled in for you. Then track deadlines,
-            requirements, scholarships and notes. There is no account: what you add stays in this browser.
+            requirements, scholarships and notes. There is no account: what you add stays in this browser, or syncs through your own Google Drive if you choose.
           </p>
           <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
             <Link to="/colleges" className="btn btn-primary">Add your first college</Link>

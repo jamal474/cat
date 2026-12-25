@@ -5,17 +5,9 @@ import { fingerprint, toShared } from './merge.js'
 import { syncOnce } from './syncOnce.js'
 
 const KEY = 'cat-drive' // { token, expiresAt, lastSync } while connected
-const PREVIEW_KEY = 'cat-drive-preview'
 
 const AFTER_EDIT = 4000 // wait for a pause in editing
 const REFRESH = 60000 // look for changes from other devices while the page is open
-
-/**
- * Google only lets listed test accounts in until the app is published there.
- * Until then, sync shows up only after visiting /backup?drive=on once.
- * Set to true after publishing.
- */
-const OPEN_TO_EVERYONE = false
 
 function readSaved() {
   try {
@@ -32,24 +24,12 @@ function save(value) {
   } catch { /* sync still works until the page is closed */ }
 }
 
-function isAvailable() {
-  if (!CLIENT_ID) return false
-  if (OPEN_TO_EVERYONE || readSaved()) return true
-  try {
-    if (new URLSearchParams(window.location.search).get('drive') === 'on') localStorage.setItem(PREVIEW_KEY, '1')
-    return !!localStorage.getItem(PREVIEW_KEY)
-  } catch {
-    return false
-  }
-}
-
 const SyncContext = createContext(null)
 export const useSync = () => useContext(SyncContext)
 
 export function SyncProvider({ children }) {
   const store = useStore()
   const { applyShared } = store
-  const [available] = useState(isAvailable)
   const [connection, setConnection] = useState(readSaved)
   const [status, setStatus] = useState('idle') // idle | syncing | paused | offline | error
   const [message, setMessage] = useState('')
@@ -162,8 +142,8 @@ export function SyncProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ available, connected, status, message, lastSync: connection?.lastSync, connect, disconnect, syncNow }),
-    [available, connected, status, message, connection?.lastSync, connect, disconnect, syncNow]
+    () => ({ available: !!CLIENT_ID, connected, status, message, lastSync: connection?.lastSync, connect, disconnect, syncNow }),
+    [connected, status, message, connection?.lastSync, connect, disconnect, syncNow]
   )
   return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>
 }
