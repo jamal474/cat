@@ -19,6 +19,14 @@ describe('undoChange', () => {
     expect(colleges.map((x) => x.id)).toEqual(['a', 'b', 'z'])
     expect(colleges[0].name).toBe('new')
   })
+  it('makes a changed item count as the latest version once it is put back', () => {
+    const same = c('b', 1)
+    const before = state([c('a', 1, { status: 'applied' }), same])
+    const now = state([c('a', 9, { status: 'admitted' }), same])
+    const { colleges } = undoChange({ before, at: 10 }, now, 30)
+    expect(colleges[0]).toEqual(c('a', 30, { status: 'applied' }))
+    expect(colleges[1]).toBe(same)
+  })
   it('drops what a replaced backup brought in', () => {
     const before = state([c('mine', 1)])
     expect(undoChange({ before, at: 10 }, state([c('theirs', 5)])).colleges.map((x) => x.id)).toEqual(['mine'])
