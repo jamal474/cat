@@ -1,4 +1,6 @@
-# College Application Tracker
+<img src="public/logo.svg" alt="CAT logo: a cat wearing a graduation cap" width="96">
+
+# CAT: College Application Tracker
 
 Keep all your college applications in one place: deadlines, requirements, scholarships and notes.
 
