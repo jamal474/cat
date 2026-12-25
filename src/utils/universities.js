@@ -13,7 +13,7 @@
 const OPENALEX = 'https://api.openalex.org'
 const ROR = 'https://api.ror.org/v2/organizations'
 const SCORECARD = 'https://api.data.gov/ed/collegescorecard/v1/schools.json'
-// DEMO_KEY allows 30 lookups an hour per visitor. See .env.example.
+// DEMO_KEY allows about 30 lookups an hour and 50 a day per visitor. See .env.example.
 const SCORECARD_KEY = import.meta.env?.VITE_SCORECARD_API_KEY || 'DEMO_KEY'
 
 const TIMEOUT_MS = 10000
