@@ -1867,3 +1867,10 @@ body {
   .summary { border: none; padding: 0; }
   .college-logo, .legend-dot { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* ── Plain text pages ─────────────────────────────────────────────── */
+.prose { max-width: 65ch; }
+.prose h2 { font-size: 15px; margin: 24px 0 6px; }
+.prose p, .prose li { color: var(--text-secondary); margin-bottom: 8px; }
+.prose ul { padding-left: 20px; }
+.prose a { color: var(--accent); }

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Ellipsis, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import { useSync } from '../../sync/SyncContext.jsx'
 import AppActions from './AppActions.jsx'
 import { navItems } from './navItems.js'
 import { useStore } from '../../store/StoreContext.jsx'
@@ -9,6 +10,7 @@ const COLLAPSED_KEY = 'sidebar-collapsed'
 
 export default function Sidebar() {
   const { colleges, scholarships } = useStore()
+  const { connected } = useSync()
   const [collapsed, setCollapsed] = useState(
     () => localStorage.getItem(COLLAPSED_KEY) === 'true'
   )
@@ -95,7 +97,7 @@ export default function Sidebar() {
           <div className="sidebar-footer">
             <AppActions />
             <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              Saved only in this browser
+              {connected ? 'Synced with Google Drive' : 'Saved only in this browser'}
             </div>
             <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2, opacity: 0.6 }}>
               v{__APP_VERSION__}

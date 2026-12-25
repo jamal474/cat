@@ -8,6 +8,8 @@ export const emptyState = {
   scholarships: [],
   recommenders: [],
   profile: {}, // the student's own scores and currency
+  profileUpdatedAt: 0,
+  deleted: {}, // { id: time }, see deletions.js
 }
 
 /** Fills in whatever older or partial data doesn't have. */
@@ -20,6 +22,7 @@ export function normalizeState(data) {
     scholarships: list(data.scholarships),
     recommenders: list(data.recommenders),
     profile: data.profile && typeof data.profile === 'object' ? data.profile : {},
+    deleted: data.deleted && typeof data.deleted === 'object' ? data.deleted : {},
   }
 }
 

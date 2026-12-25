@@ -8,6 +8,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 import { downloadBackup, needsBackup } from '../../utils/backup.js'
 import { nextSteps } from '../../utils/checklist.js'
 import { collectEvents } from '../../utils/events.js'
+import { useSync } from '../../sync/SyncContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
@@ -37,6 +38,7 @@ function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
 
 export default function Dashboard() {
   const store = useStore()
+  const { connected } = useSync()
   const { colleges, scholarships, addSampleData, removeSampleData, withUndo, markBackedUp, snoozeBackup } = store
   const [confirmOpen, setConfirmOpen] = useState(false)
   const isEmpty = colleges.length + scholarships.length === 0
@@ -92,7 +94,7 @@ export default function Dashboard() {
         </div>
       )}
 
-      {needsBackup(store) && (
+      {!connected && needsBackup(store) && (
         <div className="notice" id="backup-reminder">
           <span>
             {store.lastBackupAt ? "It's been over a month since your last backup." : "You haven't saved a backup yet."}{' '}

@@ -1,5 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { createSampleData } from '../utils/sampleData.js'
+import { applyShared } from '../sync/merge.js'
+import { blankProfile, trackDeletions } from './deletions.js'
 import { undoChange } from './undo.js'
 import { STORAGE_KEY, emptyState, loadState, normalizeState, parseState, saveState } from './storage.js'
 
@@ -55,9 +57,11 @@ export function useAppStore() {
   }, [])
 
   const actions = useMemo(() => {
-    const colleges = listActions(setState, 'colleges')
-    const scholarships = listActions(setState, 'scholarships')
-    const recommenders = listActions(setState, 'recommenders')
+    // Every change goes through here, so deletions are always recorded
+    const change = (fn) => setState((prev) => trackDeletions(prev, fn(prev)))
+    const colleges = listActions(change, 'colleges')
+    const scholarships = listActions(change, 'scholarships')
+    const recommenders = listActions(change, 'recommenders')
     return {
       /** Runs a change that removes something, and offers to undo it. */
       withUndo(label, change) {
@@ -67,7 +71,7 @@ export function useAppStore() {
       },
       undoLast() {
         setUndo((entry) => {
-          if (entry) setState((now) => undoChange(entry, now))
+          if (entry) change((now) => undoChange(entry, now))
           return null
         })
       },
@@ -84,26 +88,39 @@ export function useAppStore() {
       deleteRecommender: recommenders.remove,
 
       updateProfile: (updates) =>
-        setState((prev) => ({ ...prev, profile: { ...prev.profile, ...updates } })),
+        change((prev) => ({
+          ...prev,
+          profile: { ...prev.profile, ...updates },
+          // Exchange rates refresh by themselves; that isn't an edit
+          profileUpdatedAt: Object.keys(updates).join() === 'rates' ? prev.profileUpdatedAt : Date.now(),
+        })),
+
+      /** Brings in data from the user's other devices. */
+      applyShared: (shared) => setState((prev) => applyShared(prev, shared)),
 
       /** Swap in a whole new set of data (restoring a backup, or starting over). */
       replaceAll: (next) =>
-        setState((prev) => ({ ...normalizeState(next), lastBackupAt: prev.lastBackupAt })),
+        change((prev) => ({
+          ...normalizeState(next),
+          profile: { ...blankProfile(prev.profile), ...next.profile },
+          profileUpdatedAt: Date.now(),
+          lastBackupAt: prev.lastBackupAt,
+        })),
 
-      markBackedUp: () => setState((prev) => ({ ...prev, lastBackupAt: Date.now() })),
+      markBackedUp: () => change((prev) => ({ ...prev, lastBackupAt: Date.now() })),
       snoozeBackup: () =>
-        setState((prev) => ({ ...prev, backupSnoozedUntil: Date.now() + 7 * 86400000 })),
+        change((prev) => ({ ...prev, backupSnoozedUntil: Date.now() + 7 * 86400000 })),
 
       addSampleData() {
         const sample = createSampleData()
-        setState((prev) => ({
+        change((prev) => ({
           ...prev,
           colleges: [...prev.colleges, ...sample.colleges],
           scholarships: [...prev.scholarships, ...sample.scholarships],
         }))
       },
       removeSampleData() {
-        setState((prev) => ({
+        change((prev) => ({
           ...prev,
           colleges: prev.colleges.filter((c) => !c.sample),
           scholarships: prev.scholarships.filter((s) => !s.sample),

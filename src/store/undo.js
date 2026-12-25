@@ -1,4 +1,4 @@
-const LISTS = ['colleges', 'scholarships', 'recommenders']
+import { LISTS } from './deletions.js'
 
 /**
  * Goes back to how things were before a change, but keeps anything edited or
