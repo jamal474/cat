@@ -1562,3 +1562,8 @@ body {
   border-color: var(--danger);
   background: var(--danger-subtle);
 }
+
+/* ── Backup page ──────────────────────────────────────────────────── */
+.backup-section { margin-bottom: 14px; }
+.backup-section h2 { font-size: 15px; font-weight: 600; }
+.backup-section p { font-size: 13px; color: var(--text-secondary); margin: 2px 0 12px; }

@@ -5,6 +5,7 @@ import Dashboard from './components/dashboard/Dashboard.jsx'
 import CollegeList from './components/colleges/CollegeList.jsx'
 import CollegePage from './components/colleges/CollegePage.jsx'
 import Timeline from './components/timeline/Timeline.jsx'
+import BackupPage from './components/backup/BackupPage.jsx'
 import ScholarshipList from './components/scholarships/ScholarshipList.jsx'
 import ScholarshipPage from './components/scholarships/ScholarshipPage.jsx'
 
@@ -18,6 +19,7 @@ export default function App() {
         <Route path="/timeline" element={<Timeline />} />
         <Route path="/scholarships" element={<ScholarshipList />} />
         <Route path="/scholarships/:id" element={<ScholarshipPage />} />
+        <Route path="/backup" element={<BackupPage />} />
       </Routes>
     </Layout>
   )

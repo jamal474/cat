@@ -1,0 +1,54 @@
+const APP_ID = 'college-application-tracker'
+
+export function createBackup({ colleges, scholarships }) {
+  return JSON.stringify(
+    { app: APP_ID, format: 1, exportedAt: new Date().toISOString(), colleges, scholarships },
+    null,
+    2
+  )
+}
+
+function cleanList(list) {
+  if (list === undefined) return []
+  if (!Array.isArray(list)) throw new Error('not a list')
+  const seen = new Set()
+  return list
+    .filter((item) => item && typeof item === 'object' && typeof item.name === 'string')
+    .map((item) => {
+      const id = typeof item.id === 'string' && !seen.has(item.id) ? item.id : crypto.randomUUID()
+      seen.add(id)
+      return { ...item, id }
+    })
+}
+
+/** Reads a backup file. Throws an Error with a message fit to show. */
+export function readBackup(text) {
+  try {
+    const data = JSON.parse(text)
+    if (!data || (!data.colleges && !data.scholarships)) throw new Error('nothing in it')
+    return {
+      exportedAt: data.exportedAt ?? null,
+      colleges: cleanList(data.colleges),
+      scholarships: cleanList(data.scholarships),
+    }
+  } catch {
+    throw new Error("This doesn't look like a College Tracker backup file.")
+  }
+}
+
+function mergeList(current, incoming) {
+  const byId = new Map(current.map((item) => [item.id, item]))
+  incoming.forEach((item) => {
+    const mine = byId.get(item.id)
+    if (!mine || (item.updatedAt ?? 0) > (mine.updatedAt ?? 0)) byId.set(item.id, item)
+  })
+  return [...byId.values()]
+}
+
+/** Adds a backup to the current data. For items in both, the newer edit wins. */
+export function mergeBackup(state, backup) {
+  return {
+    colleges: mergeList(state.colleges, backup.colleges),
+    scholarships: mergeList(state.scholarships, backup.scholarships),
+  }
+}

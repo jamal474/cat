@@ -91,6 +91,11 @@ export function useAppStore() {
     }))
   }, [])
 
+  /** Swap in a whole new set of data (restoring a backup, or starting over). */
+  const replaceAll = useCallback(({ colleges, scholarships }) => {
+    setState({ colleges, scholarships })
+  }, [])
+
   return {
     colleges: state.colleges,
     scholarships: state.scholarships,
@@ -101,5 +106,6 @@ export function useAppStore() {
     addScholarship,
     updateScholarship,
     deleteScholarship,
+    replaceAll,
   }
 }

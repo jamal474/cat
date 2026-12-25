@@ -5,6 +5,7 @@ import {
   GraduationCap,
   Calendar,
   Award,
+  Save,
   PanelLeftClose,
   PanelLeftOpen,
 } from 'lucide-react'
@@ -15,6 +16,7 @@ const navItems = [
   { to: '/colleges', label: 'Colleges', icon: GraduationCap },
   { to: '/timeline', label: 'Timeline', icon: Calendar },
   { to: '/scholarships', label: 'Scholarships', icon: Award },
+  { to: '/backup', label: 'Backup', icon: Save },
 ]
 
 const COLLAPSED_KEY = 'sidebar-collapsed'
@@ -109,7 +111,7 @@ export default function Sidebar() {
         {!collapsed && (
           <div className="sidebar-footer">
             <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              All data saved locally
+              Saved only in this browser
             </div>
             <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2, opacity: 0.6 }}>
               v{__APP_VERSION__}
