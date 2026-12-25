@@ -161,3 +161,10 @@ export async function getUSFigures({ name, website }, signal) {
     gradStudents: school['latest.student.grad_students'] ?? null,
   }
 }
+
+/** Everything known about a picked university. US figures are a bonus, so they may be null. */
+export async function lookupUniversity(rorId, signal) {
+  const details = await getUniversity(rorId, signal)
+  const usFigures = details.country === 'USA' ? await getUSFigures(details, signal).catch(() => null) : null
+  return { ...details, usFigures }
+}

@@ -4,6 +4,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 import CollegeBoard from './CollegeBoard.jsx'
 import CollegeCard from './CollegeCard.jsx'
 import CollegeForm from './CollegeForm.jsx'
+import QuickAdd from './QuickAdd.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 
@@ -38,6 +39,8 @@ export default function CollegeList() {
   const [sortBy, setSortBy]           = useState('deadline') // 'deadline' | 'ranking'
   const [formOpen, setFormOpen]       = useState(false)
   const [editTarget, setEditTarget]   = useState(null)
+  const [quickOpen, setQuickOpen]     = useState(false)
+  const [draft, setDraft]             = useState(null)
   const [deleteTarget, setDeleteTarget] = useState(null)
 
   const filtered = colleges.filter((c) => {
@@ -75,7 +78,13 @@ export default function CollegeList() {
   }
 
   const handleAdd = () => {
+    setQuickOpen(true)
+  }
+
+  const handleFullForm = (fields) => {
+    setQuickOpen(false)
     setEditTarget(null)
+    setDraft(fields)
     setFormOpen(true)
   }
 
@@ -234,10 +243,12 @@ export default function CollegeList() {
       )}
 
       {/* Forms / Dialogs */}
+      <QuickAdd open={quickOpen} onOpenChange={setQuickOpen} onFullForm={handleFullForm} />
       <CollegeForm
         open={formOpen}
         onOpenChange={setFormOpen}
         initial={editTarget}
+        draft={draft}
         onSubmit={handleSubmit}
       />
 

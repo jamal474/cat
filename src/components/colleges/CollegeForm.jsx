@@ -3,6 +3,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { X, Plus, Trash2, Link as LinkIcon } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import { listRecommenders } from '../../utils/recommenders.js'
+import { EMPTY_COLLEGE } from './emptyCollege.js'
 import UniversitySearch from './UniversitySearch.jsx'
 import USFigures from './USFigures.jsx'
 import { getUniversity, getUSFigures } from '../../utils/universities.js'
@@ -50,53 +51,6 @@ const LOR_STATUS_OPTIONS = [
   { value: 'submitted',  label: 'Submitted' },
 ]
 
-const EMPTY_FORM = {
-  name: '',
-  ranking: '',
-  city: '',
-  state_: '',
-  country: '',
-  program: '',
-  department: '',
-  website: '',
-  // Filled in when a university is picked from the search
-  rorId: '',
-  usFigures: null,
-  detailsLink: '',
-  status: 'wishlist',
-  category: '',
-  applicationDeadline: '',
-  documentDeadline: '',
-  interviewDate: '',
-  decisionDate: '',
-  tuitionUSD: '',
-  appFee: '',
-  livingUSD: '',
-  otherUSD: '',
-  programYears: '',
-  // GRE – requirement for this college
-  greRequired: 'required',
-  greCutoffTotal: '',
-  greCutoffVerbal: '',
-  greCutoffQuant: '',
-  greCutoffAWA: '',
-  greWaiverAvailable: false,
-  // English tests – multiple allowed (TOEFL, IELTS, Duolingo…)
-  englishTests: [],
-  // SOP / LOR / Transcript
-  sopStatus: 'not-started',
-  lorRequired: '',
-  lors: [{ name: '', status: 'not-asked' }, { name: '', status: 'not-asked' }],
-  transcriptStatus: 'not-requested',
-  // Visa / notes
-  visaNotes: '',
-  scholarshipAvailable: false,
-  // Specializations being considered
-  specializations: [],
-  // People to contact
-  contacts: [],
-}
-
 function Field({ label, children, colSpan }) {
   const style = colSpan ? { gridColumn: `span ${colSpan}` } : {}
   return (
@@ -107,10 +61,11 @@ function Field({ label, children, colSpan }) {
   )
 }
 
-export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
+/** `initial` edits a college. `draft` starts a new one with some fields filled in. */
+export default function CollegeForm({ open, onOpenChange, initial, draft, onSubmit }) {
   const isEdit = !!initial
   const { colleges, recommenders } = useStore()
-  const [form, setForm] = useState(EMPTY_FORM)
+  const [form, setForm] = useState(EMPTY_COLLEGE)
 
   const [lookup, setLookup] = useState(null) // null | 'loading' | 'done' | 'error'
   const [listOpen, setListOpen] = useState(false)
@@ -120,9 +75,9 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
     lookupCtrl.current?.abort()
     setLookup(null)
     if (open) {
-      setForm(initial ? { ...EMPTY_FORM, ...initial } : EMPTY_FORM)
+      setForm(initial ? { ...EMPTY_COLLEGE, ...initial } : { ...EMPTY_COLLEGE, ...draft })
     }
-  }, [open, initial])
+  }, [open, initial, draft])
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }))
 

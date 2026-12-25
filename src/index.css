@@ -1780,3 +1780,6 @@ body {
 .checklist label.done > span { color: var(--text-muted); text-decoration: line-through; }
 .college-card__progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 11px; color: var(--text-muted); }
 .college-card__progress .progress-bar { flex: 1; }
+
+/* Room for the search results, which would otherwise be cut off */
+.quick-add { overflow: visible; }
