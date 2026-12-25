@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PartyPopper } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
@@ -16,11 +16,15 @@ export default function OffersPage() {
   const offers = colleges
     .filter((c) => c.status === 'admitted')
     .map((college) => ({ college, cost: estimateCost(college, scholarships, rates) }))
-    .sort((a, b) => (a.cost?.net ?? Infinity) - (b.cost?.net ?? Infinity))
+
+  // Sorted once per visit, so a card doesn't jump away while you type in it
+  const [order] = useState(() =>
+    [...offers].sort((a, b) => (a.cost?.net ?? Infinity) - (b.cost?.net ?? Infinity)).map((o) => o.college.id))
+  offers.sort((a, b) => order.indexOf(a.college.id) - order.indexOf(b.college.id))
 
   // Only name a cheapest offer when every price is complete, or it would mislead
   const allPriced = offers.length > 1 && offers.every((o) => o.cost?.complete && o.cost.skipped.length === 0)
-  const lowest = allPriced ? offers[0].cost.net : null
+  const lowest = allPriced ? Math.min(...offers.map((o) => o.cost.net)) : null
 
   return (
     <div>
