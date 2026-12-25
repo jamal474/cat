@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Calendar } from 'lucide-react'
+import { Calendar, CalendarPlus } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import {
   daysUntil,
@@ -10,6 +10,8 @@ import {
   shortMonth,
 } from '../../utils/dates.js'
 import { collectEvents } from '../../utils/events.js'
+import { toICS } from '../../utils/calendar.js'
+import { downloadFile } from '../../utils/download.js'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 
@@ -38,6 +40,7 @@ export default function Timeline() {
   const [showPast, setShowPast] = useState(false)
 
   const events = collectEvents(colleges, scholarships)
+  const upcoming = events.filter((e) => !e.isPast)
 
   // ── Filter ─────────────────────────────────────────────────────
   const filtered = events
@@ -78,6 +81,15 @@ export default function Timeline() {
             />
             Show past dates
           </label>
+          <button
+            className="btn btn-ghost btn-sm"
+            id="export-calendar"
+            disabled={upcoming.length === 0}
+            title="Download your upcoming dates for Google Calendar, Apple Calendar or Outlook"
+            onClick={() => downloadFile('college-deadlines.ics', toICS(upcoming), 'text/calendar')}
+          >
+            <CalendarPlus size={13} /> Add to calendar
+          </button>
         </div>
       </div>
 
