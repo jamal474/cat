@@ -24,7 +24,8 @@
 
   /* Accent – Emerald */
   --accent:        #10b981;
-  --accent-hover:  #059669;
+  --accent-hover:  #06694c;
+  --button:        #08805c; /* dark enough for white text */
   --accent-subtle: rgba(16, 185, 129, 0.12);
   --accent-border: rgba(16, 185, 129, 0.3);
 
@@ -37,6 +38,11 @@
   --info-subtle:    rgba(59, 130, 246, 0.12);
   --success:        #10b981;
   --success-subtle: rgba(16, 185, 129, 0.12);
+
+  /* Category colours */
+  --c-ambitious:    #f472b6;
+  --c-target:       #60a5fa;
+  --c-safe:         #34d399;
 
   /* Status badge colours */
   --s-wishlist:     #818cf8;
@@ -59,6 +65,47 @@
   --r-lg:  14px;
   --r-xl:  20px;
   --r-full: 9999px;
+}
+
+/* ── Light theme ──────────────────────────────────────────────────── */
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-base:      #f6f7f7;
+  --bg-surface:   #ffffff;
+  --bg-elevated:  #f3f5f4;
+  --bg-overlay:   #ffffff;
+  --bg-hover:     #e9edeb;
+
+  --border:       #dfe4e2;
+  --border-hover: #c3cbc8;
+
+  --text-primary:   #14201c;
+  --text-secondary: #4b5a55;
+  --text-muted:     #66736e;
+
+  --accent:        #047857;
+  --accent-hover:  #065f46;
+  --button:        #047857;
+  --accent-subtle: rgba(4, 120, 87, 0.09);
+  --accent-border: rgba(4, 120, 87, 0.35);
+
+  --danger:  #c42b2b;
+  --warning: #a15c07;
+  --info:    #1d5fd1;
+  --success: #047857;
+
+  --c-ambitious: #b8206e;
+  --c-target:    #1d5fd1;
+  --c-safe:      #047857;
+
+  --s-wishlist:     #4f46c8;
+  --s-considering:  #92590a;
+  --s-applying:     #1d5fd1;
+  --s-applied:      #6d3fd4;
+  --s-admitted:     #047857;
+  --s-rejected:     #c42b2b;
+  --s-waitlisted:   #b1470b;
 }
 
 html, body, #root {
@@ -219,7 +266,7 @@ body {
 .sidebar-badge {
   margin-left: auto;
   background: var(--bg-overlay);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 10px;
   font-weight: 600;
   padding: 1px 6px;
@@ -241,7 +288,7 @@ body {
 }
 
 .sidebar-link.active .sidebar-badge {
-  background: var(--accent-subtle);
+  background: none;
   color: var(--accent);
 }
 
@@ -332,9 +379,9 @@ body {
 }
 
 .btn-primary {
-  background: var(--accent);
+  background: var(--button);
   color: #fff;
-  border-color: var(--accent);
+  border-color: var(--button);
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -804,7 +851,7 @@ body {
   font-size: 11px;
   padding: 3px 8px;
   border-radius: var(--r-full);
-  background: var(--bg-overlay);
+  background: var(--bg-hover);
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -1341,7 +1388,7 @@ body {
 
 .progress-bar {
   height: 4px;
-  background: var(--bg-overlay);
+  background: var(--bg-hover);
   border-radius: var(--r-full);
   overflow: hidden;
 }

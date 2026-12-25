@@ -12,10 +12,10 @@ import RichEditor from '../shared/RichEditor.jsx'
 import { formatDate, daysUntil } from '../../utils/dates.js'
 
 const STATUS_COLORS = {
-  open:    { bg: 'rgba(16,185,129,0.12)', color: '#34d399' },
-  applied: { bg: 'rgba(139,92,246,0.12)', color: '#a78bfa' },
-  awarded: { bg: 'rgba(245,158,11,0.15)', color: '#fbbf24' },
-  closed:  { bg: 'rgba(239,68,68,0.12)',  color: '#f87171' },
+  open:    { bg: 'rgba(16,185,129,0.12)', color: 'var(--s-admitted)' },
+  applied: { bg: 'rgba(139,92,246,0.12)', color: 'var(--s-applied)' },
+  awarded: { bg: 'rgba(245,158,11,0.15)', color: 'var(--s-considering)' },
+  closed:  { bg: 'rgba(239,68,68,0.12)',  color: 'var(--s-rejected)' },
 }
 
 const STATUS_LABELS = {

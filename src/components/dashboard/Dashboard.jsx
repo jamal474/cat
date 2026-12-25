@@ -13,13 +13,13 @@ import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 
 const STATUS_COLORS = {
-  wishlist:    '#818cf8',
-  considering: '#fbbf24',
-  applying:    '#60a5fa',
-  applied:     '#a78bfa',
-  admitted:    '#34d399',
-  rejected:    '#f87171',
-  waitlisted:  '#fb923c',
+  wishlist:    'var(--s-wishlist)',
+  considering: 'var(--s-considering)',
+  applying:    'var(--s-applying)',
+  applied:     'var(--s-applied)',
+  admitted:    'var(--s-admitted)',
+  rejected:    'var(--s-rejected)',
+  waitlisted:  'var(--s-waitlisted)',
 }
 
 function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
@@ -133,7 +133,7 @@ export default function Dashboard() {
         <StatCard
           icon={TrendingUp}
           iconBg="rgba(139,92,246,0.12)"
-          iconColor="#a78bfa"
+          iconColor="var(--s-applied)"
           value={applied}
           label="Applied"
           sub={`${admitted} admitted so far`}

@@ -3,11 +3,11 @@ import { Calendar, Plus, Trash2, X } from 'lucide-react'
 import { daysUntil, monthKey, formatMonthKey, dayOfMonth, shortMonth } from '../../utils/dates.js'
 
 const EVENT_COLORS = {
-  Application: '#60a5fa',
-  Document:    '#fbbf24',
-  Interview:   '#a78bfa',
-  Decision:    '#34d399',
-  Custom:      '#fb923c',
+  Application: 'var(--s-applying)',
+  Document:    'var(--s-considering)',
+  Interview:   'var(--s-applied)',
+  Decision:    'var(--s-admitted)',
+  Custom:      'var(--s-waitlisted)',
 }
 
 // ── Add-event mini dialog ───────────────────────────────────────────

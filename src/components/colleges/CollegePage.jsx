@@ -54,9 +54,9 @@ const REQ_COLORS = {
 }
 
 const CATEGORY_META = {
-  ambitious: { label: 'Ambitious', color: '#f472b6' },
-  target:    { label: 'Target',    color: '#60a5fa' },
-  safe:      { label: 'Safe',      color: '#34d399' },
+  ambitious: { label: 'Ambitious', color: 'var(--c-ambitious)' },
+  target:    { label: 'Target',    color: 'var(--c-target)' },
+  safe:      { label: 'Safe',      color: 'var(--c-safe)' },
 }
 
 function Val({ children, empty = '—' }) {
@@ -181,7 +181,7 @@ export default function CollegePage() {
               <span
                 className="badge"
                 style={{
-                  background: CATEGORY_META[category].color + '20',
+                  background: `color-mix(in srgb, ${CATEGORY_META[category].color} 13%, transparent)`,
                   color: CATEGORY_META[category].color,
                 }}
               >

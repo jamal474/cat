@@ -26,12 +26,12 @@ const EVENT_TYPES = [
 ]
 
 const EVENT_COLORS = {
-  Application: '#60a5fa',
-  Document:    '#fbbf24',
-  Interview:   '#a78bfa',
-  Decision:    '#34d399',
-  Scholarship: '#fb923c',
-  Custom:      '#f472b6',
+  Application: 'var(--s-applying)',
+  Document:    'var(--s-considering)',
+  Interview:   'var(--s-applied)',
+  Decision:    'var(--s-admitted)',
+  Scholarship: 'var(--s-waitlisted)',
+  Custom:      'var(--c-ambitious)',
 }
 
 export default function Timeline() {

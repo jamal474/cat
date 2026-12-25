@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#111111" />
     <meta name="description" content="Keep your college applications in one place: deadlines, requirements, scholarships and notes. Free, no account, and your data stays in your browser." />
+    <script>
+      try {
+        if (localStorage.getItem('cat-theme') === 'light') document.documentElement.dataset.theme = 'light'
+      } catch (e) { /* storage is blocked: keep the dark theme */ }
+    </script>
     <title>CAT: College Application Tracker</title>
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/logo.svg" type="image/svg+xml" />
