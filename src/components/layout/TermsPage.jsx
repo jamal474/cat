@@ -30,7 +30,7 @@ export default function TermsPage() {
 
       <h2>Google Drive</h2>
       <p>
-        Sync is optional, and you can turn it off at any time on the Backup page. Your use of Google Drive is also
+        Sync is optional, and you can turn it off at any time in Settings. Your use of Google Drive is also
         covered by Google&apos;s own terms.
       </p>
 

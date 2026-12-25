@@ -89,7 +89,7 @@ export default function Dashboard() {
             <Link to="/colleges" className="btn btn-primary">Add your first college</Link>
             <button className="btn btn-ghost" id="load-sample" onClick={addSampleData}>Look around with example data</button>
             <Link to="/import" className="btn btn-ghost">Import a spreadsheet</Link>
-            <Link to="/backup" className="btn btn-ghost">Restore a backup</Link>
+            <Link to="/settings" className="btn btn-ghost">Restore a backup</Link>
           </div>
           <p className="welcome__links"><Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link></p>
         </div>

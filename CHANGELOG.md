@@ -11,6 +11,9 @@ To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 - Privacy and terms pages
 - Your currency is suggested from your country, and chosen from a list of all currencies instead of typed
 
+### Changed
+- One Settings page for the theme, installing, sync, backups and importing. It replaces the Backup page and the buttons under the menu, so the menu is shorter.
+
 ### Fixed
 - Saving an edited college or scholarship could undo a change made in another tab
 

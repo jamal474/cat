@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import Dashboard from './components/dashboard/Dashboard.jsx'
 import CollegeList from './components/colleges/CollegeList.jsx'
@@ -13,7 +13,7 @@ import MorePage from './components/layout/MorePage.jsx'
 import PrivacyPage from './components/layout/PrivacyPage.jsx'
 import TermsPage from './components/layout/TermsPage.jsx'
 import ProfilePage from './components/profile/ProfilePage.jsx'
-import BackupPage from './components/backup/BackupPage.jsx'
+import SettingsPage from './components/settings/SettingsPage.jsx'
 import ScholarshipList from './components/scholarships/ScholarshipList.jsx'
 import ErrorBoundary from './components/shared/ErrorBoundary.jsx'
 
@@ -43,7 +43,9 @@ export default function App() {
             <Route path="/more" element={<MorePage />} />
             <Route path="/summary" element={<SummaryPage />} />
             <Route path="/import" element={<ImportPage />} />
-            <Route path="/backup" element={<BackupPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            {/* Where Settings used to be, for old bookmarks */}
+            <Route path="/backup" element={<Navigate to="/settings" replace />} />
           </Routes>
         </Suspense>
       </ErrorBoundary>

@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         <li>Your Google data is used only to sync CAT between your devices. It is never sold, shared, used for ads or used to train AI.</li>
       </ul>
       <p>
-        To stop, choose Turn off on the Backup page. You can delete the copy in Drive there too. You can also remove
+        To stop, choose Turn off in Settings. You can delete the copy in Drive there too. You can also remove
         CAT&apos;s access at any time in your{' '}
         <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener noreferrer">Google Account</a>.
       </p>
@@ -39,7 +39,7 @@ export default function PrivacyPage() {
       <p>sabo.sh uses Cloudflare Web Analytics to count visits. It doesn&apos;t see anything you add to CAT.</p>
 
       <h2>Deleting your data</h2>
-      <p>Use Delete all data on the Backup page, or clear this site&apos;s data in your browser.</p>
+      <p>Use Delete all data in Settings, or clear this site&apos;s data in your browser.</p>
 
       <h2>Questions</h2>
       <p>

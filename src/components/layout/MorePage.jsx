@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
-import AppActions from './AppActions.jsx'
+import ResumeSync from './ResumeSync.jsx'
 import { navItems } from './navItems.js'
 
 /** Phones only have room for a few tabs, so this page lists the rest. */
@@ -9,6 +9,7 @@ export default function MorePage() {
   return (
     <div>
       <div className="page-header"><h1 className="page-title">More</h1></div>
+      <ResumeSync />
       <div className="upcoming-list">
         {navItems.filter((i) => !i.tab).map(({ to, label, icon: Icon }) => (
           <Link key={to} to={to} className="upcoming-item" style={{ textDecoration: 'none' }}>
@@ -17,7 +18,6 @@ export default function MorePage() {
           </Link>
         ))}
       </div>
-      <AppActions />
     </div>
   )
 }

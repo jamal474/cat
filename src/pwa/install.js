@@ -23,6 +23,10 @@ export function startPWA() {
   }
 }
 
+/** True when it was opened from its own icon rather than in a browser tab. */
+export const isInstalled = () =>
+  window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true
+
 /** Returns a function that installs the app, or null where that isn't possible. */
 export function useInstall() {
   const current = useSyncExternalStore(

@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Ellipsis, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
-import { useSync } from '../../sync/SyncContext.jsx'
-import AppActions from './AppActions.jsx'
+import ResumeSync from './ResumeSync.jsx'
 import { navItems } from './navItems.js'
 import { useStore } from '../../store/StoreContext.jsx'
 
@@ -10,7 +9,6 @@ const COLLAPSED_KEY = 'sidebar-collapsed'
 
 export default function Sidebar() {
   const { colleges, scholarships } = useStore()
-  const { connected } = useSync()
   const [collapsed, setCollapsed] = useState(
     () => localStorage.getItem(COLLAPSED_KEY) === 'true'
   )
@@ -39,6 +37,28 @@ export default function Sidebar() {
     '/scholarships': scholarships.length,
   }
 
+  const link = ({ to, label, icon: Icon, end, tab, phoneOnly }) => (
+    <NavLink
+      key={to}
+      to={to}
+      end={end}
+      title={collapsed ? label : undefined}
+      aria-label={label}
+      className={({ isActive }) =>
+        `sidebar-link${isActive ? ' active' : ''}${collapsed ? ' collapsed' : ''}${phoneOnly ? ' phone-only' : tab ? '' : ' desktop-only'}`
+      }
+    >
+      <Icon size={15} />
+      {!collapsed && <span>{label}</span>}
+      {counts[to] > 0 && (
+        collapsed
+          ? <span className="sidebar-badge sidebar-badge--dot" />
+          : <span className="sidebar-badge">{counts[to]}</span>
+      )}
+    </NavLink>
+  )
+  const group = (name) => navItems.filter((item) => item.group === name).map(link)
+
   return (
     <aside className={`sidebar${collapsed ? ' sidebar--collapsed' : ''}`}>
       <div className="sidebar-inner">
@@ -65,57 +85,15 @@ export default function Sidebar() {
           </div>
         )}
 
-        {/* Section label — hidden when collapsed */}
-        {!collapsed && (
-          <span className="sidebar-section-label">Navigation</span>
-        )}
+        {group('plan')}
+        <div className="sidebar-divider" />
+        {group('more')}
+        {link({ to: '/more', label: 'More', icon: Ellipsis, phoneOnly: true })}
 
-        {/* Nav links */}
-        {[...navItems, { to: '/more', label: 'More', icon: Ellipsis, phoneOnly: true }].map(({ to, label, icon: Icon, end, tab, phoneOnly }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            title={collapsed ? label : undefined}
-            aria-label={label}
-            className={({ isActive }) =>
-              `sidebar-link${isActive ? ' active' : ''}${collapsed ? ' collapsed' : ''}${phoneOnly ? ' phone-only' : tab ? '' : ' desktop-only'}`
-            }
-          >
-            <Icon size={15} />
-            {!collapsed && <span>{label}</span>}
-            {counts[to] > 0 && (
-              collapsed
-                ? <span className="sidebar-badge sidebar-badge--dot" />
-                : <span className="sidebar-badge">{counts[to]}</span>
-            )}
-          </NavLink>
-        ))}
-
-        {/* Footer — hidden when collapsed */}
-        {!collapsed && (
-          <div className="sidebar-footer">
-            <AppActions />
-            <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
-              {connected ? 'Synced with Google Drive' : 'Saved only in this browser'}
-            </div>
-            <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2, opacity: 0.6 }}>
-              v{__APP_VERSION__}
-            </div>
-          </div>
-        )}
-
-        {/* Collapsed footer: centred expand button */}
-        {collapsed && (
-          <div className="sidebar-expand" style={{
-            marginTop: 'auto',
-            paddingTop: 16,
-            borderTop: '1px solid var(--border)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            width: '100%',
-          }}>
+        <div className="sidebar-bottom">
+          <ResumeSync iconOnly={collapsed} />
+          {group('you')}
+          {collapsed && (
             <button
               type="button"
               className="sidebar-toggle-btn"
@@ -124,8 +102,8 @@ export default function Sidebar() {
             >
               <PanelLeftOpen size={14} />
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </aside>
   )
