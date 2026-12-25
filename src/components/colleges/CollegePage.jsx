@@ -83,7 +83,7 @@ function lorColor(status) {
 export default function CollegePage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { colleges, addCollege, updateCollege, deleteCollege } = useStore()
+  const { colleges, addCollege, updateCollege, deleteCollege, withUndo } = useStore()
 
   const college = colleges.find((c) => c.id === id)
 
@@ -107,7 +107,7 @@ export default function CollegePage() {
   }
 
   const handleDelete = () => {
-    deleteCollege(id)
+    withUndo(`Deleted ${college.name}`, () => deleteCollege(id))
     navigate('/colleges')
   }
 
@@ -635,7 +635,7 @@ export default function CollegePage() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title="Delete College"
-        description={`Remove "${name}" and all its notes permanently?`}
+        description={`Remove "${name}" and all its notes?`}
         confirmLabel="Delete"
         onConfirm={handleDelete}
       />

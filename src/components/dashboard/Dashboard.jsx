@@ -5,6 +5,7 @@ import {
   AlertCircle, CheckCircle2, Clock,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
+import { downloadBackup, needsBackup } from '../../utils/backup.js'
 import { nextSteps } from '../../utils/checklist.js'
 import { collectEvents } from '../../utils/events.js'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
@@ -35,7 +36,8 @@ function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
 }
 
 export default function Dashboard() {
-  const { colleges, scholarships, addSampleData, removeSampleData } = useStore()
+  const store = useStore()
+  const { colleges, scholarships, addSampleData, removeSampleData, withUndo, markBackedUp, snoozeBackup } = store
   const [confirmOpen, setConfirmOpen] = useState(false)
   const isEmpty = colleges.length + scholarships.length === 0
   const hasSample = [...colleges, ...scholarships].some((item) => item.sample)
@@ -89,6 +91,19 @@ export default function Dashboard() {
         </div>
       )}
 
+      {needsBackup(store) && (
+        <div className="notice" id="backup-reminder">
+          <span>
+            {store.lastBackupAt ? "It's been over a month since your last backup." : "You haven't saved a backup yet."}{' '}
+            Your data is only in this browser, so clearing it would delete everything.
+          </span>
+          <span className="flex gap-2">
+            <button className="btn btn-primary btn-sm" onClick={() => { downloadBackup(store); markBackedUp() }}>Download backup</button>
+            <button className="btn btn-ghost btn-sm" onClick={snoozeBackup}>Remind me in a week</button>
+          </span>
+        </div>
+      )}
+
       {hasSample && (
         <div className="notice">
           <span>You&apos;re looking at example data. The dates and costs are made up.</span>
@@ -101,7 +116,7 @@ export default function Dashboard() {
         title="Remove the examples?"
         description="Removes the example colleges and scholarship, along with any changes you made to them. Anything you added yourself stays."
         confirmLabel="Remove examples"
-        onConfirm={removeSampleData}
+        onConfirm={() => withUndo('Removed the examples', removeSampleData)}
       />
 
       {/* ── Stat cards ─────────────────────────────────────────── */}

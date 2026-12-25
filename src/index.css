@@ -1696,6 +1696,10 @@ body {
 .board__card small { font-size: 11px; color: var(--text-secondary); }
 .board__card select { padding: 4px 8px; font-size: 12px; }
 
+/* ── Undo message ─────────────────────────────────────────────────── */
+.toast-area { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 200; }
+.toast { display: flex; align-items: center; gap: 12px; max-width: calc(100vw - 24px); padding: 8px 8px 8px 16px; border: 1px solid var(--border-hover); border-radius: var(--r-md); background: var(--bg-overlay); font-size: 13px; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4); animation: fadeUp 0.2s ease; }
+
 /* ── Phones: the sidebar becomes a tab bar at the bottom ──────────── */
 @media (max-width: 720px) {
   .app-layout { flex-direction: column-reverse; }
@@ -1730,6 +1734,8 @@ body {
     padding: 8px 0;
     font-size: 10px;
   }
+
+  .toast-area { bottom: calc(72px + env(safe-area-inset-bottom)); }
 
   .page-header { flex-direction: column; margin-bottom: 20px; }
   .page-header > div { max-width: 100%; }

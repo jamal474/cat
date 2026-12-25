@@ -2,8 +2,7 @@ import React, { useRef, useState } from 'react'
 import { Download, Upload, Trash2 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
-import { createBackup, mergeBackup, readBackup } from '../../utils/backup.js'
-import { downloadFile } from '../../utils/download.js'
+import { downloadBackup, mergeBackup, readBackup } from '../../utils/backup.js'
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 const describe = ({ colleges, scholarships }) =>
@@ -20,7 +19,7 @@ function Section({ title, text, children }) {
 }
 
 export default function BackupPage() {
-  const { colleges, scholarships, recommenders, profile, replaceAll } = useStore()
+  const { colleges, scholarships, recommenders, profile, lastBackupAt, markBackedUp, replaceAll, withUndo } = useStore()
   const fileRef = useRef(null)
   const [incoming, setIncoming] = useState(null)
   const [message, setMessage] = useState(null) // { text, error? }
@@ -30,8 +29,8 @@ export default function BackupPage() {
   const isEmpty = colleges.length + scholarships.length === 0
 
   const handleExport = () => {
-    const day = new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
-    downloadFile(`college-tracker-backup-${day}.json`, createBackup(current), 'application/json')
+    downloadBackup(current)
+    markBackedUp()
     setMessage({ text: `Backup with ${describe(current)} sent to your downloads.` })
   }
 
@@ -51,7 +50,8 @@ export default function BackupPage() {
   }
 
   const finishImport = (next, verb) => {
-    replaceAll(next)
+    if (isEmpty) replaceAll(next)
+    else withUndo(`${verb} data`, () => replaceAll(next))
     setIncoming(null)
     setMessage({ text: `${verb}. You now have ${describe(next)}.` })
   }
@@ -72,7 +72,7 @@ export default function BackupPage() {
         <div className={`notice${message.error ? ' notice-danger' : ''}`} role="status">{message.text}</div>
       )}
 
-      <Section title="Save a backup" text={isEmpty ? 'Nothing to back up yet.' : `Downloads one file with ${describe(current)}, including your notes.`}>
+      <Section title="Save a backup" text={isEmpty ? 'Nothing to back up yet.' : `Downloads one file with ${describe(current)}, including your notes.${lastBackupAt ? ` Last one: ${new Date(lastBackupAt).toLocaleDateString()}.` : ''}`}>
         <button className="btn btn-primary" id="export-backup" disabled={isEmpty} onClick={handleExport}>
           <Download size={14} /> Download backup
         </button>
@@ -111,7 +111,7 @@ export default function BackupPage() {
         open={!!confirm}
         onOpenChange={(open) => { if (!open) setConfirm(null) }}
         title={confirm === 'replace' ? 'Replace what you have?' : 'Delete everything?'}
-        description={`This removes ${describe(current)} from this browser${confirm === 'replace' ? ' and uses the backup file instead' : ''}. It can't be undone.`}
+        description={`This removes ${describe(current)} from this browser${confirm === 'replace' ? ' and uses the backup file instead' : ''}.`}
         confirmLabel={confirm === 'replace' ? 'Replace' : 'Delete'}
         onConfirm={() =>
           confirm === 'replace'

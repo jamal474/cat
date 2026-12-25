@@ -1,3 +1,5 @@
+import { downloadFile } from './download.js'
+
 const APP_ID = 'college-application-tracker'
 
 export function createBackup({ colleges, scholarships, recommenders, profile }) {
@@ -55,4 +57,23 @@ export function mergeBackup(state, backup) {
     recommenders: mergeList(state.recommenders ?? [], backup.recommenders ?? []),
     profile: { ...backup.profile, ...state.profile },
   }
+}
+
+const DAY = 86400000
+
+/** True when there is unsaved work worth reminding about. */
+export function needsBackup(state, now = Date.now()) {
+  if ((state.backupSnoozedUntil ?? 0) > now) return false
+  const mine = [...state.colleges, ...state.scholarships].filter((item) => !item.sample)
+  if (mine.length === 0) return false
+  if (!state.lastBackupAt) {
+    return Math.min(...mine.map((item) => item.createdAt ?? 0)) < now - 7 * DAY
+  }
+  return state.lastBackupAt < now - 30 * DAY && mine.some((item) => (item.updatedAt ?? 0) > state.lastBackupAt)
+}
+
+/** Starts the download of a backup file. */
+export function downloadBackup(state) {
+  const day = new Date().toLocaleDateString('en-CA') // YYYY-MM-DD in local time
+  downloadFile(`college-tracker-backup-${day}.json`, createBackup(state), 'application/json')
 }

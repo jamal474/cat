@@ -34,7 +34,7 @@ function PersonForm({ person, taken, onSubmit, onCancel }) {
 }
 
 export default function RecommendersPage() {
-  const { colleges, recommenders, addRecommender, updateRecommender, deleteRecommender, updateCollege } = useStore()
+  const { colleges, recommenders, addRecommender, updateRecommender, deleteRecommender, updateCollege, withUndo } = useStore()
   const [editing, setEditing] = useState(null) // null | {} (new) | a person
   const [removing, setRemoving] = useState(null)
   const people = listRecommenders(recommenders, colleges)
@@ -50,9 +50,11 @@ export default function RecommendersPage() {
   }
 
   const remove = () => {
-    removing.letters.forEach(({ college }) =>
-      updateCollege(college.id, { lors: removeLetters(college.lors, removing.name) }))
-    if (removing.id) deleteRecommender(removing.id)
+    withUndo(`Removed ${removing.name}`, () => {
+      removing.letters.forEach(({ college }) =>
+        updateCollege(college.id, { lors: removeLetters(college.lors, removing.name) }))
+      if (removing.id) deleteRecommender(removing.id)
+    })
     setRemoving(null)
   }
 

@@ -1,5 +1,6 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import { createSampleData } from '../utils/sampleData.js'
+import { undoChange } from './undo.js'
 import { STORAGE_KEY, emptyState, loadState, normalizeState, parseState, saveState } from './storage.js'
 
 /** Add, update and delete for one of the lists in the state. */
@@ -15,10 +16,11 @@ function listActions(setState, key) {
       return id
     },
     update(id, updates) {
+      const now = Date.now()
       setState((prev) => ({
         ...prev,
         [key]: prev[key].map((item) =>
-          item.id === id ? { ...item, ...updates, updatedAt: Date.now() } : item
+          item.id === id ? { ...item, ...updates, updatedAt: now } : item
         ),
       }))
     },
@@ -31,6 +33,9 @@ function listActions(setState, key) {
 export function useAppStore() {
   const [state, setState] = useState(() => loadState())
   const [saveFailed, setSaveFailed] = useState(false)
+  const [undo, setUndo] = useState(null) // { label, before, at }
+  const latest = useRef(state)
+  useLayoutEffect(() => { latest.current = state }, [state])
 
   useEffect(() => {
     setSaveFailed(!saveState(state))
@@ -53,6 +58,20 @@ export function useAppStore() {
     const scholarships = listActions(setState, 'scholarships')
     const recommenders = listActions(setState, 'recommenders')
     return {
+      /** Runs a change that removes something, and offers to undo it. */
+      withUndo(label, change) {
+        const before = latest.current
+        change()
+        setUndo({ label, before, at: Date.now() })
+      },
+      undoLast() {
+        setUndo((entry) => {
+          if (entry) setState((now) => undoChange(entry, now))
+          return null
+        })
+      },
+      dismissUndo: () => setUndo(null),
+
       addCollege: colleges.add,
       updateCollege: colleges.update,
       deleteCollege: colleges.remove,
@@ -67,7 +86,12 @@ export function useAppStore() {
         setState((prev) => ({ ...prev, profile: { ...prev.profile, ...updates } })),
 
       /** Swap in a whole new set of data (restoring a backup, or starting over). */
-      replaceAll: (next) => setState(normalizeState(next)),
+      replaceAll: (next) =>
+        setState((prev) => ({ ...normalizeState(next), lastBackupAt: prev.lastBackupAt })),
+
+      markBackedUp: () => setState((prev) => ({ ...prev, lastBackupAt: Date.now() })),
+      snoozeBackup: () =>
+        setState((prev) => ({ ...prev, backupSnoozedUntil: Date.now() + 7 * 86400000 })),
 
       addSampleData() {
         const sample = createSampleData()
@@ -87,5 +111,5 @@ export function useAppStore() {
     }
   }, [])
 
-  return { ...state, saveFailed, ...actions }
+  return { ...state, saveFailed, undo, ...actions }
 }

@@ -34,7 +34,7 @@ function Val({ children }) {
 export default function ScholarshipPage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { scholarships, colleges, updateScholarship, deleteScholarship } = useStore()
+  const { scholarships, colleges, updateScholarship, deleteScholarship, withUndo } = useStore()
 
   const scholarship = scholarships.find((s) => s.id === id)
 
@@ -249,7 +249,7 @@ export default function ScholarshipPage() {
         title="Delete Scholarship"
         description={`Remove "${name}" and all its notes permanently?`}
         confirmLabel="Delete"
-        onConfirm={() => { deleteScholarship(id); navigate('/scholarships') }}
+        onConfirm={() => { withUndo(`Deleted ${scholarship.name}`, () => deleteScholarship(id)); navigate('/scholarships') }}
       />
     </div>
   )

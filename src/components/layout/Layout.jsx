@@ -1,5 +1,6 @@
 import React from 'react'
 import Sidebar from './Sidebar.jsx'
+import UndoToast from './UndoToast.jsx'
 import { useStore } from '../../store/StoreContext.jsx'
 
 export default function Layout({ children }) {
@@ -16,6 +17,7 @@ export default function Layout({ children }) {
         )}
         {children}
       </main>
+      <UndoToast />
     </div>
   )
 }

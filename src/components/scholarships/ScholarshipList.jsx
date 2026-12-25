@@ -119,7 +119,7 @@ function ScholarshipCard({ scholarship, colleges, onEdit, onDelete }) {
 }
 
 export default function ScholarshipList() {
-  const { scholarships, colleges, addScholarship, updateScholarship, deleteScholarship } = useStore()
+  const { scholarships, colleges, addScholarship, updateScholarship, deleteScholarship, withUndo } = useStore()
 
   const [search, setSearch]         = useState('')
   const [statusFilter, setStatus]   = useState('all')
@@ -256,7 +256,7 @@ export default function ScholarshipList() {
         title="Delete Scholarship"
         description={`Remove "${deleteTarget?.name}" and all its notes? This cannot be undone.`}
         confirmLabel="Delete"
-        onConfirm={() => { deleteScholarship(deleteTarget.id); setDeleteTarget(null) }}
+        onConfirm={() => { withUndo(`Deleted ${deleteTarget.name}`, () => deleteScholarship(deleteTarget.id)); setDeleteTarget(null) }}
       />
     </div>
   )

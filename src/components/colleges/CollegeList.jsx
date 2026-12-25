@@ -30,7 +30,7 @@ const ALL_CATEGORIES = [
 const VIEW_KEY = 'cat-college-view'
 
 export default function CollegeList() {
-  const { colleges, addCollege, updateCollege, deleteCollege } = useStore()
+  const { colleges, addCollege, updateCollege, deleteCollege, withUndo } = useStore()
 
   const [view, setView]               = useState(() => (localStorage.getItem(VIEW_KEY) === 'board' ? 'board' : 'cards'))
   const [search, setSearch]           = useState('')
@@ -106,7 +106,7 @@ export default function CollegeList() {
   }
 
   const confirmDelete = () => {
-    if (deleteTarget) deleteCollege(deleteTarget.id)
+    if (deleteTarget) withUndo(`Deleted ${deleteTarget.name}`, () => deleteCollege(deleteTarget.id))
     setDeleteTarget(null)
   }
 
