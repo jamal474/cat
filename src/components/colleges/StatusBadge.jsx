@@ -1,11 +1,10 @@
 import React from 'react'
-import { GraduationCap } from 'lucide-react'
 
 /**
  * StatusBadge — renders a pill badge for a college application status.
  * @param {string} status - one of: wishlist | considering | applying | applied | admitted | rejected | waitlisted
  */
-export default function StatusBadge({ status, size = 'sm' }) {
+export default function StatusBadge({ status }) {
   const labels = {
     wishlist:     'Wishlist',
     considering:  'Considering',

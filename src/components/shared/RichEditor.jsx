@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Underline from '@tiptap/extension-underline'
@@ -219,7 +219,7 @@ export default function RichEditor({
     setLinkPopover(null)
     if (linkPopover === 'text') {
       // Wrap selected text / set link on selection
-      const { from, to, empty } = editor.state.selection
+      const { empty } = editor.state.selection
       if (empty) {
         // Nothing selected — insert "link" as text + link mark
         editor.chain().focus().insertContent({

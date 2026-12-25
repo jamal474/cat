@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom'
 import { Calendar } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import {
-  formatDate,
   daysUntil,
   monthKey,
   formatMonthKey,

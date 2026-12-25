@@ -5,7 +5,7 @@ import {
   AlertCircle, CheckCircle2, Clock,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
-import { formatDate, daysUntil } from '../../utils/dates.js'
+import { daysUntil } from '../../utils/dates.js'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 
 const STATUS_COLORS = {
@@ -41,7 +41,6 @@ export default function Dashboard() {
   const considering   = colleges.filter((c) => c.status === 'considering').length
 
   // Upcoming deadlines — next 45 days across colleges + scholarships
-  const now = new Date()
   const upcoming = []
 
   colleges.forEach((c) => {
@@ -227,7 +226,7 @@ export default function Dashboard() {
             </div>
           ) : (
             <div className="upcoming-list">
-              {upcoming.slice(0, 8).map((ev, i) => {
+              {upcoming.slice(0, 8).map((ev) => {
                 const isUrgent = ev.days <= 7
                 const isSoon   = ev.days <= 30 && !isUrgent
                 return (

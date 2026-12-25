@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft, ExternalLink, Pencil, Trash2,
-  Calendar, DollarSign, Award, Globe,
+ExternalLink, Pencil, Trash2,
+  Calendar, DollarSign, Award,
   CheckCircle2, RefreshCw, LayoutList,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'

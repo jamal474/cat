@@ -1,9 +1,9 @@
 import React, { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
-  ArrowLeft, ExternalLink, Pencil, Trash2,
+  ExternalLink, Pencil, Trash2,
   Calendar, DollarSign, Globe, MapPin,
-  FileText, BookOpen, Award, Plane, Tag, Trophy, Linkedin, Users, Link2, Layers,
+  FileText, BookOpen, Plane, Trophy, Linkedin, Users, Link2, Layers,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import StatusBadge from './StatusBadge.jsx'
@@ -107,7 +107,7 @@ export default function CollegePage() {
   }
 
   const {
-    name, program, city, state_, country, department, website, detailsLink, status, category, ranking,
+    name, program, city, state_, department, website, detailsLink, status, category, ranking,
     applicationDeadline, documentDeadline, interviewDate, decisionDate,
     tuitionUSD, appFee, scholarshipAvailable,
     greRequired, greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA, greWaiverAvailable,

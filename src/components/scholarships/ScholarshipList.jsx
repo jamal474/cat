@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Plus, Search, Award } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Calendar, DollarSign, Pencil, Trash2, ExternalLink } from 'lucide-react'
+import { Calendar, DollarSign, Pencil, Trash2 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import ScholarshipForm from './ScholarshipForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
