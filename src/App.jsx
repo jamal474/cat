@@ -5,6 +5,7 @@ import Dashboard from './components/dashboard/Dashboard.jsx'
 import CollegeList from './components/colleges/CollegeList.jsx'
 import ComparePage from './components/compare/ComparePage.jsx'
 import Timeline from './components/timeline/Timeline.jsx'
+import OffersPage from './components/offers/OffersPage.jsx'
 import RecommendersPage from './components/recommenders/RecommendersPage.jsx'
 import MorePage from './components/layout/MorePage.jsx'
 import ProfilePage from './components/profile/ProfilePage.jsx'
@@ -30,6 +31,7 @@ export default function App() {
             <Route path="/timeline" element={<Timeline />} />
             <Route path="/scholarships" element={<ScholarshipList />} />
             <Route path="/scholarships/:id" element={<ScholarshipPage />} />
+            <Route path="/offers" element={<OffersPage />} />
             <Route path="/recommenders" element={<RecommendersPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/more" element={<MorePage />} />

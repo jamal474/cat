@@ -23,6 +23,13 @@ export function collectEvents(colleges, scholarships) {
       if (f.date) events.push({ ...base, ...f, id: `${c.id}-${f.type}` })
     })
 
+    // Offers only matter while the college is still an option
+    if (c.offer?.depositDeadline && c.status === 'admitted') {
+      events.push({
+        ...base, date: c.offer.depositDeadline, type: 'Decision', label: 'Accept offer and pay deposit', id: `${c.id}-deposit`,
+      })
+    }
+
     // Milestones added on the college page
     ;(c.customEvents ?? []).forEach((ev) => {
       if (!ev.date) return
