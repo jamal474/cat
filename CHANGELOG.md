@@ -4,7 +4,7 @@ What changed in each version of College Application Tracker. Versions follow [Se
 
 To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
-## Unreleased
+## [v1.3.0] - 2026-12-26
 
 ### Added
 - Sync between your devices through your own Google Drive
@@ -72,5 +72,6 @@ First version anyone can use in the browser, at [sabo.sh/cat](https://sabo.sh/ca
 
 First version: colleges, requirements, deadlines, scholarships, notes and a timeline.
 
+[v1.3.0]: https://github.com/jamal474/cat/releases/tag/v1.3.0
 [v1.2.0]: https://github.com/jamal474/cat/releases/tag/v1.2.0
 [v1.1.0]: https://github.com/jamal474/cat/releases/tag/v1.1.0
