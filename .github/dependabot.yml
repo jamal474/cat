@@ -5,6 +5,11 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # These only work when they move together
+      tiptap:
+        patterns: ["@tiptap/*"]
+      vite:
+        patterns: [vite, "@vitejs/*", vitest]
       minor-and-patch:
         update-types: [minor, patch]
   - package-ecosystem: github-actions
