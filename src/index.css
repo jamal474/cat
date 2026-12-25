@@ -1665,6 +1665,13 @@ body {
 .version summary { cursor: pointer; }
 .version p { white-space: pre-wrap; margin: 8px 0; color: var(--text-primary); font-size: 13px; }
 
+/* ── Costs ────────────────────────────────────────────────────────── */
+.cost-lines { font-size: 13px; }
+.cost-lines > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; color: var(--text-secondary); }
+.cost-lines dd { text-align: right; }
+.cost-lines .cost-total { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 10px; color: var(--text-primary); font-weight: 600; }
+.own-currency { display: block; font-size: 11px; font-weight: 400; color: var(--text-secondary); }
+
 /* ── Phones: the sidebar becomes a tab bar at the bottom ──────────── */
 @media (max-width: 720px) {
   .app-layout { flex-direction: column-reverse; }

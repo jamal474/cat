@@ -1,6 +1,7 @@
 import React from 'react'
 import { useStore } from '../../store/StoreContext.jsx'
 import Field from '../shared/Field.jsx'
+import { useRates } from '../shared/useRates.js'
 import { ENGLISH_TESTS, GRE_PARTS, SECTIONS } from '../../utils/scores.js'
 
 const TOTAL_HINT = {
@@ -13,6 +14,10 @@ const TOTAL_HINT = {
 export default function ProfilePage() {
   const { profile, updateProfile } = useStore()
 
+  const rates = useRates()
+  const code = profile.currency ?? ''
+  const known = rates[code]
+
   const setEnglish = (test, key, value) =>
     updateProfile({
       english: { ...profile.english, [test]: { ...profile.english?.[test], [key]: value } },
@@ -24,11 +29,33 @@ export default function ProfilePage() {
         <div>
           <h1 className="page-title">My profile</h1>
           <div className="page-subtitle">
-            Enter your scores once and every college shows whether you meet its minimums.
+            Enter your scores and currency once. Every college then shows whether you meet its
+            minimums and what it costs in your money.
             Saved as you type, only in this browser.
           </div>
         </div>
       </div>
+
+      <section className="card panel">
+        <div className="panel__head"><h2>Your currency</h2><span className="text-muted">Shown next to costs in US dollars</span></div>
+        <div className="score-grid">
+          <Field label="Currency">
+            <input
+              id="my-currency" className="input" list="currencies" maxLength={3} placeholder="e.g. INR" value={code}
+              onChange={(e) => updateProfile({ currency: e.target.value.toUpperCase().replace(/[^A-Z]/g, ''), manualRate: '' })}
+            />
+            <datalist id="currencies">{Object.keys(rates).map((c) => <option key={c} value={c} />)}</datalist>
+          </Field>
+          {code.length === 3 && code !== 'USD' && (
+            <Field
+              label="1 US dollar is" wide
+              hint={known ? `Leave empty to use ${known}, the European Central Bank rate of ${profile.rates.date}` : 'No automatic rate for this currency, so type one in'}
+            >
+              <input id="my-rate" type="number" min={0} step="any" className="input" placeholder={known ?? ''} value={profile.manualRate ?? ''} onChange={(e) => updateProfile({ manualRate: e.target.value })} />
+            </Field>
+          )}
+        </div>
+      </section>
 
       <section className="card panel">
         <div className="panel__head"><h2>GRE</h2></div>

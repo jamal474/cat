@@ -13,6 +13,7 @@ import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import RichEditor from '../shared/RichEditor.jsx'
 import USFigures from './USFigures.jsx'
 import ScoreCheck from './ScoreCheck.jsx'
+import CostPanel from './CostPanel.jsx'
 import Essays from './Essays.jsx'
 import Checklist from './Checklist.jsx'
 import CollegeTimeline from './CollegeTimeline.jsx'
@@ -584,6 +585,7 @@ export default function CollegePage() {
         <div>
           <Checklist college={college} onUpdate={handleUpdate} />
           <Essays college={college} onUpdate={handleUpdate} />
+          <CostPanel college={college} />
           <div
             className="flex items-center justify-between"
             style={{ marginBottom: 14 }}

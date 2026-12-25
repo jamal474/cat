@@ -5,6 +5,9 @@ import { useStore } from '../../store/StoreContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import { ScoreBadge } from '../colleges/ScoreCheck.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
+import { Money } from '../colleges/CostPanel.jsx'
+import { useRates } from '../shared/useRates.js'
+import { estimateCost } from '../../utils/cost.js'
 import EmptyState from '../shared/EmptyState.jsx'
 import { daysUntil, formatDate } from '../../utils/dates.js'
 
@@ -54,7 +57,8 @@ const ROWS = [
 ]
 
 export default function ComparePage() {
-  const { colleges } = useStore()
+  const { colleges, scholarships } = useStore()
+  const rates = useRates()
   // Remember what was switched off, so newly added colleges show up by default
   const [hidden, setHidden] = useState(() => new Set())
   const shown = colleges.filter((c) => !hidden.has(c.id))
@@ -126,6 +130,18 @@ export default function ComparePage() {
                       ))}
                     </tr>
                   ))}
+                  <tr>
+                    <th scope="row">Estimated total cost</th>
+                    {shown.map((c) => {
+                      const cost = estimateCost(c, scholarships, rates)
+                      return (
+                        <td key={c.id}>
+                          {cost ? <Money usd={cost.net} /> : <span className="text-xmuted">—</span>}
+                          {cost && !cost.complete && <small className="own-currency">{cost.tuition ? 'without living costs' : 'without tuition'}</small>}
+                        </td>
+                      )
+                    })}
+                  </tr>
                 </tbody>
               </table>
             </div>

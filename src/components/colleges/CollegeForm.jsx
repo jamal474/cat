@@ -71,6 +71,9 @@ const EMPTY_FORM = {
   decisionDate: '',
   tuitionUSD: '',
   appFee: '',
+  livingUSD: '',
+  otherUSD: '',
+  programYears: '',
   // GRE – requirement for this college
   greRequired: 'required',
   greCutoffTotal: '',
@@ -449,6 +452,38 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   placeholder="e.g. 90"
                   value={form.appFee}
                   onChange={(e) => set('appFee', e.target.value)}
+                />
+              </Field>
+              <Field label="Living Costs per Year (USD)">
+                <input
+                  id="college-living"
+                  type="number"
+                  className="input"
+                  placeholder="Rent, food, transport"
+                  value={form.livingUSD}
+                  onChange={(e) => set('livingUSD', e.target.value)}
+                />
+              </Field>
+              <Field label="Other Costs per Year (USD)">
+                <input
+                  id="college-other"
+                  type="number"
+                  className="input"
+                  placeholder="Insurance, books, flights"
+                  value={form.otherUSD}
+                  onChange={(e) => set('otherUSD', e.target.value)}
+                />
+              </Field>
+              <Field label="Length in Years">
+                <input
+                  id="college-years"
+                  type="number"
+                  min={0.5}
+                  step={0.5}
+                  className="input"
+                  placeholder="2 if left empty"
+                  value={form.programYears}
+                  onChange={(e) => set('programYears', e.target.value)}
                 />
               </Field>
               {form.usFigures && (
