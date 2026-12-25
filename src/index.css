@@ -1692,3 +1692,29 @@ body {
   .compare-table tr > :first-child { min-width: 110px; }
   .compare-table th, .compare-table td { min-width: 150px; padding: 10px; }
 }
+
+/* ── Panels: a card with a heading ────────────────────────────────── */
+.panel { margin-bottom: 20px; }
+.panel h2 { font-size: 14px; font-weight: 600; }
+.panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.inline-form { display: flex; gap: 8px; }
+.inline-form .input { flex: 1; min-width: 0; }
+
+/* ── To-do list ───────────────────────────────────────────────────── */
+.checklist { list-style: none; margin: 10px 0 12px; }
+.checklist li { display: flex; align-items: center; min-height: 32px; }
+.checklist label { display: flex; align-items: baseline; gap: 10px; flex: 1; font-size: 13px; cursor: pointer; }
+.checklist input { accent-color: var(--accent); width: 14px; height: 14px; flex-shrink: 0; align-self: center; }
+.checklist small { color: var(--text-muted); font-size: 11px; }
+.checklist label.done > span { color: var(--text-muted); text-decoration: line-through; }
+.college-card__progress { display: flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 11px; color: var(--text-muted); }
+.college-card__progress .progress-bar { flex: 1; }

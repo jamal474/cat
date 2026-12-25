@@ -2,8 +2,10 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, MapPin, DollarSign, Pencil, Trash2, Trophy } from 'lucide-react'
 import CollegeLogo from './CollegeLogo.jsx'
+import { ProgressBar } from './Checklist.jsx'
 import StatusBadge from './StatusBadge.jsx'
 import { formatDate, daysUntil } from '../../utils/dates.js'
+import { progress } from '../../utils/checklist.js'
 
 const CATEGORY_META = {
   ambitious: { label: 'Ambitious', color: '#f472b6' },
@@ -34,6 +36,8 @@ function DeadlineChip({ date }) {
 
 export default function CollegeCard({ college, onEdit, onDelete }) {
   const { id, name, city, state_, country, program, status, category, ranking, applicationDeadline, tuitionUSD, appFee, specializations } = college
+
+  const { done, total } = progress(college)
 
   const stopProp = (fn) => (e) => {
     e.preventDefault()
@@ -161,6 +165,11 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
             <span>App Fee: ${Number(appFee)}</span>
           </div>
         )}
+      </div>
+
+      <div className="college-card__progress">
+        <ProgressBar done={done} total={total} />
+        <span>{done}/{total} done</span>
       </div>
     </Link>
   )

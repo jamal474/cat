@@ -5,6 +5,7 @@ import {
   AlertCircle, CheckCircle2, Clock,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
+import { nextSteps } from '../../utils/checklist.js'
 import { collectEvents } from '../../utils/events.js'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
@@ -47,6 +48,8 @@ export default function Dashboard() {
 
   // Next 60 days, including milestones added on a college page
   const upcoming = collectEvents(colleges, scholarships).filter((e) => e.days >= 0 && e.days <= 60)
+
+  const steps = nextSteps(colleges)
 
   // ── Status distribution ────────────────────────────────────────
   const statusCounts = {}
@@ -215,8 +218,28 @@ export default function Dashboard() {
           )}
         </div>
 
-        {/* Upcoming events */}
+        {/* Next steps and upcoming events */}
         <div>
+          {steps.length > 0 && (
+            <div style={{ marginBottom: 28 }}>
+              <div className="section-title">What to do next</div>
+              <div className="upcoming-list">
+                {steps.slice(0, 5).map(({ college, item }) => (
+                  <Link key={`${college.id}-${item.key}`} to={`/colleges/${college.id}`} style={{ textDecoration: 'none' }}>
+                    <div className="upcoming-item">
+                      <div className="flex items-center gap-2">
+                        <CollegeLogo college={college} />
+                        <div>
+                          <div className="upcoming-item__name">{item.label}</div>
+                          <div className="upcoming-item__sub">{college.name}{item.detail && ` · ${item.detail}`}</div>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="section-title">Upcoming Deadlines</div>
           {upcoming.length === 0 ? (
             <div className="card" style={{ textAlign: 'center', padding: '32px 20px', color: 'var(--text-muted)' }}>
