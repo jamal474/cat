@@ -20,13 +20,13 @@ function Section({ title, text, children }) {
 }
 
 export default function BackupPage() {
-  const { colleges, scholarships, replaceAll } = useStore()
+  const { colleges, scholarships, recommenders, profile, replaceAll } = useStore()
   const fileRef = useRef(null)
   const [incoming, setIncoming] = useState(null)
   const [message, setMessage] = useState(null) // { text, error? }
   const [confirm, setConfirm] = useState(null) // null | 'replace' | 'delete'
 
-  const current = { colleges, scholarships }
+  const current = { colleges, scholarships, recommenders, profile }
   const isEmpty = colleges.length + scholarships.length === 0
 
   const handleExport = () => {

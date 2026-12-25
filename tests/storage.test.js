@@ -11,7 +11,7 @@ describe('storage', () => {
     const storage = fakeStorage()
     const state = { colleges: [{ id: '1', name: 'A' }], scholarships: [] }
     expect(saveState(state, storage)).toBe(true)
-    expect(loadState(storage)).toEqual(state)
+    expect(loadState(storage)).toEqual({ ...emptyState, ...state })
   })
   it('starts empty the first time', () => {
     expect(loadState(fakeStorage())).toEqual(emptyState)

@@ -8,9 +8,11 @@ describe('backup', () => {
     const state = {
       colleges: [college('a', { notes: { type: 'doc', content: [] }, customEvents: [{ id: 'e' }] })],
       scholarships: [{ id: 's', name: 'Grant' }],
+      recommenders: [{ id: 'r', name: 'Prof. A' }],
+      profile: { greTotal: '320' },
     }
-    const { colleges, scholarships, exportedAt } = readBackup(createBackup(state))
-    expect({ colleges, scholarships }).toEqual(state)
+    const { exportedAt, ...restored } = readBackup(createBackup(state))
+    expect(restored).toEqual(state)
     expect(exportedAt).toBeTruthy()
   })
   it('refuses files that are not backups', () => {

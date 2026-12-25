@@ -1,8 +1,8 @@
 const APP_ID = 'college-application-tracker'
 
-export function createBackup({ colleges, scholarships }) {
+export function createBackup({ colleges, scholarships, recommenders, profile }) {
   return JSON.stringify(
-    { app: APP_ID, format: 1, exportedAt: new Date().toISOString(), colleges, scholarships },
+    { app: APP_ID, format: 1, exportedAt: new Date().toISOString(), colleges, scholarships, recommenders, profile },
     null,
     2
   )
@@ -30,6 +30,8 @@ export function readBackup(text) {
       exportedAt: data.exportedAt ?? null,
       colleges: cleanList(data.colleges),
       scholarships: cleanList(data.scholarships),
+      recommenders: cleanList(data.recommenders),
+      profile: data.profile && typeof data.profile === 'object' ? data.profile : {},
     }
   } catch {
     throw new Error("This doesn't look like a College Tracker backup file.")
@@ -50,5 +52,7 @@ export function mergeBackup(state, backup) {
   return {
     colleges: mergeList(state.colleges, backup.colleges),
     scholarships: mergeList(state.scholarships, backup.scholarships),
+    recommenders: mergeList(state.recommenders ?? [], backup.recommenders ?? []),
+    profile: { ...backup.profile, ...state.profile },
   }
 }
