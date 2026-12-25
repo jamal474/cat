@@ -15,12 +15,13 @@ function listActions(setState, key) {
       }))
       return id
     },
-    update(id, updates) {
+    /** Pass { touch: false } for details filled in by the app, not by the user. */
+    update(id, updates, { touch = true } = {}) {
       const now = Date.now()
       setState((prev) => ({
         ...prev,
         [key]: prev[key].map((item) =>
-          item.id === id ? { ...item, ...updates, updatedAt: now } : item
+          item.id === id ? { ...item, ...updates, updatedAt: touch ? now : item.updatedAt } : item
         ),
       }))
     },

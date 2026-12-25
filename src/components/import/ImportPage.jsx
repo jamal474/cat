@@ -20,7 +20,7 @@ async function fillGaps(added, updateCollege) {
       if (!hit) continue
       const found = await lookupUniversity(hit.rorId)
       const gaps = Object.fromEntries(Object.entries(found).filter(([key]) => !college[key]))
-      updateCollege(id, { ...gaps, rorId: hit.rorId })
+      updateCollege(id, { ...gaps, rorId: hit.rorId }, { touch: false })
     } catch { /* leave this one as it is */ }
   }
 }

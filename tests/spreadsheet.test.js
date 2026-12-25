@@ -18,6 +18,9 @@ describe('guessColumns', () => {
     expect(guessColumns(['University', 'Program', 'Deadline', 'Document deadline', 'App Fee ($)', 'Tuition', 'Mood']))
       .toEqual(['name', 'program', 'applicationDeadline', 'documentDeadline', 'appFee', 'tuitionUSD', ''])
   })
+  it('does not take Degree for a GRE score', () => {
+    expect(guessColumns(['Program', 'Degree', 'Min GRE'])).toEqual(['program', '', 'greCutoffTotal'])
+  })
 })
 
 describe('dates', () => {

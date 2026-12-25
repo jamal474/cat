@@ -42,7 +42,7 @@ export const FIELDS = [
   { key: 'tuitionUSD', label: 'Tuition per year (USD)', match: /tuition/, number: true },
   { key: 'livingUSD', label: 'Living costs per year (USD)', match: /living/, number: true },
   { key: 'appFee', label: 'Application fee (USD)', match: /fee/, number: true },
-  { key: 'greCutoffTotal', label: 'Minimum GRE total', match: /gre/, number: true },
+  { key: 'greCutoffTotal', label: 'Minimum GRE total', match: /\bgre\b/, number: true },
   { key: 'notes', label: 'Notes', match: /note|comment|remark/ },
 ]
 
