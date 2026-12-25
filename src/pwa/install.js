@@ -15,7 +15,10 @@ export function startPWA() {
   })
   window.addEventListener('appinstalled', () => setPrompt(null))
   if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+    // This file's own name changes with every release. Adding it to the address
+    // keeps Cloudflare from answering with the previous release's sw.js.
+    const release = new URL(import.meta.url).pathname.split('/').pop()
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js?${release}`)
       .catch((err) => console.error('Offline support is off:', err))
   }
 }
