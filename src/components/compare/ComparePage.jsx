@@ -49,7 +49,7 @@ const ROWS = [
   ['Funding available',    (c) => (c.scholarshipAvailable ? 'Yes' : null)],
   ['GRE',                  gre],
   ['English test minimum', english],
-  ['Your scores',          (c) => <ScoreBadge college={c} showUnknown />],
+  ['Your scores',          (c) => <ScoreBadge college={c} showUnknown fallback="—" />],
   ['Recommendations',      letters],
 ]
 

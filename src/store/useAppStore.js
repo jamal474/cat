@@ -51,6 +51,7 @@ export function useAppStore() {
   const actions = useMemo(() => {
     const colleges = listActions(setState, 'colleges')
     const scholarships = listActions(setState, 'scholarships')
+    const recommenders = listActions(setState, 'recommenders')
     return {
       addCollege: colleges.add,
       updateCollege: colleges.update,
@@ -58,6 +59,9 @@ export function useAppStore() {
       addScholarship: scholarships.add,
       updateScholarship: scholarships.update,
       deleteScholarship: scholarships.remove,
+      addRecommender: recommenders.add,
+      updateRecommender: recommenders.update,
+      deleteRecommender: recommenders.remove,
 
       updateProfile: (updates) =>
         setState((prev) => ({ ...prev, profile: { ...prev.profile, ...updates } })),

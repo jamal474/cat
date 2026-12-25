@@ -8,10 +8,10 @@ const LABEL = { meets: 'Meets minimums', below: 'Below a minimum', unknown: 'Sco
 const TONE = { meets: 'chip-ok', below: 'chip-urgent', unknown: '' }
 
 /** Small label for cards and tables. Says nothing until there is an answer. */
-export function ScoreBadge({ college, showUnknown = false }) {
+export function ScoreBadge({ college, showUnknown = false, fallback = null }) {
   const { profile } = useStore()
   const { status } = compareScores(college, profile)
-  if (!status || (status === 'unknown' && !showUnknown)) return null
+  if (!status || (status === 'unknown' && !showUnknown)) return fallback
   return <span className={`chip ${TONE[status]}`}>{LABEL[status]}</span>
 }
 

@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X, Plus, Trash2, Link as LinkIcon } from 'lucide-react'
+import { useStore } from '../../store/StoreContext.jsx'
+import { listRecommenders } from '../../utils/recommenders.js'
 import UniversitySearch from './UniversitySearch.jsx'
 import USFigures from './USFigures.jsx'
 import { getUniversity, getUSFigures } from '../../utils/universities.js'
@@ -104,6 +106,7 @@ function Field({ label, children, colSpan }) {
 
 export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
   const isEdit = !!initial
+  const { colleges, recommenders } = useStore()
   const [form, setForm] = useState(EMPTY_FORM)
 
   const [lookup, setLookup] = useState(null) // null | 'loading' | 'done' | 'error'
@@ -690,6 +693,9 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
             {/* LOR dynamic rows */}
             <div style={{ marginBottom: 12 }}>
               <div className="label" style={{ marginBottom: 8 }}>Letters of Recommendation</div>
+              <datalist id="known-recommenders">
+                {listRecommenders(recommenders, colleges).map((p) => <option key={p.name} value={p.name} />)}
+              </datalist>
               {(form.lors ?? []).map((lor, i) => (
                 <div
                   key={i}
@@ -704,6 +710,7 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   <input
                     id={`lor-name-${i}`}
                     className="input"
+                    list="known-recommenders"
                     placeholder={`Recommender ${i + 1} name`}
                     value={lor.name}
                     onChange={(e) => setLor(i, 'name', e.target.value)}
