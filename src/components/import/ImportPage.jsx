@@ -4,9 +4,12 @@ import { Upload } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import { EMPTY_COLLEGE } from '../colleges/emptyCollege.js'
 import Field from '../shared/Field.jsx'
+import Select from '../shared/Select.jsx'
 import { FIELDS, detectDayFirst, guessColumns, isSame, parseTable, rowsToColleges } from '../../utils/spreadsheet.js'
 import { lookupUniversity, searchUniversities } from '../../utils/universities.js'
 import { formatDate } from '../../utils/dates.js'
+
+const COLUMN_OPTIONS = [{ value: '', label: 'Leave out' }, ...FIELDS.map((f) => ({ value: f.key, label: f.label }))]
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`
 
@@ -132,14 +135,11 @@ export default function ImportPage() {
         {table.headings.map((heading, i) => (
           <div className="card" key={i}>
             <Field label={heading || `Column ${i + 1}`}>
-              <select
-                className="input select-native" value={columns[i]}
+              <Select
+                label={heading || `Column ${i + 1}`} value={columns[i]} options={COLUMN_OPTIONS}
                 // A field can only come from one column, so picking it here frees it elsewhere
-                onChange={(e) => setColumns(columns.map((c, j) => (j === i ? e.target.value : c === e.target.value ? '' : c)))}
-              >
-                <option value="">Leave out</option>
-                {FIELDS.map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}
-              </select>
+                onChange={(field) => setColumns(columns.map((c, j) => (j === i ? field : c === field ? '' : c)))}
+              />
             </Field>
             <small>{table.rows.slice(0, 3).map((r) => r[i]).filter(Boolean).join(' · ') || 'Empty'}</small>
           </div>

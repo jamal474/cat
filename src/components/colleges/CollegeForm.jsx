@@ -6,24 +6,33 @@ import { listRecommenders } from '../../utils/recommenders.js'
 import { EMPTY_COLLEGE } from './emptyCollege.js'
 import { changedFields } from '../../utils/changedFields.js'
 import UniversitySearch from './UniversitySearch.jsx'
+import Select from '../shared/Select.jsx'
+import SuggestInput from '../shared/SuggestInput.jsx'
 import USFigures from './USFigures.jsx'
 import { getUniversity, getUSFigures } from '../../utils/universities.js'
 
 const STATUS_OPTIONS = [
-  { value: 'wishlist',     label: 'Wishlist' },
-  { value: 'considering',  label: 'Under Consideration' },
-  { value: 'applying',     label: 'Applying' },
-  { value: 'applied',      label: 'Applied' },
-  { value: 'admitted',     label: 'Admitted' },
-  { value: 'rejected',     label: 'Rejected' },
-  { value: 'waitlisted',   label: 'Waitlisted' },
+  { value: 'wishlist',     label: 'Wishlist', color: 'var(--s-wishlist)' },
+  { value: 'considering',  label: 'Under Consideration', color: 'var(--s-considering)' },
+  { value: 'applying',     label: 'Applying', color: 'var(--s-applying)' },
+  { value: 'applied',      label: 'Applied', color: 'var(--s-applied)' },
+  { value: 'admitted',     label: 'Admitted', color: 'var(--s-admitted)' },
+  { value: 'rejected',     label: 'Rejected', color: 'var(--s-rejected)' },
+  { value: 'waitlisted',   label: 'Waitlisted', color: 'var(--s-waitlisted)' },
 ]
 
 const CATEGORY_OPTIONS = [
-  { value: '',          label: '— Not set —' },
-  { value: 'ambitious', label: 'Ambitious' },
-  { value: 'target',    label: 'Target' },
-  { value: 'safe',      label: 'Safe' },
+  { value: '',          label: 'Not set' },
+  { value: 'ambitious', label: 'Ambitious', color: 'var(--c-ambitious)' },
+  { value: 'target',    label: 'Target', color: 'var(--c-target)' },
+  { value: 'safe',      label: 'Safe', color: 'var(--c-safe)' },
+]
+
+const TEST_TYPES = [
+  { value: 'TOEFL',    label: 'TOEFL' },
+  { value: 'IELTS',    label: 'IELTS' },
+  { value: 'Duolingo', label: 'Duolingo English Test' },
+  { value: 'PTE',      label: 'PTE Academic' },
 ]
 
 const REQ_OPTIONS = [
@@ -66,6 +75,7 @@ function Field({ label, children, colSpan }) {
 export default function CollegeForm({ open, onOpenChange, initial, draft, onSubmit }) {
   const isEdit = !!initial
   const { colleges, recommenders } = useStore()
+  const knownRecommenders = listRecommenders(recommenders, colleges).map((p) => p.name)
   const [form, setForm] = useState(EMPTY_COLLEGE)
 
   const [lookup, setLookup] = useState(null) // null | 'loading' | 'done' | 'error'
@@ -308,28 +318,16 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
                 />
               </Field>
               <Field label="Status">
-                <select
-                  id="college-status"
-                  className="input select-native"
-                  value={form.status}
-                  onChange={(e) => set('status', e.target.value)}
-                >
-                  {STATUS_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select
+                  id="college-status" label="Status"
+                  value={form.status} onChange={(value) => set('status', value)} options={STATUS_OPTIONS}
+                />
               </Field>
               <Field label="Category">
-                <select
-                  id="college-category"
-                  className="input select-native"
-                  value={form.category}
-                  onChange={(e) => set('category', e.target.value)}
-                >
-                  {CATEGORY_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select
+                  id="college-category" label="Category"
+                  value={form.category} onChange={(value) => set('category', value)} options={CATEGORY_OPTIONS}
+                />
               </Field>
               <Field label="University Website">
                 <input
@@ -476,16 +474,10 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
             <div className="form-section-title">GRE Requirement</div>
             <div className="form-grid" style={{ marginBottom: 4 }}>
               <Field label="GRE Required by College">
-                <select
-                  id="gre-required"
-                  className="input select-native"
-                  value={form.greRequired}
-                  onChange={(e) => set('greRequired', e.target.value)}
-                >
-                  {REQ_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select
+                  id="gre-required" label="GRE Required by College"
+                  value={form.greRequired} onChange={(value) => set('greRequired', value)} options={REQ_OPTIONS}
+                />
               </Field>
               {form.greRequired !== 'not-required' && (
                 <>
@@ -557,29 +549,16 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
                     {/* Test type + required + remove */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr auto', gap: 8, alignItems: 'end' }}>
                       <Field label="Test Type">
-                        <select
-                          id={`eng-test-type-${i}`}
-                          className="input select-native"
-                          value={test.type}
-                          onChange={(e) => setEnglishTest(i, 'type', e.target.value)}
-                        >
-                          <option value="TOEFL">TOEFL</option>
-                          <option value="IELTS">IELTS</option>
-                          <option value="Duolingo">Duolingo English Test</option>
-                          <option value="PTE">PTE Academic</option>
-                        </select>
+                        <Select
+                          id={`eng-test-type-${i}`} label="Test Type"
+                          value={test.type} onChange={(value) => setEnglishTest(i, 'type', value)} options={TEST_TYPES}
+                        />
                       </Field>
                       <Field label="Required by College">
-                        <select
-                          id={`eng-test-required-${i}`}
-                          className="input select-native"
-                          value={test.required}
-                          onChange={(e) => setEnglishTest(i, 'required', e.target.value)}
-                        >
-                          {REQ_OPTIONS.map((o) => (
-                            <option key={o.value} value={o.value}>{o.label}</option>
-                          ))}
-                        </select>
+                        <Select
+                          id={`eng-test-required-${i}`} label="Required by College"
+                          value={test.required} onChange={(value) => setEnglishTest(i, 'required', value)} options={REQ_OPTIONS}
+                        />
                       </Field>
                       <button
                         type="button"
@@ -653,28 +632,16 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
             <div className="form-section-title">SOP / LOR / Transcript</div>
             <div className="form-grid" style={{ marginBottom: 4 }}>
               <Field label="SOP Status">
-                <select
-                  id="sop-status"
-                  className="input select-native"
-                  value={form.sopStatus}
-                  onChange={(e) => set('sopStatus', e.target.value)}
-                >
-                  {SOP_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select
+                  id="sop-status" label="SOP Status"
+                  value={form.sopStatus} onChange={(value) => set('sopStatus', value)} options={SOP_OPTIONS}
+                />
               </Field>
               <Field label="Transcript Status">
-                <select
-                  id="transcript-status"
-                  className="input select-native"
-                  value={form.transcriptStatus}
-                  onChange={(e) => set('transcriptStatus', e.target.value)}
-                >
-                  {TRANSCRIPT_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select
+                  id="transcript-status" label="Transcript Status"
+                  value={form.transcriptStatus} onChange={(value) => set('transcriptStatus', value)} options={TRANSCRIPT_OPTIONS}
+                />
               </Field>
               <Field label="LORs Required by College">
                 <input
@@ -693,9 +660,6 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
             {/* LOR dynamic rows */}
             <div style={{ marginBottom: 12 }}>
               <div className="label" style={{ marginBottom: 8 }}>Letters of Recommendation</div>
-              <datalist id="known-recommenders">
-                {listRecommenders(recommenders, colleges).map((p) => <option key={p.name} value={p.name} />)}
-              </datalist>
               {(form.lors ?? []).map((lor, i) => (
                 <div
                   key={i}
@@ -707,24 +671,17 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
                     marginBottom: 8,
                   }}
                 >
-                  <input
+                  <SuggestInput
                     id={`lor-name-${i}`}
-                    className="input"
-                    list="known-recommenders"
+                    suggestions={knownRecommenders}
                     placeholder={`Recommender ${i + 1} name`}
                     value={lor.name}
-                    onChange={(e) => setLor(i, 'name', e.target.value)}
+                    onChange={(value) => setLor(i, 'name', value)}
                   />
-                  <select
-                    id={`lor-status-${i}`}
-                    className="input select-native"
-                    value={lor.status}
-                    onChange={(e) => setLor(i, 'status', e.target.value)}
-                  >
-                    {LOR_STATUS_OPTIONS.map((o) => (
-                      <option key={o.value} value={o.value}>{o.label}</option>
-                    ))}
-                  </select>
+                  <Select
+                    id={`lor-status-${i}`} label={`Letter ${i + 1} status`}
+                    value={lor.status} onChange={(value) => setLor(i, 'status', value)} options={LOR_STATUS_OPTIONS}
+                  />
                   <button
                     type="button"
                     id={`remove-lor-${i}`}

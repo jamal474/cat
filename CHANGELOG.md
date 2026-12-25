@@ -4,6 +4,11 @@ What changed in each version of College Application Tracker. Versions follow [Se
 
 To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
+## Unreleased
+
+### Changed
+- Dropdowns match the rest of the app, in both themes. Long lists, such as currencies, can be searched.
+
 ## [v1.3.0] - 2026-12-26
 
 ### Added

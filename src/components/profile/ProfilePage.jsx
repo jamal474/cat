@@ -1,9 +1,15 @@
 import React from 'react'
 import { useStore } from '../../store/StoreContext.jsx'
 import Field from '../shared/Field.jsx'
+import Select from '../shared/Select.jsx'
 import { CURRENCIES } from '../../utils/currency.js'
 import { useRates } from '../shared/useRates.js'
 import { ENGLISH_TESTS, GRE_PARTS, SECTIONS } from '../../utils/scores.js'
+
+const CURRENCY_OPTIONS = [
+  { value: '', label: 'US dollars only' },
+  ...CURRENCIES.filter((c) => c.code !== 'USD').map((c) => ({ value: c.code, label: c.name, hint: c.code })),
+]
 
 const TOTAL_HINT = {
   TOEFL: 'Use the same scale as your colleges: 0 to 120, or the newer 1 to 6.',
@@ -42,13 +48,10 @@ export default function ProfilePage() {
         <div className="panel__head"><h2>Your currency</h2><span className="text-muted">Shown next to costs in US dollars</span></div>
         <div className="score-grid">
           <Field label="Currency" wide hint={profile.currencyGuessed ? 'Filled in from the country you seem to be in. Change it if that\'s not right.' : undefined}>
-            <select
-              id="my-currency" className="input select-native" value={code}
-              onChange={(e) => updateProfile({ currency: e.target.value, currencyGuessed: false, manualRate: '' })}
-            >
-              <option value="">US dollars only</option>
-              {CURRENCIES.filter((c) => c.code !== 'USD').map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)}
-            </select>
+            <Select
+              id="my-currency" label="Currency" value={code} options={CURRENCY_OPTIONS}
+              onChange={(currency) => updateProfile({ currency, currencyGuessed: false, manualRate: '' })}
+            />
           </Field>
           {code && (
             <Field

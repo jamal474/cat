@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
+import Select from '../shared/Select.jsx'
 import { changedFields } from '../../utils/changedFields.js'
 
 const STATUS_OPTIONS = [
@@ -8,6 +9,13 @@ const STATUS_OPTIONS = [
   { value: 'applied', label: 'Applied' },
   { value: 'awarded', label: 'Awarded 🎉' },
   { value: 'closed',  label: 'Closed / Rejected' },
+]
+
+const CURRENCY_OPTIONS = [
+  { value: 'USD', label: 'USD $' },
+  { value: 'INR', label: 'INR ₹' },
+  { value: 'EUR', label: 'EUR €' },
+  { value: 'GBP', label: 'GBP £' },
 ]
 
 const EMPTY_FORM = {
@@ -111,16 +119,10 @@ export default function ScholarshipForm({
                 />
               </Field>
               <Field label="Status">
-                <select
-                  id="scholarship-status"
-                  className="input select-native"
-                  value={form.status}
-                  onChange={(e) => set('status', e.target.value)}
-                >
-                  {STATUS_OPTIONS.map((o) => (
-                    <option key={o.value} value={o.value}>{o.label}</option>
-                  ))}
-                </select>
+                <Select
+                  id="scholarship-status" label="Status"
+                  value={form.status} onChange={(value) => set('status', value)} options={STATUS_OPTIONS}
+                />
               </Field>
             </div>
 
@@ -138,17 +140,10 @@ export default function ScholarshipForm({
                 />
               </Field>
               <Field label="Currency">
-                <select
-                  id="scholarship-currency"
-                  className="input select-native"
-                  value={form.currency}
-                  onChange={(e) => set('currency', e.target.value)}
-                >
-                  <option value="USD">USD $</option>
-                  <option value="INR">INR ₹</option>
-                  <option value="EUR">EUR €</option>
-                  <option value="GBP">GBP £</option>
-                </select>
+                <Select
+                  id="scholarship-currency" label="Currency"
+                  value={form.currency} onChange={(value) => set('currency', value)} options={CURRENCY_OPTIONS}
+                />
               </Field>
               <Field label="Application Deadline">
                 <input
@@ -175,17 +170,10 @@ export default function ScholarshipForm({
               <>
                 <div className="form-section-title">Link to College (optional)</div>
                 <Field label="Associated University">
-                  <select
-                    id="scholarship-college-link"
-                    className="input select-native"
-                    value={form.collegeLink}
-                    onChange={(e) => set('collegeLink', e.target.value)}
-                  >
-                    <option value="">— Not linked —</option>
-                    {colleges.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
-                    ))}
-                  </select>
+                  <Select
+                    id="scholarship-college-link" label="Associated University"
+                    value={form.collegeLink} onChange={(value) => set('collegeLink', value)} options={[{ value: '', label: 'Not linked' }, ...colleges.map((c) => ({ value: c.id, label: c.name, hint: c.program }))]}
+                  />
                 </Field>
               </>
             )}

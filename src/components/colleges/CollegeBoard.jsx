@@ -3,8 +3,11 @@ import { Link } from 'react-router-dom'
 import CollegeLogo from './CollegeLogo.jsx'
 import { ProgressBar } from './Checklist.jsx'
 import { STATUSES } from './statuses.js'
+import Select from '../shared/Select.jsx'
 import { progress } from '../../utils/checklist.js'
 import { formatDate } from '../../utils/dates.js'
+
+const STATUS_OPTIONS = STATUSES.map((s) => ({ ...s, color: `var(--s-${s.value})` }))
 
 /**
  * One column per status. Cards can be dragged with a mouse. Touch screens and
@@ -55,9 +58,7 @@ export default function CollegeBoard({ colleges, onMove }) {
                   {c.program && <small>{c.program}</small>}
                   {c.applicationDeadline && <small>Due {formatDate(c.applicationDeadline)}</small>}
                   <ProgressBar done={done} total={total} />
-                  <select className="input select-native" aria-label={`Move ${c.name} to`} value={value} onChange={(e) => onMove(c.id, e.target.value)}>
-                    {STATUSES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-                  </select>
+                  <Select className="select--small" label={`Move ${c.name} to`} value={value} onChange={(next) => onMove(c.id, next)} options={STATUS_OPTIONS} />
                 </article>
               )
             })}

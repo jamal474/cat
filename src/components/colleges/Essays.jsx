@@ -3,6 +3,7 @@ import { ExternalLink, FileText, Plus, Trash2 } from 'lucide-react'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import Field from '../shared/Field.jsx'
 import Modal from '../shared/Modal.jsx'
+import Select from '../shared/Select.jsx'
 import { ESSAY_STATUS, countWords, saveVersion } from '../../utils/essays.js'
 
 const statusLabel = (value) => ESSAY_STATUS.find((s) => s.value === value)?.label ?? 'Not started'
@@ -28,9 +29,7 @@ function EssayEditor({ essay, onChange, onDelete, onClose }) {
       <div className="form-grid">
         <Field label="Title"><input id="essay-title" className="input" placeholder="e.g. Why this college?" value={essay.title} onChange={set('title')} /></Field>
         <Field label="Status">
-          <select id="essay-status" className="input select-native" value={essay.status} onChange={set('status')}>
-            {ESSAY_STATUS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-          </select>
+          <Select id="essay-status" label="Status" value={essay.status} onChange={(status) => onChange({ ...essay, status })} options={ESSAY_STATUS} />
         </Field>
         <Field label="Prompt" wide><textarea id="essay-prompt" className="input textarea" placeholder="Paste the question from the application" value={essay.prompt} onChange={set('prompt')} /></Field>
         <Field label="Word limit"><input id="essay-limit" type="number" min={1} className="input" value={essay.wordLimit} onChange={set('wordLimit')} /></Field>

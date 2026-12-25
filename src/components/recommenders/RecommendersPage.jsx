@@ -7,6 +7,7 @@ import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 import Field from '../shared/Field.jsx'
 import Modal from '../shared/Modal.jsx'
+import Select from '../shared/Select.jsx'
 import { formatDate } from '../../utils/dates.js'
 import {
   LETTER_STATUS, assignLetter, listRecommenders, reminderLink, removeLetters, renameLetters, sameName,
@@ -104,25 +105,21 @@ export default function RecommendersPage() {
                 <CollegeLogo college={letter.college} size={24} />
                 <Link to={`/colleges/${letter.college.id}`}>{letter.college.name}</Link>
                 {letter.college.applicationDeadline && <span className="text-muted">due {formatDate(letter.college.applicationDeadline)}</span>}
-                <select
-                  className="input select-native" aria-label={`Letter for ${letter.college.name}`}
-                  value={letter.status} onChange={(e) => setStatus(letter, e.target.value)}
-                >
-                  {LETTER_STATUS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
-                </select>
+                <Select
+                  label={`Letter for ${letter.college.name}`} value={letter.status}
+                  onChange={(status) => setStatus(letter, status)} options={LETTER_STATUS}
+                />
               </div>
             ))}
             {others.length > 0 && (
-              <select
-                className="input select-native add-select" aria-label={`Add a college for ${person.name}`} value=""
-                onChange={(e) => {
-                  const college = colleges.find((c) => c.id === e.target.value)
+              <Select
+                className="add-select" label={`Add a college for ${person.name}`} value="" placeholder="+ Writing for another college…"
+                onChange={(id) => {
+                  const college = colleges.find((c) => c.id === id)
                   updateCollege(college.id, { lors: assignLetter(college.lors, person.name) })
                 }}
-              >
-                <option value="">+ Writing for another college…</option>
-                {others.map((c) => <option key={c.id} value={c.id}>{c.name}{c.program && ` (${c.program})`}</option>)}
-              </select>
+                options={others.map((c) => ({ value: c.id, label: c.name, hint: c.program }))}
+              />
             )}
           </section>
         )
