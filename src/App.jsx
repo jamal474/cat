@@ -1,28 +1,36 @@
-import React from 'react'
-import { Routes, Route } from 'react-router-dom'
+import React, { Suspense, lazy } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Layout from './components/layout/Layout.jsx'
 import Dashboard from './components/dashboard/Dashboard.jsx'
 import CollegeList from './components/colleges/CollegeList.jsx'
-import CollegePage from './components/colleges/CollegePage.jsx'
 import ComparePage from './components/compare/ComparePage.jsx'
 import Timeline from './components/timeline/Timeline.jsx'
 import BackupPage from './components/backup/BackupPage.jsx'
 import ScholarshipList from './components/scholarships/ScholarshipList.jsx'
-import ScholarshipPage from './components/scholarships/ScholarshipPage.jsx'
+import ErrorBoundary from './components/shared/ErrorBoundary.jsx'
+
+// These two bring in the notes editor, which is most of the app's size
+const CollegePage = lazy(() => import('./components/colleges/CollegePage.jsx'))
+const ScholarshipPage = lazy(() => import('./components/scholarships/ScholarshipPage.jsx'))
 
 export default function App() {
+  const { pathname } = useLocation()
   return (
     <Layout>
-      <Routes>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/colleges" element={<CollegeList />} />
-        <Route path="/colleges/:id" element={<CollegePage />} />
-        <Route path="/compare" element={<ComparePage />} />
-        <Route path="/timeline" element={<Timeline />} />
-        <Route path="/scholarships" element={<ScholarshipList />} />
-        <Route path="/scholarships/:id" element={<ScholarshipPage />} />
-        <Route path="/backup" element={<BackupPage />} />
-      </Routes>
+      <ErrorBoundary key={pathname}>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/colleges" element={<CollegeList />} />
+            <Route path="/colleges/:id" element={<CollegePage />} />
+            <Route path="/compare" element={<ComparePage />} />
+            <Route path="/timeline" element={<Timeline />} />
+            <Route path="/scholarships" element={<ScholarshipList />} />
+            <Route path="/scholarships/:id" element={<ScholarshipPage />} />
+            <Route path="/backup" element={<BackupPage />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
     </Layout>
   )
 }
