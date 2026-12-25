@@ -61,17 +61,13 @@ export default function Sidebar() {
         {collapsed ? (
           /* Collapsed: just the icon, centred */
           <div className="sidebar-logo sidebar-logo--collapsed">
-            <div className="sidebar-logo-icon">
-              <GraduationCap size={16} />
-            </div>
+            <img className="sidebar-logo-icon" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
           </div>
         ) : (
           /* Expanded: icon + text + toggle button */
           <div className="sidebar-logo">
-            <div className="sidebar-logo-icon">
-              <GraduationCap size={16} />
-            </div>
-            <span>College Tracker</span>
+            <img className="sidebar-logo-icon" src={`${import.meta.env.BASE_URL}logo.svg`} alt="" />
+            <span title="College Application Tracker">CAT</span>
             <button
               type="button"
               className="sidebar-toggle-btn"

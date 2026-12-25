@@ -167,13 +167,6 @@ body {
 .sidebar-logo-icon {
   width: 30px;
   height: 30px;
-  background: var(--accent-subtle);
-  border: 1px solid var(--accent-border);
-  border-radius: var(--r-sm);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accent);
   flex-shrink: 0;
 }
 

@@ -4,6 +4,14 @@ What changed in each version of College Application Tracker. Versions follow [Se
 
 To release: update `version` in `package.json` (then run `npm install`), add a section here, commit, then push a matching tag such as `v1.2.0`. GitHub Actions publishes the release.
 
+## Unreleased
+
+### Added
+- A logo: a cat in a graduation cap, on the browser tab, in the app and in the README
+
+### Fixed
+- The browser tab showed the icon of another site on the same domain
+
 ## [v1.1.0] - 2026-12-25
 
 First version anyone can use in the browser, at [sabo.sh/cat](https://sabo.sh/cat).
