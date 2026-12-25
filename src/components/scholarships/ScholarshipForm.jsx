@@ -74,7 +74,7 @@ export default function ScholarshipForm({
             </Dialog.Close>
           </div>
           <p id="scholarship-form-desc" className="dialog-desc">
-            Track scholarships and funding opportunities for your MS applications.
+            Track scholarships and funding opportunities for your applications.
           </p>
 
           <form onSubmit={handleSubmit}>

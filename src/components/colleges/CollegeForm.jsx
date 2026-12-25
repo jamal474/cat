@@ -50,7 +50,7 @@ const EMPTY_FORM = {
   ranking: '',
   city: '',
   state_: '',
-  country: 'USA',
+  country: '',
   program: '',
   department: '',
   website: '',
@@ -278,13 +278,22 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   onChange={(e) => set('city', e.target.value)}
                 />
               </Field>
-              <Field label="State">
+              <Field label="State / Region">
                 <input
                   id="college-state"
                   className="input"
                   placeholder="e.g. PA"
                   value={form.state_}
                   onChange={(e) => set('state_', e.target.value)}
+                />
+              </Field>
+              <Field label="Country">
+                <input
+                  id="college-country"
+                  className="input"
+                  placeholder="e.g. USA"
+                  value={form.country}
+                  onChange={(e) => set('country', e.target.value)}
                 />
               </Field>
               <Field label="Status">

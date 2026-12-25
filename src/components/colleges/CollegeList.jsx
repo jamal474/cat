@@ -45,7 +45,8 @@ export default function CollegeList() {
       c.name?.toLowerCase().includes(q) ||
       c.program?.toLowerCase().includes(q) ||
       c.city?.toLowerCase().includes(q) ||
-      c.state_?.toLowerCase().includes(q)
+      c.state_?.toLowerCase().includes(q) ||
+      c.country?.toLowerCase().includes(q)
     return matchStatus && matchCategory && matchSearch
   })
 

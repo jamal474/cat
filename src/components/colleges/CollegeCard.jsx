@@ -32,7 +32,7 @@ function DeadlineChip({ date }) {
 }
 
 export default function CollegeCard({ college, onEdit, onDelete }) {
-  const { id, name, city, state_, program, status, category, ranking, applicationDeadline, tuitionUSD, appFee, specializations } = college
+  const { id, name, city, state_, country, program, status, category, ranking, applicationDeadline, tuitionUSD, appFee, specializations } = college
 
   const stopProp = (fn) => (e) => {
     e.preventDefault()
@@ -134,10 +134,10 @@ export default function CollegeCard({ college, onEdit, onDelete }) {
       </div>
 
       <div className="college-card__meta">
-        {(city || state_) && (
+        {(city || state_ || country) && (
           <div className="college-card__row">
             <MapPin size={11} />
-            <span>{[city, state_].filter(Boolean).join(', ')}</span>
+            <span>{[city, state_, country].filter(Boolean).join(', ')}</span>
           </div>
         )}
         {applicationDeadline && (

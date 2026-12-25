@@ -67,7 +67,7 @@ export default function Sidebar() {
             <div className="sidebar-logo-icon">
               <GraduationCap size={16} />
             </div>
-            <span>MS Tracker</span>
+            <span>College Tracker</span>
             <button
               type="button"
               className="sidebar-toggle-btn"
@@ -112,7 +112,7 @@ export default function Sidebar() {
               All data saved locally
             </div>
             <div style={{ fontSize: 10, color: 'var(--text-muted)', marginTop: 2, opacity: 0.6 }}>
-              v1.0 · MS Tracker
+              v{__APP_VERSION__}
             </div>
           </div>
         )}

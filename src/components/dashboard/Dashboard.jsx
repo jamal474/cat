@@ -101,7 +101,7 @@ export default function Dashboard() {
         <div>
           <h1 className="page-title">Dashboard</h1>
           <div className="page-subtitle">
-            Good luck with your MS applications! 🎓
+            Good luck with your applications! 🎓
           </div>
         </div>
       </div>

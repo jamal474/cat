@@ -107,7 +107,7 @@ export default function CollegePage() {
   }
 
   const {
-    name, program, city, state_, department, website, detailsLink, status, category, ranking,
+    name, program, city, state_, country, department, website, detailsLink, status, category, ranking,
     applicationDeadline, documentDeadline, interviewDate, decisionDate,
     tuitionUSD, appFee, scholarshipAvailable,
     greRequired, greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA, greWaiverAvailable,
@@ -225,8 +225,8 @@ export default function CollegePage() {
           <div className="cds-section">
             <SectionTitle icon={MapPin} label="Location" />
             <div className="cds-field">
-              <div className="cds-field__key">City / State</div>
-              <Val>{[city, state_].filter(Boolean).join(', ')}</Val>
+              <div className="cds-field__key">City / State / Country</div>
+              <Val>{[city, state_, country].filter(Boolean).join(', ')}</Val>
             </div>
             {ranking && (
               <div className="cds-field">
