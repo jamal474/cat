@@ -10,6 +10,7 @@ import StatusBadge from './StatusBadge.jsx'
 import CollegeForm from './CollegeForm.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import RichEditor from '../shared/RichEditor.jsx'
+import USFigures from './USFigures.jsx'
 import CollegeTimeline from './CollegeTimeline.jsx'
 import { formatDate } from '../../utils/dates.js'
 
@@ -109,7 +110,7 @@ export default function CollegePage() {
   const {
     name, program, city, state_, country, department, website, detailsLink, status, category, ranking,
     applicationDeadline, documentDeadline, interviewDate, decisionDate,
-    tuitionUSD, appFee, scholarshipAvailable,
+    tuitionUSD, appFee, scholarshipAvailable, usFigures,
     greRequired, greCutoffTotal, greCutoffVerbal, greCutoffQuant, greCutoffAWA, greWaiverAvailable,
     testType, testRequired, testCutoffScore, englishTests,
     sopStatus, lors, lorCount, lorStatuses, lorRequired, transcriptStatus,
@@ -283,6 +284,7 @@ export default function CollegePage() {
               <div className="cds-field__key">Scholarship</div>
               <Val>{scholarshipAvailable ? '✓ Available' : 'Not available'}</Val>
             </div>
+            <USFigures figures={usFigures} />
           </div>
 
           {/* GRE */}

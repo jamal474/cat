@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X, Plus, Trash2, Link as LinkIcon } from 'lucide-react'
+import UniversitySearch from './UniversitySearch.jsx'
+import USFigures from './USFigures.jsx'
+import { getUniversity, getUSFigures } from '../../utils/universities.js'
 
 const STATUS_OPTIONS = [
   { value: 'wishlist',     label: 'Wishlist' },
@@ -54,6 +57,9 @@ const EMPTY_FORM = {
   program: '',
   department: '',
   website: '',
+  // Filled in when a university is picked from the search
+  rorId: '',
+  usFigures: null,
   detailsLink: '',
   status: 'wishlist',
   category: '',
@@ -100,13 +106,41 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
   const isEdit = !!initial
   const [form, setForm] = useState(EMPTY_FORM)
 
+  const [lookup, setLookup] = useState(null) // null | 'loading' | 'done' | 'error'
+  const [listOpen, setListOpen] = useState(false)
+  const lookupCtrl = useRef(null)
+
   useEffect(() => {
+    lookupCtrl.current?.abort()
+    setLookup(null)
     if (open) {
       setForm(initial ? { ...EMPTY_FORM, ...initial } : EMPTY_FORM)
     }
   }, [open, initial])
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }))
+
+  // ── University lookup ─────────────────────────────────────────────────────
+  const handlePick = async ({ rorId, name }) => {
+    lookupCtrl.current?.abort()
+    const ctrl = new AbortController()
+    lookupCtrl.current = ctrl
+    setForm((f) => ({ ...f, name, rorId, usFigures: null }))
+    setLookup('loading')
+    try {
+      const details = await getUniversity(rorId, ctrl.signal)
+      if (ctrl.signal.aborted) return
+      setForm((f) => ({ ...f, ...details }))
+      setLookup('done')
+      if (details.country === 'USA') {
+        // A bonus: the form is already filled, so a failure here is not an error
+        const usFigures = await getUSFigures(details, ctrl.signal).catch(() => null)
+        if (!ctrl.signal.aborted) setForm((f) => ({ ...f, usFigures }))
+      }
+    } catch {
+      if (!ctrl.signal.aborted) setLookup('error')
+    }
+  }
 
   // ── English test helpers ──────────────────────────────────────────────────
   const addEnglishTest = () => {
@@ -206,7 +240,9 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="dialog-overlay" />
-        <Dialog.Content className="dialog-content wide" aria-describedby="college-form-desc">
+        <Dialog.Content className="dialog-content wide" aria-describedby="college-form-desc"
+          onEscapeKeyDown={(e) => { if (listOpen) e.preventDefault() }}
+        >
           {/* Header */}
           <div className="flex items-center justify-between mb-2">
             <Dialog.Title className="dialog-title">
@@ -221,7 +257,7 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
           <p id="college-form-desc" className="dialog-desc">
             {isEdit
               ? 'Update the details for this college application.'
-              : 'Fill in the details to track this college application.'}
+              : 'Search for a college and its location, website and logo are filled in for you.'}
           </p>
 
           <form onSubmit={handleSubmit}>
@@ -231,14 +267,18 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
             </div>
             <div className="form-grid" style={{ marginBottom: 4 }}>
               <Field label="University Name" colSpan={2}>
-                <input
+                <UniversitySearch
                   id="college-name"
-                  className="input"
-                  required
-                  placeholder="e.g. Carnegie Mellon University"
                   value={form.name}
-                  onChange={(e) => set('name', e.target.value)}
+                  onChange={(name) => set('name', name)}
+                  onPick={handlePick}
+                  onOpenChange={setListOpen}
                 />
+                <span className="field-hint" role="status">
+                  {lookup === 'loading' && 'Filling in the details…'}
+                  {lookup === 'done' && 'Location and website filled in. Change anything that looks wrong.'}
+                  {lookup === 'error' && "Couldn't load the details. Please fill them in yourself."}
+                </span>
               </Field>
               <Field label="University Ranking (QS / US News)">
                 <input
@@ -408,6 +448,11 @@ export default function CollegeForm({ open, onOpenChange, initial, onSubmit }) {
                   onChange={(e) => set('appFee', e.target.value)}
                 />
               </Field>
+              {form.usFigures && (
+                <div style={{ gridColumn: 'span 2' }}>
+                  <USFigures figures={form.usFigures} onUseTuition={(t) => set('tuitionUSD', String(t))} />
+                </div>
+              )}
               <Field label="Scholarship Available" colSpan={2}>
                 <div className="flex items-center gap-2 mt-1">
                   <input
