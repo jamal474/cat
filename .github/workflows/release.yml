@@ -1,7 +1,8 @@
 name: Release
 
 # Pushing a version tag (v1.2.3) publishes a GitHub release with that
-# version's notes from CHANGELOG.md and a ready-to-host copy of the app.
+# version's notes from CHANGELOG.md and a ready-to-host copy of the app, then
+# moves the `release` branch to it. Netlify builds sabo.sh/cat from that branch.
 on:
   push:
     tags: ["v*"]
@@ -14,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # moving the release branch needs the history
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -29,3 +32,6 @@ jobs:
       - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md "college-tracker-$GITHUB_REF_NAME.zip"
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Update the live site
+        # Without force, so an older tag can't take the site back by accident
+        run: git push origin "HEAD:refs/heads/release"

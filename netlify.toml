@@ -1,8 +1,15 @@
 # Hosts the app as a static site at /cat, so it can sit behind sabo.sh/cat.
 # There is no server and no login: each visitor's data stays in their browser.
+#
+# The live site is built from the `release` branch, not from main. The release
+# workflow moves that branch to each new version tag, so changes on main reach
+# visitors only when a version is released.
 [build]
   command = "npm run build"
   publish = "dist"
+  # Exit code 0 means skip. Never let another branch become the live site, even
+  # if Netlify's "Production branch" setting says so. Previews still build.
+  ignore = '[ "$CONTEXT" = "production" ] && [ "$BRANCH" != "release" ]'
 
 [build.environment]
   NODE_VERSION = "22"

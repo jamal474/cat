@@ -31,6 +31,18 @@ npm run check   # lint, tests and build, the same as CI
 
 People's saved data has to keep working. If you change the shape of a college or scholarship, make sure older data still opens.
 
+## Releases
+
+`main` holds work in progress. Visitors of sabo.sh/cat get the latest release, so nothing on `main` reaches them until a version is tagged:
+
+1. In `package.json`, raise the version, and run `npm install`.
+2. In `CHANGELOG.md`, rename "Unreleased" to the version and date, and add its link at the bottom.
+3. Commit both to `main`, then push a matching tag: `git tag v1.3.0 && git push origin v1.3.0`.
+
+GitHub Actions then runs the checks, publishes the release and moves the `release` branch to the tag. Netlify builds the site from that branch. Don't commit to `release` directly.
+
+To go back to an earlier version, open an older deploy in Netlify and choose **Publish deploy**.
+
 ## Optional settings
 
 The app works without any. See `.env.example` for your own College Scorecard key, or for Google Drive sync on your own address.

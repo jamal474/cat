@@ -2,7 +2,7 @@
 
 What changed in each version of College Application Tracker. Versions follow [Semantic Versioning](https://semver.org) (`major.minor.patch`).
 
-To release: update `version` in `package.json` (then run `npm install`), add a section here, commit, then push a matching tag such as `v1.2.0`. GitHub Actions publishes the release.
+To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
 ## Unreleased
 
