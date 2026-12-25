@@ -4,6 +4,15 @@ What changed in each version of College Application Tracker. Versions follow [Se
 
 To release: update `version` in `package.json` (then run `npm install`), add a section here, commit, then push a matching tag such as `v1.2.0`. GitHub Actions publishes the release.
 
+## Unreleased
+
+### Added
+- Google Drive sync between your devices, in testing for now
+- Privacy page
+
+### Fixed
+- Saving an edited college or scholarship could undo a change made in another tab
+
 ## [v1.2.0] - 2026-12-25
 
 ### Added

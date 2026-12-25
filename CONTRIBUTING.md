@@ -25,6 +25,7 @@ npm run check   # lint, tests and build, the same as CI
 
 - `src/components/` – the pages and their parts, built with React
 - `src/store/` – the data, and saving it to the browser's localStorage
+- `src/sync/` – Google Drive sync: signing in, the file, and combining two devices' data
 - `src/utils/` – college lookup, dates, calendar files and backups
 - `netlify.toml` – how sabo.sh/cat is hosted
 
@@ -32,7 +33,7 @@ People's saved data has to keep working. If you change the shape of a college or
 
 ## Optional settings
 
-The app works without any. See `.env.example` for using your own free College Scorecard key.
+The app works without any. See `.env.example` for your own College Scorecard key, or for Google Drive sync on your own address.
 
 ## Security
 
