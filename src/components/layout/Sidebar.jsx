@@ -95,6 +95,7 @@ export default function Sidebar() {
             to={to}
             end={end}
             title={collapsed ? label : undefined}
+            aria-label={label}
             className={({ isActive }) =>
               `sidebar-link${isActive ? ' active' : ''}${collapsed ? ' collapsed' : ''}`
             }
@@ -123,7 +124,7 @@ export default function Sidebar() {
 
         {/* Collapsed footer: centred expand button */}
         {collapsed && (
-          <div style={{
+          <div className="sidebar-expand" style={{
             marginTop: 'auto',
             paddingTop: 16,
             borderTop: '1px solid var(--border)',
