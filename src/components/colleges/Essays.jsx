@@ -48,7 +48,7 @@ function EssayEditor({ essay, onChange, onDelete, onClose }) {
           <div className="label" style={{ marginBottom: 6 }}>Earlier versions</div>
           {versions.map((v) => (
             <details className="version" key={v.id}>
-              <summary>{new Date(v.savedAt).toLocaleString()} · {countWords(v.text)} words</summary>
+              <summary>{new Date(v.savedAt).toLocaleString()} · {countWords(v.text)} {countWords(v.text) === 1 ? 'word' : 'words'}</summary>
               <p>{v.text}</p>
               <button
                 className="btn btn-ghost btn-sm"

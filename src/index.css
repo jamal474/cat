@@ -1634,6 +1634,8 @@ body {
   .dashboard-two-col,
   .college-page { grid-template-columns: minmax(0, 1fr); }
   .college-detail-sidebar { position: static; max-height: none; }
+  /* What needs doing comes before the reference details */
+  .college-page:has(#checklist) > :last-child { order: -1; min-width: 0; }
 }
 
 /* ── Scores ───────────────────────────────────────────────────────── */
