@@ -5,7 +5,7 @@ import {
   AlertCircle, CheckCircle2, Clock,
 } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
-import { daysUntil } from '../../utils/dates.js'
+import { collectEvents } from '../../utils/events.js'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 
@@ -41,48 +41,8 @@ export default function Dashboard() {
   const applied       = colleges.filter((c) => c.status === 'applied').length
   const considering   = colleges.filter((c) => c.status === 'considering').length
 
-  // Upcoming deadlines — next 45 days across colleges + scholarships
-  const upcoming = []
-
-  colleges.forEach((c) => {
-    const dateFields = [
-      { date: c.applicationDeadline, type: 'Application Deadline' },
-      { date: c.documentDeadline,    type: 'Document Deadline' },
-      { date: c.interviewDate,       type: 'Interview' },
-      { date: c.decisionDate,        type: 'Decision Date' },
-    ]
-    dateFields.forEach(({ date, type }) => {
-      if (!date) return
-      const days = daysUntil(date)
-      if (days !== null && days >= 0 && days <= 60) {
-        upcoming.push({
-          id: c.id,
-          name: c.name,
-          type,
-          date,
-          days,
-          href: `/colleges/${c.id}`,
-        })
-      }
-    })
-  })
-
-  scholarships.forEach((s) => {
-    if (!s.deadline) return
-    const days = daysUntil(s.deadline)
-    if (days !== null && days >= 0 && days <= 60) {
-      upcoming.push({
-        id: s.id,
-        name: s.name,
-        type: 'Scholarship Deadline',
-        date: s.deadline,
-        days,
-        href: `/scholarships/${s.id}`,
-      })
-    }
-  })
-
-  upcoming.sort((a, b) => a.date.localeCompare(b.date))
+  // Next 60 days, including milestones added on a college page
+  const upcoming = collectEvents(colleges, scholarships).filter((e) => e.days >= 0 && e.days <= 60)
 
   // ── Status distribution ────────────────────────────────────────
   const statusCounts = {}
@@ -234,7 +194,7 @@ export default function Dashboard() {
                 const isUrgent = ev.days <= 7
                 const isSoon   = ev.days <= 30 && !isUrgent
                 return (
-                  <Link key={`${ev.id}-${ev.type}`} to={ev.href} style={{ textDecoration: 'none' }}>
+                  <Link key={ev.id} to={ev.href} style={{ textDecoration: 'none' }}>
                     <div className="upcoming-item">
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         {isUrgent ? (
@@ -245,8 +205,8 @@ export default function Dashboard() {
                           <CheckCircle2 size={14} color="var(--text-muted)" />
                         )}
                         <div>
-                          <div className="upcoming-item__name">{ev.name}</div>
-                          <div className="upcoming-item__sub">{ev.type}</div>
+                          <div className="upcoming-item__name">{ev.entity}</div>
+                          <div className="upcoming-item__sub">{ev.label}</div>
                         </div>
                       </div>
                       <div

@@ -9,6 +9,7 @@ import {
   dayOfMonth,
   shortMonth,
 } from '../../utils/dates.js'
+import { collectEvents } from '../../utils/events.js'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
 
@@ -36,68 +37,12 @@ export default function Timeline() {
   const [typeFilter, setType] = useState('all')
   const [showPast, setShowPast] = useState(false)
 
-  // ── Build flat list of events ──────────────────────────────────
-  const events = []
-
-  colleges.forEach((c) => {
-    const fields = [
-      { date: c.applicationDeadline, type: 'Application', label: 'Application Deadline' },
-      { date: c.documentDeadline,    type: 'Document',    label: 'Document Deadline' },
-      { date: c.interviewDate,       type: 'Interview',   label: 'Interview' },
-      { date: c.decisionDate,        type: 'Decision',    label: 'Decision Date' },
-    ]
-    fields.forEach(({ date, type, label }) => {
-      if (!date) return
-      events.push({
-        id:      `${c.id}-${type}`,
-        date,
-        type,
-        label,
-        entity:  c.name,
-        program: c.program,
-        status:  c.status,
-        href:    `/colleges/${c.id}`,
-        isPast:  daysUntil(date) < 0,
-      })
-    })
-
-    // Custom milestones added from the college page
-    ;(c.customEvents ?? []).forEach((ev) => {
-      if (!ev.date) return
-      events.push({
-        id:      `${c.id}-custom-${ev.id}`,
-        date:    ev.date,
-        type:    'Custom',
-        label:   ev.label,
-        entity:  c.name,
-        program: c.program,
-        status:  c.status,
-        href:    `/colleges/${c.id}`,
-        isPast:  daysUntil(ev.date) < 0,
-      })
-    })
-  })
-
-  scholarships.forEach((s) => {
-    if (!s.deadline) return
-    events.push({
-      id:      `${s.id}-scholarship`,
-      date:    s.deadline,
-      type:    'Scholarship',
-      label:   'Scholarship Deadline',
-      entity:  s.name,
-      program: s.amount ? `$${Number(s.amount).toLocaleString()}` : '',
-      status:  s.status,
-      href:    `/scholarships/${s.id}`,
-      isPast:  daysUntil(s.deadline) < 0,
-    })
-  })
+  const events = collectEvents(colleges, scholarships)
 
   // ── Filter ─────────────────────────────────────────────────────
   const filtered = events
     .filter((e) => typeFilter === 'all' || e.type === typeFilter)
     .filter((e) => showPast || !e.isPast)
-    .sort((a, b) => a.date.localeCompare(b.date))
 
   // ── Group by month ─────────────────────────────────────────────
   const groups = {}
