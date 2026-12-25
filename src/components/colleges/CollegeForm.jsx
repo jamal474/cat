@@ -6,6 +6,7 @@ import { listRecommenders } from '../../utils/recommenders.js'
 import { EMPTY_COLLEGE } from './emptyCollege.js'
 import { changedFields } from '../../utils/changedFields.js'
 import UniversitySearch from './UniversitySearch.jsx'
+import DateInput from '../shared/DateInput.jsx'
 import Select from '../shared/Select.jsx'
 import SuggestInput from '../shared/SuggestInput.jsx'
 import USFigures from './USFigures.jsx'
@@ -357,40 +358,16 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
             <div className="form-section-title">Important Dates</div>
             <div className="form-grid" style={{ marginBottom: 4 }}>
               <Field label="Application Deadline">
-                <input
-                  id="college-app-deadline"
-                  type="date"
-                  className="input"
-                  value={form.applicationDeadline}
-                  onChange={(e) => set('applicationDeadline', e.target.value)}
-                />
+                <DateInput id="college-app-deadline" label="application deadline" value={form.applicationDeadline} onChange={(value) => set('applicationDeadline', value)} />
               </Field>
               <Field label="Document Deadline">
-                <input
-                  id="college-doc-deadline"
-                  type="date"
-                  className="input"
-                  value={form.documentDeadline}
-                  onChange={(e) => set('documentDeadline', e.target.value)}
-                />
+                <DateInput id="college-doc-deadline" label="document deadline" value={form.documentDeadline} onChange={(value) => set('documentDeadline', value)} />
               </Field>
               <Field label="Interview Date">
-                <input
-                  id="college-interview-date"
-                  type="date"
-                  className="input"
-                  value={form.interviewDate}
-                  onChange={(e) => set('interviewDate', e.target.value)}
-                />
+                <DateInput id="college-interview-date" label="interview date" value={form.interviewDate} onChange={(value) => set('interviewDate', value)} />
               </Field>
               <Field label="Decision Date">
-                <input
-                  id="college-decision-date"
-                  type="date"
-                  className="input"
-                  value={form.decisionDate}
-                  onChange={(e) => set('decisionDate', e.target.value)}
-                />
+                <DateInput id="college-decision-date" label="decision date" value={form.decisionDate} onChange={(value) => set('decisionDate', value)} />
               </Field>
             </div>
 

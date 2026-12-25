@@ -1,5 +1,8 @@
 import React, { useState } from 'react'
-import { Calendar, Plus, Trash2, X } from 'lucide-react'
+import { Calendar, Plus, Trash2 } from 'lucide-react'
+import DateInput from '../shared/DateInput.jsx'
+import Field from '../shared/Field.jsx'
+import Modal from '../shared/Modal.jsx'
 import { daysUntil, monthKey, formatMonthKey, dayOfMonth, shortMonth } from '../../utils/dates.js'
 
 const EVENT_COLORS = {
@@ -10,8 +13,7 @@ const EVENT_COLORS = {
   Custom:      'var(--s-waitlisted)',
 }
 
-// ── Add-event mini dialog ───────────────────────────────────────────
-function AddEventDialog({ onAdd, onClose }) {
+function AddEventForm({ onAdd, onClose }) {
   const [label, setLabel] = useState('')
   const [date,  setDate]  = useState('')
 
@@ -23,88 +25,18 @@ function AddEventDialog({ onAdd, onClose }) {
   }
 
   return (
-    <div
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 300,
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        background: 'rgba(0,0,0,0.55)',
-        backdropFilter: 'blur(4px)',
-      }}
-      onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}
-    >
-      <div
-        style={{
-          background: 'var(--bg-overlay)',
-          border: '1px solid var(--border-hover)',
-          borderRadius: 14,
-          padding: '24px 28px',
-          width: 360,
-          boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
-          animation: 'dialog-pop 0.18s ease-out',
-        }}
-      >
-        {/* Header */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 20 }}>
-          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>
-            Add Timeline Event
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--text-muted)', padding: 4 }}
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
-          {/* Label */}
-          <div>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-              Event Name
-            </label>
-            <input
-              autoFocus
-              className="input"
-              placeholder="e.g. Campus Visit, Financial Aid Form…"
-              value={label}
-              onChange={(e) => setLabel(e.target.value)}
-              style={{ width: '100%' }}
-            />
-          </div>
-
-          {/* Date */}
-          <div>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 6 }}>
-              Date
-            </label>
-            <input
-              type="date"
-              className="input"
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-              style={{ width: '100%' }}
-            />
-          </div>
-
-          {/* Actions */}
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 4 }}>
-            <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={!label.trim() || !date}
-            >
-              <Plus size={14} /> Add Event
-            </button>
-          </div>
-        </form>
+    <form onSubmit={submit}>
+      <div className="form-grid">
+        <Field label="Event name" wide>
+          <input id="event-name" className="input" placeholder="e.g. Campus Visit, Financial Aid Form…" value={label} onChange={(e) => setLabel(e.target.value)} />
+        </Field>
+        <Field label="Date" wide><DateInput id="event-date" label="the event" value={date} onChange={setDate} /></Field>
       </div>
-    </div>
+      <div className="dialog-footer">
+        <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
+        <button className="btn btn-primary" disabled={!label.trim() || !date}><Plus size={14} /> Add event</button>
+      </div>
+    </form>
   )
 }
 
@@ -326,12 +258,9 @@ export default function CollegeTimeline({ college, onUpdate }) {
       )}
 
       {/* Add event dialog */}
-      {addOpen && (
-        <AddEventDialog
-          onAdd={handleAddEvent}
-          onClose={() => setAddOpen(false)}
-        />
-      )}
+      <Modal open={addOpen} onOpenChange={setAddOpen} title="Add timeline event">
+        <AddEventForm onAdd={handleAddEvent} onClose={() => setAddOpen(false)} />
+      </Modal>
     </div>
   )
 }

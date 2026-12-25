@@ -2,6 +2,7 @@ import React, { useRef, useState } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
+import DateInput from '../shared/DateInput.jsx'
 import Field from '../shared/Field.jsx'
 import { EMPTY_COLLEGE } from './emptyCollege.js'
 import UniversitySearch from './UniversitySearch.jsx'
@@ -59,7 +60,7 @@ function QuickAddForm({ onDone, onFullForm, onListOpen }) {
           <input id="quick-program" className="input" placeholder="e.g. MS Computer Science" value={form.program} onChange={(e) => setForm({ ...form, program: e.target.value })} />
         </Field>
         <Field label="Application deadline">
-          <input id="quick-deadline" type="date" className="input" value={form.applicationDeadline} onChange={(e) => setForm({ ...form, applicationDeadline: e.target.value })} />
+          <DateInput id="quick-deadline" label="application deadline" value={form.applicationDeadline} onChange={(value) => setForm({ ...form, applicationDeadline: value })} />
         </Field>
       </div>
       <div className="dialog-footer">

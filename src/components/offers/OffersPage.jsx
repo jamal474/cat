@@ -5,6 +5,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import { Money } from '../colleges/CostPanel.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
+import DateInput from '../shared/DateInput.jsx'
 import Field from '../shared/Field.jsx'
 import { useRates } from '../shared/useRates.js'
 import { estimateCost, formatMoney } from '../../utils/cost.js'
@@ -72,7 +73,7 @@ export default function OffersPage() {
                     <input type="number" min={0} className="input" value={offer.depositUSD ?? ''} onChange={set('depositUSD')} />
                   </Field>
                   <Field label="Accept and pay by" wide hint={days === null ? undefined : days < 0 ? 'This date has passed' : days === 0 ? 'Today' : `${days} day${days === 1 ? '' : 's'} left`}>
-                    <input type="date" className="input" value={offer.depositDeadline ?? ''} onChange={set('depositDeadline')} />
+                    <DateInput label="accept and pay by" value={offer.depositDeadline} onChange={(depositDeadline) => updateCollege(college.id, { offer: { ...offer, depositDeadline } })} />
                   </Field>
                   <Field label="Pros" wide><textarea className="input textarea" value={offer.pros ?? ''} onChange={set('pros')} /></Field>
                   <Field label="Cons" wide><textarea className="input textarea" value={offer.cons ?? ''} onChange={set('cons')} /></Field>

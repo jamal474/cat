@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
+import DateInput from '../shared/DateInput.jsx'
 import Select from '../shared/Select.jsx'
 import { changedFields } from '../../utils/changedFields.js'
 
@@ -146,13 +147,7 @@ export default function ScholarshipForm({
                 />
               </Field>
               <Field label="Application Deadline">
-                <input
-                  id="scholarship-deadline"
-                  type="date"
-                  className="input"
-                  value={form.deadline}
-                  onChange={(e) => set('deadline', e.target.value)}
-                />
+                <DateInput id="scholarship-deadline" label="application deadline" value={form.deadline} onChange={(value) => set('deadline', value)} />
               </Field>
               <Field label="Website">
                 <input
