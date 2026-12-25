@@ -160,6 +160,7 @@ export default function RichEditor({
       setSaveState('saving')
       if (debounceRef.current) clearTimeout(debounceRef.current)
       debounceRef.current = setTimeout(() => {
+        debounceRef.current = null
         onChange?.(editor.getJSON())
         setSaveState('saved')
         setTimeout(() => setSaveState('idle'), 2000)
@@ -184,7 +185,8 @@ export default function RichEditor({
 
   // Sync external content changes (e.g. switching pages)
   useEffect(() => {
-    if (!editor) return
+    // Mid-typing, what's on screen is newer than anything arriving from outside
+    if (!editor || debounceRef.current) return
     const curr = JSON.stringify(editor.getJSON())
     const next = JSON.stringify(content)
     if (curr !== next) {

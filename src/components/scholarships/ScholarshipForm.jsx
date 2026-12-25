@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
 import { X } from 'lucide-react'
+import { changedFields } from '../../utils/changedFields.js'
 
 const STATUS_OPTIONS = [
   { value: 'open',    label: 'Open / Researching' },
@@ -45,8 +46,15 @@ export default function ScholarshipForm({
   const isEdit = !!initial
   const [form, setForm] = useState(EMPTY_FORM)
 
+  // Fill the form when it opens, and only then (see CollegeForm)
+  const start = useRef(null)
   useEffect(() => {
-    if (open) setForm(initial ? { ...EMPTY_FORM, ...initial } : EMPTY_FORM)
+    if (!open) {
+      start.current = null
+    } else if (!start.current) {
+      start.current = { ...EMPTY_FORM, ...initial }
+      setForm(start.current)
+    }
   }, [open, initial])
 
   const set = (key, val) => setForm((f) => ({ ...f, [key]: val }))
@@ -54,7 +62,7 @@ export default function ScholarshipForm({
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!form.name.trim()) return
-    onSubmit(form)
+    onSubmit(isEdit ? changedFields(start.current, form) : form)
     onOpenChange(false)
   }
 

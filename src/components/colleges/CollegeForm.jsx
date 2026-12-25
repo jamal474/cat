@@ -4,6 +4,7 @@ import { X, Plus, Trash2, Link as LinkIcon } from 'lucide-react'
 import { useStore } from '../../store/StoreContext.jsx'
 import { listRecommenders } from '../../utils/recommenders.js'
 import { EMPTY_COLLEGE } from './emptyCollege.js'
+import { changedFields } from '../../utils/changedFields.js'
 import UniversitySearch from './UniversitySearch.jsx'
 import USFigures from './USFigures.jsx'
 import { getUniversity, getUSFigures } from '../../utils/universities.js'
@@ -74,8 +75,17 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
   useEffect(() => {
     lookupCtrl.current?.abort()
     setLookup(null)
-    if (open) {
-      setForm(initial ? { ...EMPTY_COLLEGE, ...initial } : { ...EMPTY_COLLEGE, ...draft })
+  }, [open])
+
+  // Fill the form when it opens, and only then: data can change underneath it
+  // (another tab or device), and that must not wipe what is being typed
+  const start = useRef(null)
+  useEffect(() => {
+    if (!open) {
+      start.current = null
+    } else if (!start.current) {
+      start.current = { ...EMPTY_COLLEGE, ...(initial ?? draft) }
+      setForm(start.current)
     }
   }, [open, initial, draft])
 
@@ -193,7 +203,7 @@ export default function CollegeForm({ open, onOpenChange, initial, draft, onSubm
   const handleSubmit = (e) => {
     e.preventDefault()
     if (!form.name.trim()) return
-    onSubmit(form)
+    onSubmit(isEdit ? changedFields(start.current, form) : form)
     onOpenChange(false)
   }
 
