@@ -1704,6 +1704,9 @@ body {
 .import-columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 10px; margin-bottom: 20px; }
 .import-columns small { display: block; margin-top: 6px; font-size: 11px; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+.app-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.upcoming-list + .app-actions { margin-top: 16px; }
+
 /* ── Phones: the sidebar becomes a tab bar at the bottom ──────────── */
 @media (max-width: 720px) {
   .app-layout { flex-direction: column-reverse; }

@@ -21,6 +21,7 @@ export default [
       'no-unused-vars': ['error', { varsIgnorePattern: '^React$' }],
     },
   },
+  { files: ['src/pwa/sw.js'], languageOptions: { globals: { ...globals.serviceworker } } },
   {
     files: ['*.config.js', 'scripts/**', 'tests/**'],
     languageOptions: { globals: { ...globals.node } },

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Ellipsis, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
+import AppActions from './AppActions.jsx'
 import { navItems } from './navItems.js'
 import { useStore } from '../../store/StoreContext.jsx'
 
@@ -92,6 +93,7 @@ export default function Sidebar() {
         {/* Footer — hidden when collapsed */}
         {!collapsed && (
           <div className="sidebar-footer">
+            <AppActions />
             <div style={{ fontSize: 11, color: 'var(--text-muted)' }}>
               Saved only in this browser
             </div>

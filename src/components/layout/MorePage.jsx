@@ -1,6 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
+import AppActions from './AppActions.jsx'
 import { navItems } from './navItems.js'
 
 /** Phones only have room for a few tabs, so this page lists the rest. */
@@ -16,6 +17,7 @@ export default function MorePage() {
           </Link>
         ))}
       </div>
+      <AppActions />
     </div>
   )
 }
