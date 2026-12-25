@@ -250,7 +250,7 @@ export default function ScholarshipPage() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title="Delete Scholarship"
-        description={`Remove "${name}" and all its notes permanently?`}
+        description={`Remove "${name}" and all its notes?`}
         confirmLabel="Delete"
         onConfirm={() => { setLeaving(true); withUndo(`Deleted ${scholarship.name}`, () => deleteScholarship(id)); navigate('/scholarships') }}
       />

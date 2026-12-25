@@ -10,6 +10,7 @@ import { progress } from '../../utils/checklist.js'
 import { estimateCost, partial } from '../../utils/cost.js'
 import { formatDate } from '../../utils/dates.js'
 import { groupForSummary, summaryText } from '../../utils/summary.js'
+import { showToast } from '../../utils/toast.js'
 import { applyTheme, getTheme } from '../../utils/theme.js'
 
 /** Paper is white, so print with the light theme and switch back afterwards. */
@@ -44,7 +45,8 @@ export default function SummaryPage() {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(text())
-      setMessage('Copied. Paste it into a message or an email.')
+      setMessage('')
+      showToast({ text: 'Summary copied' })
     } catch {
       setMessage("Your browser didn't allow copying. Try Print instead.")
     }

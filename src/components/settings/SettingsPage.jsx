@@ -7,6 +7,7 @@ import SyncRow from './SyncRow.jsx'
 import { useSync } from '../../sync/SyncContext.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import { downloadBackup, mergeBackup, readBackup } from '../../utils/backup.js'
+import { showToast } from '../../utils/toast.js'
 import { setTheme, useTheme } from '../../utils/theme.js'
 import { isInstalled, useInstall } from '../../pwa/install.js'
 
@@ -32,7 +33,7 @@ export default function SettingsPage() {
   const handleExport = () => {
     downloadBackup(current)
     markBackedUp()
-    setMessage({ text: `Backup with ${describe(current)} sent to your downloads.` })
+    showToast({ text: 'Backup saved to your downloads' })
   }
 
   const handleFile = async (e) => {

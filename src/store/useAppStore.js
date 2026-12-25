@@ -3,6 +3,7 @@ import { createSampleData } from '../utils/sampleData.js'
 import { applyShared } from '../sync/merge.js'
 import { blankProfile, trackDeletions } from './deletions.js'
 import { undoChange } from './undo.js'
+import { showToast } from '../utils/toast.js'
 import { STORAGE_KEY, emptyState, loadState, normalizeState, parseState, saveState } from './storage.js'
 
 /** Add, update and delete for one of the lists in the state. */
@@ -36,7 +37,6 @@ function listActions(setState, key) {
 export function useAppStore() {
   const [state, setState] = useState(() => loadState())
   const [saveFailed, setSaveFailed] = useState(false)
-  const [undo, setUndo] = useState(null) // { label, before, at }
   const latest = useRef(state)
   useLayoutEffect(() => { latest.current = state }, [state])
 
@@ -63,19 +63,13 @@ export function useAppStore() {
     const scholarships = listActions(change, 'scholarships')
     const recommenders = listActions(change, 'recommenders')
     return {
-      /** Runs a change that removes something, and offers to undo it. */
-      withUndo(label, change) {
+      /** Runs a change that is easy to regret, and offers to undo it. */
+      withUndo(text, run, { icon = 'delete' } = {}) {
         const before = latest.current
-        change()
-        setUndo({ label, before, at: Date.now() })
+        run()
+        const at = Date.now()
+        showToast({ text, icon, action: { label: 'Undo', run: () => change((now) => undoChange({ before, at }, now)) } })
       },
-      undoLast() {
-        setUndo((entry) => {
-          if (entry) change((now) => undoChange(entry, now))
-          return null
-        })
-      },
-      dismissUndo: () => setUndo(null),
 
       addCollege: colleges.add,
       updateCollege: colleges.update,
@@ -129,5 +123,5 @@ export function useAppStore() {
     }
   }, [])
 
-  return { ...state, saveFailed, undo, ...actions }
+  return { ...state, saveFailed, ...actions }
 }

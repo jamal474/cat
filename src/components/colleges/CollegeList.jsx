@@ -4,6 +4,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 import CollegeBoard from './CollegeBoard.jsx'
 import CollegeCard from './CollegeCard.jsx'
 import CollegeForm from './CollegeForm.jsx'
+import { STATUSES } from './statuses.js'
 import QuickAdd from './QuickAdd.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import EmptyState from '../shared/EmptyState.jsx'
@@ -103,6 +104,12 @@ export default function CollegeList() {
 
   const handleDelete = (college) => {
     setDeleteTarget(college)
+  }
+
+  const move = (id, status) => {
+    const college = colleges.find((c) => c.id === id)
+    const label = STATUSES.find((s) => s.value === status).label
+    withUndo(`${college.name} moved to ${label}`, () => updateCollege(id, { status }), { icon: 'done' })
   }
 
   const confirmDelete = () => {
@@ -227,7 +234,7 @@ export default function CollegeList() {
           }
         />
       ) : view === 'board' ? (
-        <CollegeBoard colleges={sorted} onMove={(id, status) => updateCollege(id, { status })} />
+        <CollegeBoard colleges={sorted} onMove={move} />
       ) : (
         <div className="colleges-grid">
           {sorted.map((c, i) => (

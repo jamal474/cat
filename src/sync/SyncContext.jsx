@@ -77,7 +77,10 @@ export function SyncProvider({ children }) {
     }
   }, [applyShared, remember])
 
-  /** Has to run straight from a click, or the browser blocks Google's window. */
+  /**
+   * Has to run straight from a click, or the browser blocks Google's window.
+   * Resolves to what went wrong with signing in, or undefined.
+   */
   const connect = useCallback(async () => {
     setMessage('')
     try {
@@ -87,6 +90,7 @@ export function SyncProvider({ children }) {
       await syncNow()
     } catch (err) {
       setMessage(err.message)
+      return err.message
     }
   }, [remember, syncNow])
 

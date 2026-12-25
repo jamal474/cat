@@ -254,7 +254,7 @@ export default function ScholarshipList() {
         open={!!deleteTarget}
         onOpenChange={(v) => !v && setDeleteTarget(null)}
         title="Delete Scholarship"
-        description={`Remove "${deleteTarget?.name}" and all its notes? This cannot be undone.`}
+        description={`Remove "${deleteTarget?.name}" and all its notes?`}
         confirmLabel="Delete"
         onConfirm={() => { withUndo(`Deleted ${deleteTarget.name}`, () => deleteScholarship(deleteTarget.id)); setDeleteTarget(null) }}
       />

@@ -8,6 +8,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 import { downloadBackup, needsBackup } from '../../utils/backup.js'
 import { nextSteps } from '../../utils/checklist.js'
 import { collectEvents } from '../../utils/events.js'
+import { showToast } from '../../utils/toast.js'
 import { useSync } from '../../sync/SyncContext.jsx'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
 import ConfirmDialog from '../shared/ConfirmDialog.jsx'
@@ -102,7 +103,7 @@ export default function Dashboard() {
             Your data is only in this browser, so clearing it would delete everything.
           </span>
           <span className="flex gap-2">
-            <button className="btn btn-primary btn-sm" onClick={() => { downloadBackup(store); markBackedUp() }}>Download backup</button>
+            <button className="btn btn-primary btn-sm" onClick={() => { downloadBackup(store); markBackedUp(); showToast({ text: 'Backup saved to your downloads' }) }}>Download backup</button>
             <button className="btn btn-ghost btn-sm" onClick={snoozeBackup}>Remind me in a week</button>
           </span>
         </div>
