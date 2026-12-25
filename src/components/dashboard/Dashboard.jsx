@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   GraduationCap, Calendar, Award, TrendingUp,
@@ -7,6 +7,7 @@ import {
 import { useStore } from '../../store/StoreContext.jsx'
 import { collectEvents } from '../../utils/events.js'
 import CollegeLogo from '../colleges/CollegeLogo.jsx'
+import ConfirmDialog from '../shared/ConfirmDialog.jsx'
 import StatusBadge from '../colleges/StatusBadge.jsx'
 
 const STATUS_COLORS = {
@@ -33,7 +34,10 @@ function StatCard({ icon: Icon, iconBg, iconColor, value, label, sub }) {
 }
 
 export default function Dashboard() {
-  const { colleges, scholarships } = useStore()
+  const { colleges, scholarships, addSampleData, removeSampleData } = useStore()
+  const [confirmOpen, setConfirmOpen] = useState(false)
+  const isEmpty = colleges.length + scholarships.length === 0
+  const hasSample = [...colleges, ...scholarships].some((item) => item.sample)
 
   // ── Stats ──────────────────────────────────────────────────────
   const totalColleges = colleges.length
@@ -66,6 +70,36 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
+
+      {isEmpty && (
+        <div className="card welcome">
+          <h2>Keep every application in one place</h2>
+          <p>
+            Search for a college and its details are filled in for you. Then track deadlines,
+            requirements, scholarships and notes. There is no account: what you add stays in this browser.
+          </p>
+          <div className="flex gap-2" style={{ flexWrap: 'wrap' }}>
+            <Link to="/colleges" className="btn btn-primary">Add your first college</Link>
+            <button className="btn btn-ghost" id="load-sample" onClick={addSampleData}>Look around with example data</button>
+            <Link to="/backup" className="btn btn-ghost">Restore a backup</Link>
+          </div>
+        </div>
+      )}
+
+      {hasSample && (
+        <div className="notice">
+          <span>You&apos;re looking at example data. The dates and costs are made up.</span>
+          <button className="btn btn-ghost btn-sm" id="remove-sample" onClick={() => setConfirmOpen(true)}>Remove examples</button>
+        </div>
+      )}
+      <ConfirmDialog
+        open={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        title="Remove the examples?"
+        description="Removes the example colleges and scholarship, along with any changes you made to them. Anything you added yourself stays."
+        confirmLabel="Remove examples"
+        onConfirm={removeSampleData}
+      />
 
       {/* ── Stat cards ─────────────────────────────────────────── */}
       <div className="dashboard-grid">

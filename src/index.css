@@ -1616,3 +1616,8 @@ body {
 }
 
 .compare-table thead a:hover { color: var(--accent); }
+
+/* ── First visit ──────────────────────────────────────────────────── */
+.welcome { padding: 24px; margin-bottom: 24px; }
+.welcome h2 { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
+.welcome p { color: var(--text-secondary); max-width: 60ch; margin: 6px 0 16px; }

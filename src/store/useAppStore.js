@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
+import { createSampleData } from '../utils/sampleData.js'
 import { STORAGE_KEY, emptyState, loadState, parseState, saveState } from './storage.js'
 
 function genId() {
@@ -96,6 +97,21 @@ export function useAppStore() {
     setState({ colleges, scholarships })
   }, [])
 
+  const addSampleData = useCallback(() => {
+    const sample = createSampleData()
+    setState((prev) => ({
+      colleges: [...prev.colleges, ...sample.colleges],
+      scholarships: [...prev.scholarships, ...sample.scholarships],
+    }))
+  }, [])
+
+  const removeSampleData = useCallback(() => {
+    setState((prev) => ({
+      colleges: prev.colleges.filter((c) => !c.sample),
+      scholarships: prev.scholarships.filter((s) => !s.sample),
+    }))
+  }, [])
+
   return {
     colleges: state.colleges,
     scholarships: state.scholarships,
@@ -107,5 +123,7 @@ export function useAppStore() {
     updateScholarship,
     deleteScholarship,
     replaceAll,
+    addSampleData,
+    removeSampleData,
   }
 }
