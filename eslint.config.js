@@ -22,7 +22,7 @@ export default [
     },
   },
   {
-    files: ['*.config.js', 'tests/**'],
+    files: ['*.config.js', 'scripts/**', 'tests/**'],
     languageOptions: { globals: { ...globals.node } },
   },
 ]

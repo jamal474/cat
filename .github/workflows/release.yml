@@ -1,0 +1,31 @@
+name: Release
+
+# Pushing a version tag (v1.2.3) publishes a GitHub release with that
+# version's notes from CHANGELOG.md and a ready-to-host copy of the app.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check that the tag matches package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      - run: npm run check
+      - name: Get this version's notes
+        run: |
+          node scripts/release-notes.js "$GITHUB_REF_NAME" > notes.md
+          cd dist && zip -qr "../college-tracker-$GITHUB_REF_NAME.zip" .
+      - run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md "college-tracker-$GITHUB_REF_NAME.zip"
+        env:
+          GH_TOKEN: ${{ github.token }}
