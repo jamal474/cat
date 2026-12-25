@@ -22,15 +22,18 @@ Keep all your college applications in one place: deadlines, requirements, schola
 - **Take notes.** Every college and scholarship has its own page for notes and to-do lists.
 - **Bring what you already have.** Paste your list from Excel or Google Sheets.
 - **Share a summary** with parents or a counsellor, printed, as a PDF or as text.
+- **Keep your phone and computer in step.** Connect your own Google Drive on the **Backup** page, if you want to, and your colleges show up on every device.
 - **Use it anywhere.** On your phone or computer, in a light or dark theme, and without internet once you've opened it. To put it on your phone's home screen, use **Install app** on the More page, or Share and then Add to Home Screen on an iPhone.
 
 Not sure where to start? Choose **Look around with example data** on the dashboard.
 
 ## Your data
 
-Everything you add is saved in the browser you're using, on that device. We never see it.
+Everything you add is saved in the browser you're using, on that device. If you turn on sync, a copy is also kept in your own Google Drive. We never see either one.
 
 That also means it's up to you to keep it safe. If you clear your browsing data, it's gone. The app reminds you now and then to download a copy from the **Backup** page. You can use the same file to move to another browser or computer.
+
+**About sync:** it's off until you connect it. CAT can only see the one file it keeps in your Drive, never your other files. If two devices change the same college, the later change wins. Google asks you to confirm again about once an hour, with one click on **Resume sync**. Until then, your changes are safe on your device.
 
 The app contacts a few other services to look things up:
 
@@ -39,9 +42,12 @@ The app contacts a few other services to look things up:
 | You type a college name | What you typed | [OpenAlex](https://openalex.org) and [ROR](https://ror.org), free lists of the world's universities |
 | You pick a US college | The college's name | [College Scorecard](https://collegescorecard.ed.gov), from the US Department of Education |
 | A logo is shown | The college's web address | Google's website icon service |
+| You connect Google Drive | Your CAT data, to your own Drive | Google Drive |
 | You set another currency, or have an award in one | Nothing about you, only a request for today's rates | [Frankfurter](https://frankfurter.dev), rates from the European Central Bank |
 
 The copy at sabo.sh also counts visits with Cloudflare Web Analytics. It never sees what you add. A copy you host yourself doesn't have it.
+
+The details are on the [privacy page](https://sabo.sh/cat/privacy).
 
 ## Good to know
 
@@ -62,7 +68,7 @@ npm run dev
 
 Then open the address it prints, usually http://localhost:5173.
 
-To put it on your own website, run `npm run build` and upload the `dist` folder to any web host. Set the host to answer unknown addresses with `index.html`. To serve it from a folder such as `example.com/cat`, build with `CAT_BASE_PATH=/cat npm run build`.
+To put it on your own website, run `npm run build` and upload the `dist` folder to any web host. Set the host to answer unknown addresses with `index.html`. To serve it from a folder such as `example.com/cat`, build with `CAT_BASE_PATH=/cat npm run build`. Google Drive sync needs your own free client ID there, as explained in [.env.example](.env.example).
 
 ## Help make it better
 
