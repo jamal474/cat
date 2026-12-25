@@ -26,7 +26,7 @@ If applicable, add screenshots to help explain your problem.
 ## 💻 Environment
 - **Browser:** [e.g. Chrome, Safari]
 - **OS:** [e.g. macOS, Windows]
-- **App Version:** [e.g. 1.0.0]
+- **App Version:** [shown at the bottom of the sidebar]
 
 ## 📋 Additional Context
 Add any other context about the problem here.

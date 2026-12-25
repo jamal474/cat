@@ -1,110 +1,62 @@
-# 🎓 College Application Tracker
+# College Application Tracker
 
-A high-fidelity, professional tool designed to streamline the college application process. This application provides a centralized hub for tracking university research, application statuses, scholarships, and deadlines with a premium user experience.
+Keep all your college applications in one place: deadlines, requirements, scholarships and notes.
 
----
+**Use it now at [sabo.sh/cat](https://sabo.sh/cat).** It's free, there is nothing to install and no account to create. What you add stays in your own browser.
 
-## ✨ Key Functionalities
+![The dashboard, showing application progress and upcoming deadlines](docs/screenshot.png)
 
-### 📊 Application Dashboard
-Get an immediate overview of your application progress. The dashboard summarizes your college list, upcoming deadlines, and current status across all applications.
+## What you can do
 
-### 🏛️ University Management
-- **Detailed Tracking**: Keep track of rankings, application types, and specific requirements for every university.
-- **Classification System**: Organize your list into **Ambitious**, **Target**, and **Safe** categories to ensure a balanced application strategy.
-- **Requirement Checklists**: Monitor GRE/English proficiency scores and specific document cutoffs.
+- **Add a college in seconds.** Start typing its name and pick it from the list. The location, website and logo are filled in for you, for colleges all over the world.
+- **Never miss a deadline.** See what's coming up, and add the dates to Google Calendar, Apple Calendar or Outlook with reminders.
+- **Track what each college needs.** Test scores, essays, transcripts and recommendation letters.
+- **Compare colleges side by side.** Cost, deadlines and requirements in one table.
+- **Find funding.** Keep scholarships and their deadlines next to your colleges.
+- **Take notes.** Every college and scholarship has its own page for notes and to-do lists.
+- **Use it on your phone** as well as your computer.
 
-### 📝 Notion-Style Rich Notes
-Integrated with a powerful text editor, each college and scholarship entry includes a dedicated research space. 
-- **Block-based editing**: Create task lists, links, and formatted text.
-- **Auto-saving**: Your research is automatically persisted as you type.
+Not sure where to start? Choose **Look around with example data** on the dashboard.
 
-### ⏳ Application Timeline
-A visualized roadmap of your journey. Track miscellaneous events, deadlines, and milestones in a cohesive timeline view, ensuring you never miss a critical date.
+## Your data
 
-### 💰 Scholarship Tracker
-Dedicated space to manage financial aid opportunities, track application statuses, and store specific scholarship requirements.
+Everything you add is saved in the browser you're using, on that device. We never see it.
 
----
+That also means it's up to you to keep it safe. If you clear your browsing data, it's gone. Open the **Backup** page now and then and download a copy. You can use the same file to move to another browser or computer.
 
-## 📐 Visual Architecture
+The app contacts a few other services to look things up:
 
-### System Data Flow
-The application follows a unidirectional data flow with persistent local storage.
+| When | What is sent | Where |
+|---|---|---|
+| You type a college name | What you typed | [OpenAlex](https://openalex.org) and [ROR](https://ror.org), free lists of the world's universities |
+| You pick a US college | The college's name | [College Scorecard](https://collegescorecard.ed.gov), from the US Department of Education |
+| A logo is shown | The college's web address | Google's website icon service |
 
-```mermaid
-graph TD
-    UI[React Components] -->|Actions| Store[Custom Store Hook]
-    Store -->|State Updates| UI
-    Store -->|Sync| LS[(Local Storage)]
-    LS -->|Hydrate| Store
+## Good to know
+
+- **Deadlines, program fees and rankings are not filled in for you.** No free service has reliable ones, so copy them from the college's own website.
+- **The cost shown for US colleges is for undergraduates.** Master's and PhD programs often charge something else.
+- If the college search isn't working, you can still type everything in yourself.
+
+## Run it on your own computer
+
+You need [Node.js](https://nodejs.org) 22 or newer.
+
+```bash
+git clone https://github.com/jamal474/cat.git
+cd cat
+npm install
+npm run dev
 ```
 
-### Data Model
-The relationship between key entities in the application:
+Then open the address it prints, usually http://localhost:5173.
 
-```mermaid
-erDiagram
-    COLLEGE ||--o{ TIMELINE_EVENT : "has"
-    COLLEGE ||--|| RICH_NOTE : "contains"
-    SCHOLARSHIP ||--|| RICH_NOTE : "contains"
-    
-    COLLEGE {
-        string id
-        string name
-        int ranking
-        string classification
-        string status
-    }
-    
-    SCHOLARSHIP {
-        string id
-        string name
-        float amount
-        date deadline
-    }
+To put it on your own website, run `npm run build` and upload the `dist` folder to any web host. Set the host to answer unknown addresses with `index.html`. To serve it from a folder such as `example.com/cat`, build with `CAT_BASE_PATH=/cat npm run build`.
 
-    TIMELINE_EVENT {
-        string id
-        string title
-        date date
-        string type
-    }
-```
+## Help make it better
 
----
+Found a problem or have an idea? [Open an issue](https://github.com/jamal474/cat/issues). To change the code, see [CONTRIBUTING.md](CONTRIBUTING.md). What's new in each version is in the [changelog](CHANGELOG.md).
 
-## 🛠️ Technical Details
+## License
 
-Built with a modern, performance-first tech stack:
-
-- **Core**: [React](https://reactjs.org/) + [Vite](https://vitejs.dev/) for a lightning-fast development and build experience.
-- **State Management**: Lightweight, custom state logic with `localStorage` persistence, ensuring your data stays on your device.
-- **UI Components**: Leverages [Radix UI](https://www.radix-ui.com/) for accessible, unstyled primitives, combined with high-end vanilla CSS for a premium aesthetic.
-- **Rich Text**: Powered by [Tiptap](https://tiptap.dev/), offering a professional-grade writing experience.
-- **Icons**: [Lucide React](https://lucide.dev/) for a clean, consistent visual language.
-- **Navigation**: [React Router](https://reactrouter.com/) for seamless single-page application flow.
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-- Node.js (Latest LTS recommended)
-- npm or yarn
-
-### Installation
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Run the development server:
-   ```bash
-   npm run dev
-   ```
-
----
-
-## 🔒 Privacy & Persistence
-All your data is stored locally in your browser's storage. No data is sent to external servers, ensuring your application strategy remains private and secure on your machine.
+[MIT](LICENSE): free to use, change and share.
