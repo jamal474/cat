@@ -50,6 +50,11 @@ describe('merging devices', () => {
       greTotal: '320', currency: 'INR', english: { IELTS: { total: '7' }, TOEFL: { total: '100' } },
     })
   })
+  it('prefers a chosen currency over a guessed one', () => {
+    const guessed = state([], { profile: { currency: 'EUR', currencyGuessed: true }, profileUpdatedAt: 9 })
+    const chosen = state([], { profile: { currency: 'INR' }, profileUpdatedAt: 1 })
+    expect(bothWays(guessed, chosen).profile.currency).toBe('INR')
+  })
   it('clears scores everywhere after deleting everything', () => {
     const profile = { greTotal: '300', english: { IELTS: { total: '7' } } }
     const cleared = state([], { profile: blankProfile(profile), profileUpdatedAt: 9 })

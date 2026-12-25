@@ -1,6 +1,7 @@
 import React from 'react'
 import { useStore } from '../../store/StoreContext.jsx'
 import Field from '../shared/Field.jsx'
+import { CURRENCIES } from '../../utils/currency.js'
 import { useRates } from '../shared/useRates.js'
 import { ENGLISH_TESTS, GRE_PARTS, SECTIONS } from '../../utils/scores.js'
 
@@ -15,7 +16,8 @@ export default function ProfilePage() {
   const { profile, updateProfile } = useStore()
 
   const rates = useRates()
-  const code = profile.currency ?? ''
+  // Anything not in the list, such as USD, shows as dollars only
+  const code = CURRENCIES.some((c) => c.code === profile.currency && c.code !== 'USD') ? profile.currency : ''
   const known = rates[code]
 
   const setEnglish = (test, key, value) =>
@@ -39,17 +41,19 @@ export default function ProfilePage() {
       <section className="card panel">
         <div className="panel__head"><h2>Your currency</h2><span className="text-muted">Shown next to costs in US dollars</span></div>
         <div className="score-grid">
-          <Field label="Currency">
-            <input
-              id="my-currency" className="input" list="currencies" maxLength={3} placeholder="e.g. INR" value={code}
-              onChange={(e) => updateProfile({ currency: e.target.value.toUpperCase().replace(/[^A-Z]/g, ''), manualRate: '' })}
-            />
-            <datalist id="currencies">{Object.keys(rates).map((c) => <option key={c} value={c} />)}</datalist>
+          <Field label="Currency" wide hint={profile.currencyGuessed ? 'Filled in from the country you seem to be in. Change it if that\'s not right.' : undefined}>
+            <select
+              id="my-currency" className="input select-native" value={code}
+              onChange={(e) => updateProfile({ currency: e.target.value, currencyGuessed: false, manualRate: '' })}
+            >
+              <option value="">US dollars only</option>
+              {CURRENCIES.filter((c) => c.code !== 'USD').map((c) => <option key={c.code} value={c.code}>{c.name} ({c.code})</option>)}
+            </select>
           </Field>
-          {code.length === 3 && code !== 'USD' && (
+          {code && (
             <Field
               label="1 US dollar is" wide
-              hint={known ? `Leave empty to use ${known}, the European Central Bank rate of ${profile.rates.date}` : 'No automatic rate for this currency, so type one in'}
+              hint={known ? `Leave empty to use today's rate, ${known} (${profile.rates.date})` : 'No automatic rate for this currency, so type one in'}
             >
               <input id="my-rate" type="number" min={0} step="any" className="input" placeholder={known ?? ''} value={profile.manualRate ?? ''} onChange={(e) => updateProfile({ manualRate: e.target.value })} />
             </Field>

@@ -31,6 +31,7 @@ export default function PrivacyPage() {
         <li>Searching for a college sends what you type to OpenAlex and ROR. Picking one in the US sends its name to the US government&apos;s College Scorecard.</li>
         <li>Showing a logo sends the college&apos;s web address to Google&apos;s icon service.</li>
         <li>Showing costs in another currency asks Frankfurter for exchange rates. Nothing about you is sent.</li>
+        <li>To suggest your currency, CAT asks sabo.sh which country you&apos;re in. Only the currency is saved, in your browser.</li>
       </ul>
       <p>Like any website, these services can see your internet address.</p>
 

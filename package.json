@@ -33,6 +33,7 @@
     "@tiptap/extension-underline": "^2.11.5",
     "@tiptap/react": "^2.11.5",
     "@tiptap/starter-kit": "^2.11.5",
+    "country-to-currency": "^3.0.2",
     "date-fns": "^4.4.0",
     "lucide-react": "^0.487.0",
     "react": "^18.3.1",

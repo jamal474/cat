@@ -9,6 +9,7 @@ To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 ### Added
 - Sync between your devices through your own Google Drive
 - Privacy and terms pages
+- Your currency is suggested from your country, and chosen from a list of all currencies instead of typed
 
 ### Fixed
 - Saving an edited college or scholarship could undo a change made in another tab

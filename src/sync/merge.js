@@ -46,6 +46,9 @@ function mergeProfiles(a, b) {
       ? [a.profile, b.profile]
       : [b.profile, a.profile]
   const profile = { ...older, ...latest }
+  // A currency someone chose beats one the app guessed on another device
+  const chosen = [latest, older].find((p) => p.currency && !p.currencyGuessed)
+  if (chosen && profile.currencyGuessed) Object.assign(profile, { currency: chosen.currency, currencyGuessed: false })
   if (older.english || latest.english) profile.english = { ...older.english, ...latest.english }
   return profile
 }

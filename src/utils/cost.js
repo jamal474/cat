@@ -62,10 +62,18 @@ export function formatMoney(amount, currency = 'USD') {
 export const ownRate = (profile) =>
   num(profile.manualRate) || (profile.rates?.values?.[profile.currency] ?? null)
 
-/** Daily European Central Bank rates, from the free Frankfurter service. */
+/** Raise this when the saved rates change shape, so old ones are looked up again. */
+export const RATES_VERSION = 2
+
+/** Daily rates that central banks publish, from the free Frankfurter service. */
 export async function fetchRates() {
-  const res = await fetch('https://api.frankfurter.dev/v1/latest?base=USD', { signal: AbortSignal.timeout(10000) })
+  const res = await fetch('https://api.frankfurter.dev/v2/rates?base=USD', { signal: AbortSignal.timeout(10000) })
   if (!res.ok) throw new Error(`Rates failed (${res.status})`)
   const data = await res.json()
-  return { date: data.date, fetchedAt: Date.now(), values: data.rates }
+  return {
+    version: RATES_VERSION,
+    date: data.map((r) => r.date).sort().at(-1),
+    fetchedAt: Date.now(),
+    values: Object.fromEntries(data.map((r) => [r.quote, r.rate])),
+  }
 }

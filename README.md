@@ -43,7 +43,9 @@ The app contacts a few other services to look things up:
 | You pick a US college | The college's name | [College Scorecard](https://collegescorecard.ed.gov), from the US Department of Education |
 | A logo is shown | The college's web address | Google's website icon service |
 | You connect Google Drive | Your CAT data, to your own Drive | Google Drive |
-| You set another currency, or have an award in one | Nothing about you, only a request for today's rates | [Frankfurter](https://frankfurter.dev), rates from the European Central Bank |
+| You set another currency, or have an award in one | Nothing about you, only a request for today's rates | [Frankfurter](https://frankfurter.dev), daily rates published by central banks |
+
+To suggest your currency, the app asks sabo.sh itself which country you're in. Your location isn't saved or sent anywhere else.
 
 The copy at sabo.sh also counts visits with Cloudflare Web Analytics. It never sees what you add. A copy you host yourself doesn't have it.
 

@@ -87,12 +87,12 @@ export function useAppStore() {
       updateRecommender: recommenders.update,
       deleteRecommender: recommenders.remove,
 
-      updateProfile: (updates) =>
+      /** Pass { touch: false } for what the app fills in by itself, not the user. */
+      updateProfile: (updates, { touch = true } = {}) =>
         change((prev) => ({
           ...prev,
           profile: { ...prev.profile, ...updates },
-          // Exchange rates refresh by themselves; that isn't an edit
-          profileUpdatedAt: Object.keys(updates).join() === 'rates' ? prev.profileUpdatedAt : Date.now(),
+          profileUpdatedAt: touch ? Date.now() : prev.profileUpdatedAt,
         })),
 
       /** Brings in data from the user's other devices. */
