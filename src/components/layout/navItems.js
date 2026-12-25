@@ -1,4 +1,4 @@
-import { LayoutDashboard, GraduationCap, Calendar, Columns3, Award, PartyPopper, Save, UserRound, Users } from 'lucide-react'
+import { LayoutDashboard, GraduationCap, Calendar, Columns3, Award, PartyPopper, Printer, Save, UserRound, Users } from 'lucide-react'
 
 // `tab` marks what gets a place in the tab bar on phones
 export const navItems = [
@@ -10,5 +10,6 @@ export const navItems = [
   { to: '/recommenders', label: 'Recommenders', icon: Users },
   { to: '/offers', label: 'Offers', icon: PartyPopper },
   { to: '/profile', label: 'My profile', icon: UserRound },
+  { to: '/summary', label: 'Print or share', icon: Printer },
   { to: '/backup', label: 'Backup', icon: Save },
 ]

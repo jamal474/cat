@@ -7,6 +7,7 @@ import ComparePage from './components/compare/ComparePage.jsx'
 import Timeline from './components/timeline/Timeline.jsx'
 import OffersPage from './components/offers/OffersPage.jsx'
 import RecommendersPage from './components/recommenders/RecommendersPage.jsx'
+import SummaryPage from './components/summary/SummaryPage.jsx'
 import ImportPage from './components/import/ImportPage.jsx'
 import MorePage from './components/layout/MorePage.jsx'
 import ProfilePage from './components/profile/ProfilePage.jsx'
@@ -36,6 +37,7 @@ export default function App() {
             <Route path="/recommenders" element={<RecommendersPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/more" element={<MorePage />} />
+            <Route path="/summary" element={<SummaryPage />} />
             <Route path="/import" element={<ImportPage />} />
             <Route path="/backup" element={<BackupPage />} />
           </Routes>
