@@ -7,7 +7,7 @@ To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 ## Unreleased
 
 ### Added
-- Google Drive sync between your devices, in testing for now
+- Sync between your devices through your own Google Drive
 - Privacy and terms pages
 
 ### Fixed
