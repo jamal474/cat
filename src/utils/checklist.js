@@ -33,6 +33,17 @@ export function getChecklist(college) {
     },
   ]
 
+  const essays = college.essays ?? []
+  if (essays.length > 0) {
+    const final = essays.filter((e) => e.status === 'final').length
+    items.push({
+      key: 'essays',
+      label: 'Essays',
+      done: submitted || final === essays.length,
+      detail: `${final} of ${essays.length} final`,
+    })
+  }
+
   const letters = letterCount(college)
   if (letters.needed > 0) {
     items.push({
