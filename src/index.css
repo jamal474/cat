@@ -1567,3 +1567,52 @@ body {
 .backup-section { margin-bottom: 14px; }
 .backup-section h2 { font-size: 15px; font-weight: 600; }
 .backup-section p { font-size: 13px; color: var(--text-secondary); margin: 2px 0 12px; }
+
+/* ── Compare table ────────────────────────────────────────────────── */
+.compare-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--bg-surface);
+}
+
+.compare-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  font-size: 13px;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: top;
+  min-width: 180px;
+  border-bottom: 1px solid var(--border);
+}
+
+.compare-table tbody tr:last-child > * { border-bottom: none; }
+
+/* First column stays put while the colleges scroll */
+.compare-table tr > :first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 150px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.compare-table thead a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.compare-table thead a:hover { color: var(--accent); }

@@ -4,6 +4,7 @@ import {
   LayoutDashboard,
   GraduationCap,
   Calendar,
+  Columns3,
   Award,
   Save,
   PanelLeftClose,
@@ -14,6 +15,7 @@ import { useStore } from '../../store/StoreContext.jsx'
 const navItems = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/colleges', label: 'Colleges', icon: GraduationCap },
+  { to: '/compare', label: 'Compare', icon: Columns3 },
   { to: '/timeline', label: 'Timeline', icon: Calendar },
   { to: '/scholarships', label: 'Scholarships', icon: Award },
   { to: '/backup', label: 'Backup', icon: Save },
