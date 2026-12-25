@@ -89,7 +89,11 @@ export default function CollegePage() {
 
   const [formOpen, setFormOpen]       = useState(false)
   const [deleteOpen, setDeleteOpen]   = useState(false)
+  const [leaving, setLeaving]         = useState(false)
   const [draft, setDraft]             = useState(null) // a copy of this college being filled in
+
+  // Without this, deleting would flash "College not found" on the way out
+  if (!college && leaving) return null
 
   if (!college) {
     return (
@@ -107,6 +111,7 @@ export default function CollegePage() {
   }
 
   const handleDelete = () => {
+    setLeaving(true)
     withUndo(`Deleted ${college.name}`, () => deleteCollege(id))
     navigate('/colleges')
   }

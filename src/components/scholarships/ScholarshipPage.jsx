@@ -40,6 +40,9 @@ export default function ScholarshipPage() {
 
   const [formOpen, setFormOpen]     = useState(false)
   const [deleteOpen, setDeleteOpen] = useState(false)
+  const [leaving, setLeaving] = useState(false)
+
+  if (!scholarship && leaving) return null
 
   if (!scholarship) {
     return (
@@ -249,7 +252,7 @@ export default function ScholarshipPage() {
         title="Delete Scholarship"
         description={`Remove "${name}" and all its notes permanently?`}
         confirmLabel="Delete"
-        onConfirm={() => { withUndo(`Deleted ${scholarship.name}`, () => deleteScholarship(id)); navigate('/scholarships') }}
+        onConfirm={() => { setLeaving(true); withUndo(`Deleted ${scholarship.name}`, () => deleteScholarship(id)); navigate('/scholarships') }}
       />
     </div>
   )
