@@ -6,8 +6,18 @@ To release, see [CONTRIBUTING.md](CONTRIBUTING.md#releases).
 
 ## Unreleased
 
+### Added
+- A short message with **Undo** after you move a college on the board, and one when sync pauses, a backup is saved, your summary is copied, or a new version is ready while CAT is open
+- Tick off steps right on the dashboard
+- Small animations where something changes, such as ticking a to-do or moving a college. They're off if your device is set to reduce motion.
+- A calendar in CAT's own look for date fields on computers. Phones and Firefox keep their built-in one.
+
 ### Changed
 - Dropdowns match the rest of the app, in both themes. Long lists, such as currencies, can be searched.
+
+### Fixed
+- Undoing a change could be overwritten by sync from another device
+- A college card could stay faded after you dropped it in another column
 
 ## [v1.3.0] - 2026-12-26
 
