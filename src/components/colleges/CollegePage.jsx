@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
 import {
-  ExternalLink, Pencil, Trash2,
+  Copy, ExternalLink, Pencil, Trash2,
   Calendar, DollarSign, Globe, MapPin,
   FileText, BookOpen, Plane, Trophy, Linkedin, Users, Link2, Layers,
 } from 'lucide-react'
@@ -18,6 +18,7 @@ import Essays from './Essays.jsx'
 import Checklist from './Checklist.jsx'
 import CollegeTimeline from './CollegeTimeline.jsx'
 import { formatDate } from '../../utils/dates.js'
+import { copyCollege } from '../../utils/copyCollege.js'
 import { compareScores } from '../../utils/scores.js'
 
 const SOP_LABELS = {
@@ -82,12 +83,13 @@ function lorColor(status) {
 export default function CollegePage() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { colleges, updateCollege, deleteCollege } = useStore()
+  const { colleges, addCollege, updateCollege, deleteCollege } = useStore()
 
   const college = colleges.find((c) => c.id === id)
 
   const [formOpen, setFormOpen]       = useState(false)
   const [deleteOpen, setDeleteOpen]   = useState(false)
+  const [draft, setDraft]             = useState(null) // a copy of this college being filled in
 
   if (!college) {
     return (
@@ -215,6 +217,14 @@ export default function CollegePage() {
             onClick={() => setFormOpen(true)}
           >
             <Pencil size={13} /> Edit
+          </button>
+          <button
+            className="btn btn-ghost btn-sm"
+            id="copy-college-btn"
+            title="Add another program at this college"
+            onClick={() => setDraft(copyCollege(college))}
+          >
+            <Copy size={13} /> Copy
           </button>
           <button
             className="btn btn-danger btn-sm"
@@ -614,6 +624,12 @@ export default function CollegePage() {
         onOpenChange={setFormOpen}
         initial={college}
         onSubmit={handleUpdate}
+      />
+      <CollegeForm
+        open={!!draft}
+        onOpenChange={(open) => { if (!open) setDraft(null) }}
+        draft={draft}
+        onSubmit={(data) => navigate(`/colleges/${addCollege(data)}`)}
       />
       <ConfirmDialog
         open={deleteOpen}
