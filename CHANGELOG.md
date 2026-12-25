@@ -8,7 +8,7 @@ To release: update `version` in `package.json` (then run `npm install`), add a s
 
 ### Added
 - Google Drive sync between your devices, in testing for now
-- Privacy page
+- Privacy and terms pages
 
 ### Fixed
 - Saving an edited college or scholarship could undo a change made in another tab

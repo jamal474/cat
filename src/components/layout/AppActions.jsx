@@ -22,6 +22,7 @@ export default function AppActions() {
         <button className="btn btn-ghost btn-sm" id="install-app" onClick={install}><Download size={13} /> Install app</button>
       )}
       <Link to="/privacy" className="btn btn-ghost btn-sm">Privacy</Link>
+      <Link to="/terms" className="btn btn-ghost btn-sm">Terms</Link>
     </div>
   )
 }
